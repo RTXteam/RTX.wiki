@@ -4,7 +4,7 @@ The NCATS Biomedical Translator Project's X-ray Team has built an early alpha ve
 
 ## Currently Available Resources
 
-* Publicly available alpha user interface
+* [Publicly available alpha user interface](http://rtx.ncats.io)
 * Web API interactive documentation
 * GitHub code repository with code in progress
 * Monthly dumps of the knowledge graph (KG)
