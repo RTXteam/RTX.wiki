@@ -1,10 +1,10 @@
 # Setting up mySQL and initializing for local dev work on ARAX
-pull repo, install all `requirements.txt`
+pull repo, install all `requirements.txt`, generate ssh RSA key, give to another dev for authentication.
 ```
 sudo apt update
 sudo apt install mysql-server
 sudo mysql
-> CREATE USER 'rt'@'localhost' IDENTIFIED BY 'xxxxxxxxxxx';
+> CREATE USER 'rt'@'localhost' IDENTIFIED BY 'xxxxxxxxxxx';  # password in the config.json file 
 >  create database RTXFeedback;
 > GRANT ALL PRIVILEGES ON * . * TO 'rt'@'localhost';
 > exit;
