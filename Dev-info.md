@@ -1,3 +1,18 @@
+# Setting up mySQL and initializing for local dev work on ARAX
+pull repo, install all `requirements.txt`
+```
+sudo apt update
+sudo apt install mysql-server
+sudo mysql
+> CREATE USER 'rt'@'localhost' IDENTIFIED BY 'xxxxxxxxxxx';
+>  create database RTXFeedback;
+> GRANT ALL PRIVILEGES ON * . * TO 'rt'@'localhost';
+> exit;
+cd ~\RTX\code\UI\Feedback
+python3 reinitiatizeDatabase.py yes
+cd ~\RTX\code\reasoningtool\kg-construction
+python3 KGNodeIndex.py -b
+```
 # Setting up local UI
 If you are running ARAX_query and friends on your local machine and are generating nice JSON, but you want to be able to visualize these JSON beasts through the UI, here's how you can do that (at least it worked for me on my Windows box):
 
