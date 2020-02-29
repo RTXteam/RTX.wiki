@@ -10,9 +10,26 @@ sudo mysql
 > exit;
 cd ~\RTX\code\UI\Feedback
 python3 reinitiatizeDatabase.py yes
+```
+# Setting up KGNodeIndex
+## Create new NodeNamesDescriptions.tsv
+```
+cd $RTX/data/KGmetadata
+python3 dumpdata.py
+```
+## Create new KGNodeIndex:
+```
+cd $RTX/code/reasoningtool/kg-construction
+python3 KGNodeIndex.py -b
+```
+## Test it
+```
+python3 KGNodeIndex.py -t
 cd ~\RTX\code\reasoningtool\kg-construction
 python3 KGNodeIndex.py -b
 ```
+
+If during a branch switch/merge/commit you get a complaint about `NodeNamesDescriptions.tsv` being an untracked file that would be overwritten, it is safe to delete `NodeNamesDescriptions.tsv`. After building the new KGNodeIndex, you will not need that file around any more.
 # Setting up local UI
 If you are running ARAX_query and friends on your local machine and are generating nice JSON, but you want to be able to visualize these JSON beasts through the UI, here's how you can do that (at least it worked for me on my Windows box):
 
