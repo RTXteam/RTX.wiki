@@ -73,6 +73,8 @@ General response paradigm:
 - Callers of major methods should call with `result = object.method()`
 - Then immediately merge the new result into active response
 - Then immediately check `result.status` to make sure it is `'OK'`, and if not, return response or take some other action for method call failure
+- In your code, do not assume a particular location for the "current working directory". In general, try to use `os.path.abspath` to find
+the location of `__FILE__` for your module and then construct a relative path to find other ARAX/RTX files/modules.
 
 - The class may store the `Response` object as an object variable and sharing it among the methods that way (this may be convenient)
 
