@@ -1,0 +1,1 @@
+After updating code to the demo branch if you want to test the code in the example notebooks first you need to run a git pull in `/data/orangeboard/devED/RTX` and then run the `sudo docker exec rtx1 service RTX_OpenAPI_devED restart` and you should be good to go.
