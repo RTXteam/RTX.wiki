@@ -4,9 +4,9 @@ The NCATS Biomedical Translator Project's ARAX Expander Team has built an early 
 
 ## Currently Available Resources
 
-* [Publicly available alpha user interface](http://arax.rtx.ai)
-* [Web API interactive documentation](http://arax.rtx.ai/api/rtx/v1/ui/)
-* [GitHub code repository with code in progress](https://github.com/RTXteam/RTX)
-* [Periodic downloadable dumps of our knowledge graph (KG)](http://rtxkgdump.saramsey.org/)
+* [GitHub code repository (see READM for project overview)](https://github.com/RTXteam/RTX)
+* [Try out ARAX in your browser (alpha release)](http://arax.rtx.ai)
+* [Documentation for the ARAX web API](http://arax.rtx.ai/api/rtx/v1/ui/)
+* [Periodic downloadable dumps of our knowledge graph (KG)](https://kg1endpoint.rtx.ai/)
 
  
