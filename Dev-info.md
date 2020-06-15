@@ -25,7 +25,7 @@ python3 reinitiatizeDatabase.py yes
 ```
 
 ### 3. Set up KGNodeIndex
-Create new NodeNamesDescriptions.tsv
+Create new NodeNamesDescriptions.tsv:
 ```
 cd $RTX/data/KGmetadata
 python3 dumpdata.py
