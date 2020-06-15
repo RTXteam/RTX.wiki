@@ -1,5 +1,17 @@
-# Setting up mySQL and initializing for local dev work on ARAX
-pull repo, install all `requirements.txt`, generate ssh RSA key, give to another dev for authentication.
+# Setting up for local dev work on ARAX
+
+### 1. General set up
+
+NOTE: Use **python 3.7**! (Other versions may result in errors.)
+
+* Pull the repo
+* Install all `requirements.txt`
+* Generate ssh RSA key and give to another dev for authentication
+
+### 2. Set up mySQL/RTXFeedback
+
+Run the following:
+
 ```
 sudo apt update
 sudo apt install mysql-server
@@ -11,26 +23,29 @@ sudo mysql
 cd ~\RTX\code\UI\Feedback
 python3 reinitiatizeDatabase.py yes
 ```
-# Setting up KGNodeIndex
-## Create new NodeNamesDescriptions.tsv
+
+### 3. Set up KGNodeIndex
+Create new NodeNamesDescriptions.tsv
 ```
 cd $RTX/data/KGmetadata
 python3 dumpdata.py
 ```
-## Create new KGNodeIndex:
+Create new KGNodeIndex:
 ```
 cd $RTX/code/reasoningtool/kg-construction
 python3 KGNodeIndex.py -b
 ```
-## Test it
+Test it:
 ```
 python3 KGNodeIndex.py -t
 cd ~\RTX\code\reasoningtool\kg-construction
 python3 KGNodeIndex.py -b
 ```
 
-If during a branch switch/merge/commit you get a complaint about `NodeNamesDescriptions.tsv` being an untracked file that would be overwritten, it is safe to delete `NodeNamesDescriptions.tsv`. After building the new KGNodeIndex, you will not need that file around any more.
-# Setting up local UI
+NOTE: If during a branch switch/merge/commit you get a complaint about `NodeNamesDescriptions.tsv` being an untracked file that would be overwritten, it is safe to delete `NodeNamesDescriptions.tsv`. After building the new KGNodeIndex, you will not need that file around any more.
+
+# Setting up local UI (optional)
+
 If you are running ARAX_query and friends on your local machine and are generating nice JSON, but you want to be able to visualize these JSON beasts through the UI, here's how you can do that (at least it worked for me on my Windows box):
 
 Step 1) Install one more needed modules for CORS support
