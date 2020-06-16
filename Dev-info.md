@@ -36,7 +36,7 @@ sudo apt install mysql-server
 Then run the following:
 ```
 sudo mysql
-> CREATE USER 'rt'@'localhost' IDENTIFIED BY 'xxxxxxxxxxx';  # password in RTX/code/config.json
+> CREATE USER 'rt'@'localhost' IDENTIFIED BY 'xxxxxxxxxxx';  # password in RTX/code/config.json in your local repo
 >  create database RTXFeedback;
 > GRANT ALL PRIVILEGES ON * . * TO 'rt'@'localhost';
 > exit;
