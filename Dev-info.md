@@ -2,7 +2,7 @@
 
 ### 1. General set up
 
-NOTE: Use **python 3.7**! (Other versions may result in errors.)
+NOTE: Use **python 3.7**! Specifically, 3.7.3 is known to work well. (Other versions may result in errors.)
 
 * Pull the repo
 * Install all `requirements.txt`
