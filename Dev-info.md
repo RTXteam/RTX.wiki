@@ -27,7 +27,7 @@ python3 KGNodeIndex.py -t
 
 ### 3. Set up mySQL/RTXFeedback
 
-If necessary:
+First run this, if necessary:
 ```
 sudo apt update
 sudo apt install mysql-server
