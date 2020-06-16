@@ -38,8 +38,6 @@ python3 KGNodeIndex.py -b
 Test it:
 ```
 python3 KGNodeIndex.py -t
-cd ~\RTX\code\reasoningtool\kg-construction
-python3 KGNodeIndex.py -b
 ```
 
 NOTE: If during a branch switch/merge/commit you get a complaint about `NodeNamesDescriptions.tsv` being an untracked file that would be overwritten, it is safe to delete `NodeNamesDescriptions.tsv`. After building the new KGNodeIndex, you will not need that file around any more.
