@@ -8,23 +8,8 @@ NOTE: Use **python 3.7**! (Other versions may result in errors.)
 * Install all `requirements.txt`
 * Generate ssh RSA key and give to another dev for authentication
 
-### 2. Set up mySQL/RTXFeedback
 
-Run the following:
-
-```
-sudo apt update
-sudo apt install mysql-server
-sudo mysql
-> CREATE USER 'rt'@'localhost' IDENTIFIED BY 'xxxxxxxxxxx';  # password in the config.json file 
->  create database RTXFeedback;
-> GRANT ALL PRIVILEGES ON * . * TO 'rt'@'localhost';
-> exit;
-cd ~\RTX\code\UI\Feedback
-python3 reinitiatizeDatabase.py yes
-```
-
-### 3. Set up KGNodeIndex
+### 2. Set up KGNodeIndex
 Create new NodeNamesDescriptions.tsv:
 ```
 cd $RTX/data/KGmetadata
@@ -38,6 +23,25 @@ python3 KGNodeIndex.py -b
 Test it:
 ```
 python3 KGNodeIndex.py -t
+```
+
+### 3. Set up mySQL/RTXFeedback
+
+If necessary:
+```
+sudo apt update
+sudo apt install mysql-server
+```
+
+Then run the following:
+```
+sudo mysql
+> CREATE USER 'rt'@'localhost' IDENTIFIED BY 'xxxxxxxxxxx';  # password in RTX/code/config.json
+>  create database RTXFeedback;
+> GRANT ALL PRIVILEGES ON * . * TO 'rt'@'localhost';
+> exit;
+cd ~\RTX\code\UI\Feedback
+python3 reinitiatizeDatabase.py yes
 ```
 
 NOTE: If during a branch switch/merge/commit you get a complaint about `NodeNamesDescriptions.tsv` being an untracked file that would be overwritten, it is safe to delete `NodeNamesDescriptions.tsv`. After building the new KGNodeIndex, you will not need that file around any more.
