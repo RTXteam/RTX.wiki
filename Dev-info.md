@@ -95,3 +95,19 @@ the location of `__FILE__` for your module and then construct a relative path to
 
 - The class may store the `Response` object as an object variable and sharing it among the methods that way (this may be convenient)
 
+# Dealing with Pull Requests
+
+1. Install `gh` via [these directions](https://github.com/cli/cli#installation).
+2. Check out the PR locally `gh pr checkout <PR number>`
+3. Edit, check, commit, etc.
+4. If everything looks good:
+    1. `git branch` to see what `<branch name>` you are on
+    1. `git checkout master` switch to master branch
+    1. `git pull origin master` to make sure master is up to date
+    1. `git checkout <branch name>` switch back to PR branch
+    2. `git merge --no-ff origin/master` merge master into PR
+    3. Fix any merge conflicts
+    4. `git checkout master` switch to master
+    5. `git merge --no-ff origin/<branch name>` to merge PR to master
+
+To switch back to master: `git checkout master`
