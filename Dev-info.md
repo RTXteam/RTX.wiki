@@ -111,3 +111,13 @@ the location of `__FILE__` for your module and then construct a relative path to
     5. `git merge --no-ff origin/<branch name>` to merge PR to master
 
 To switch back to master: `git checkout master`
+
+# Changing passwords
+## Neo4j pw in browser
+```
+:server change-password
+```
+## Neo4j pw in command line
+1. Delete auth file
+2. `sudo -u neo4j neo4j-admin set-initial-password PASSWORD`
+
