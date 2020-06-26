@@ -121,3 +121,7 @@ To switch back to master: `git checkout master`
 1. Delete auth file
 2. `sudo -u neo4j neo4j-admin set-initial-password PASSWORD`
 
+## mySQL Feedback database
+GRANT ALL ON RTXFeedback.* TO "rt"@"localhost" IDENTIFIED BY 'PASSWORD';
+
+
