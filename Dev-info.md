@@ -117,9 +117,11 @@ To switch back to master: `git checkout master`
 ```
 :server change-password
 ```
-## Neo4j pw in command line
-1. Delete auth file
-2. `sudo -u neo4j neo4j-admin set-initial-password PASSWORD`
+## Neo4j pw on command line
+1. `sudo service neo4j stop`
+2. `sudo rm -rf /var/lib/neo4j/data/dbms`
+3. `sudo -u neo4j neo4j-admin set-initial-password PASSWORD`
+4. `sudo service neo4j start`
 
 ## mySQL Feedback database
 ```bash
