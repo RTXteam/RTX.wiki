@@ -122,6 +122,16 @@ To switch back to master: `git checkout master`
 2. `sudo -u neo4j neo4j-admin set-initial-password PASSWORD`
 
 ## mySQL Feedback database
-GRANT ALL ON RTXFeedback.* TO "rt"@"localhost" IDENTIFIED BY 'PASSWORD';
+```bash
+$sudo mysql
+>GRANT ALL ON RTXFeedback.* TO "rt"@"localhost" IDENTIFIED BY 'PASSWORD';
+```
+If rejected use:
+```bash
+$sudo mysql
+>set password for 'rt'@'localhost'='PASSWORD';
+```
+
+
 
 
