@@ -9,7 +9,7 @@ NOTE: Use **python 3.7**! (Other versions may result in errors.)
 * Generate ssh RSA key and give to another dev for authentication
 
 
-### 2. Set up KGNodeIndex
+### 2. Set up KGNodeIndex (**DEPRECIATED**)
 Create new NodeNamesDescriptions.tsv:
 ```
 cd $RTX/data/KGmetadata
@@ -25,6 +25,30 @@ Test it:
 python3 KGNodeIndex.py -t
 ```
 
+### 2. Set up NodeSynonymizer (**Replaces KGNodeIndex**)
+
+**How to build from scratch**:
+```
+git pull 
+```
+
+If your `NodeNameDescriptions` files are not already up to date, you should first do:
+```
+cd $RTX/data/KGmetadata
+python3 dumpdata.py
+
+cd $RTX/code/ARAX/NodeSynonymizer
+python3 sri_node_normalizer.py --build
+python3 node_synonymizer.py --build --kg_name=both
+python3 node_synonymizer.py --lookup=rickets --kg_name=KG1
+```
+
+One possible snag is that the build process needs 20GB of free RAM to work. If that's not an option, then you could probably just copy the SQLite database via:
+
+**Copy the database over**
+```
+scp ubuntu@arax.rtx.ai:/data/orangeboard/devED/RTX/code/ARAX/NodeSynonymizer/node_synonymizer.sqlite [your_location]
+```
 ### 3. Set up mySQL/RTXFeedback
 
 First run this, if necessary:
