@@ -36,7 +36,9 @@ If your `NodeNameDescriptions` files are not already up to date, you should firs
 ```
 cd $RTX/data/KGmetadata
 python3 dumpdata.py
-
+```
+Then build the synonymizer:
+```
 cd $RTX/code/ARAX/NodeSynonymizer
 python3 sri_node_normalizer.py --build
 python3 node_synonymizer.py --build --kg_name=both
@@ -47,7 +49,7 @@ One possible snag is that the build process needs 20GB of free RAM to work. If t
 
 **Copy the database over**
 ```
-scp ubuntu@arax.rtx.ai:/data/orangeboard/devED/RTX/code/ARAX/NodeSynonymizer/node_synonymizer.sqlite [your_location]
+scp ubuntu@arax.rtx.ai:/data/orangeboard/devED/RTX/code/ARAX/NodeSynonymizer/node_synonymizer.sqlite [your_root_path]/RTX/code/ARAX/NodeSynonymizer/
 ```
 ### 3. Set up mySQL/RTXFeedback
 
