@@ -3,7 +3,7 @@
 1. Merge the `kg2-arax-integration` branch into `master`
 2. Roll out `master` to the server
 3. Edit the `KG2` slot in the master `config.json` on the server to point to the new KG2 endpoint
-4. Rebuild the `NodeSynonymizer` on the server
+4. Rebuild the `NodeSynonymizer`
 5. Rebuild kg2canonicalized (using the new `NodeSynonymizer`)
 6. Recreate the KG2 allowed node labels/predicate triples/relationship types CSVs [(here)](https://github.com/RTXteam/RTX/tree/master/code/ARAX/KnowledgeSources)
     * `cd RTX/code/ARAX/KnowledgeSources`
