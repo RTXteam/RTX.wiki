@@ -14,6 +14,6 @@ Rebuild and push to the branch being used for integration (currently `kg2-arax-i
     * `cd RTX/code/ARAX/KnowledgeSources`
     * `python3 create_csv_of_kp_predicate_triples.py`
 
-Rebuild and deploy to a new test instance:
+Rebuild and deploy to a new test neo4j instance:
 
 1. kg2canonicalized
