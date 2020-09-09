@@ -9,22 +9,6 @@ NOTE: Use **python 3.7**! (Other versions may result in errors.)
 * Generate ssh RSA key and give to another dev for authentication
 
 
-### 2. Set up KGNodeIndex (**DEPRECIATED**)
-Create new NodeNamesDescriptions.tsv:
-```
-cd $RTX/data/KGmetadata
-python3 dumpdata.py
-```
-Create new KGNodeIndex:
-```
-cd $RTX/code/reasoningtool/kg-construction
-python3 KGNodeIndex.py -b
-```
-Test it:
-```
-python3 KGNodeIndex.py -t
-```
-
 ### 2. Set up NodeSynonymizer (**Replaces KGNodeIndex**)
 
 **How to build from scratch**:
@@ -32,25 +16,31 @@ python3 KGNodeIndex.py -t
 git pull 
 ```
 
-If your `NodeNameDescriptions` files are not already up to date, you should first do:
+If your `NodeNameDescriptions` files are not already up to date (or you haven't created them yet), you should first do:
 ```
 cd $RTX/data/KGmetadata
 python3 dumpdata.py
 ```
-Then build the synonymizer:
+(These pull down a lot of data over the network and take 10+ minutes depending on network speed)
+
+Then build the NodeSynonymizer database:
+(WARNING: The build process needs 25GB of free RAM to work! If that's not an option, or maybe it is faster anyway, see below about copying existing
+database)
 ```
 cd $RTX/code/ARAX/NodeSynonymizer
 python3 sri_node_normalizer.py --build
 python3 node_synonymizer.py --build --kg_name=both
-python3 node_synonymizer.py --lookup=rickets --kg_name=KG1
+python3 node_synonymizer.py --lookup=rickets --kg_name=KG2
 ```
 
-One possible snag is that the build process needs 20GB of free RAM to work. If that's not an option, then you could probably just copy the SQLite database via:
-
-**Copy the database over**
+**Alternatively, copy the database over**
 ```
 scp ubuntu@arax.rtx.ai:/data/orangeboard/devED/RTX/code/ARAX/NodeSynonymizer/node_synonymizer.sqlite [your_root_path]/RTX/code/ARAX/NodeSynonymizer/
 ```
+NOTE: If during a branch switch/merge/commit you get a complaint about `NodeNamesDescriptions_KGx.tsv` being an untracked files that would be overwritten, it is safe to delete `NodeNamesDescriptions.tsv`. After building the new NodeSynonymizer database, you will not need those files around any more.
+
+
+
 ### 3. Set up mySQL/RTXFeedback
 
 First run this, if necessary:
@@ -62,15 +52,15 @@ sudo apt install mysql-server
 Then run the following:
 ```
 sudo mysql
-> CREATE USER 'rt'@'localhost' IDENTIFIED BY 'xxxxxxxxxxx';  # password in RTX/code/config.json in your local repo
->  create database RTXFeedback;
+(or maybe something like `mysql -u root -p mysql` depending on your setup)
+> CREATE USER 'rt'@'localhost' IDENTIFIED BY 'xxxxxxxxxxx';  # password in $RTX/code/config.json in your local working area
+> CREATE DATABASE RTXFeedback;
 > GRANT ALL PRIVILEGES ON * . * TO 'rt'@'localhost';
 > exit;
 cd ~\RTX\code\UI\Feedback
 python3 reinitiatizeDatabase.py yes
 ```
 
-NOTE: If during a branch switch/merge/commit you get a complaint about `NodeNamesDescriptions.tsv` being an untracked file that would be overwritten, it is safe to delete `NodeNamesDescriptions.tsv`. After building the new KGNodeIndex, you will not need that file around any more.
 
 # Setting up local UI (optional)
 
