@@ -1,15 +1,19 @@
-## Steps for rolling out a new KG2 version to 'production'
+## Things that need updating when rolling out a new KG2 version
 
-1. Merge the `kg2-arax-integration` branch into `master`
-2. Roll out `master` to the server
-3. Edit the `KG2` slot in the master `config.json` on the server to point to the new KG2 endpoint
-4. Rebuild the `NodeSynonymizer`
-5. Rebuild and deploy kg2canonicalized (using the new `NodeSynonymizer`)
-6. Recreate the KG2 allowed node labels/predicate triples/relationship types CSVs [(here)](https://github.com/RTXteam/RTX/tree/master/code/ARAX/KnowledgeSources)
+Rebuild/edit and put copies in `/data/orangeboard/databases/kg2.X.X` on the server:
+
+1. `config.json`
+2. NodeSynonymizer (`node_synonymizer.sqlite`)
+3. NGD database (`curie_to_pmids.sqlite`)
+4. COHD database (`COHDdatabase_vX.X.db`)
+5. predict drug treats disease database (?)
+
+Rebuild and push to the branch being used for integration (currently `kg2-arax-integration`):
+
+1. KG2 allowed node labels/predicate triples/relationship types CSVs [(here)](https://github.com/RTXteam/RTX/tree/master/code/ARAX/KnowledgeSources)
     * `cd RTX/code/ARAX/KnowledgeSources`
     * `python3 create_csv_of_kp_predicate_triples.py`
-7. Try running the pytest suite (note that some tests using a local database like COHD/ngd may fail until step 8 is complete)
-8. Rebuild and deploy any local databases that depend on KG2:
-    * NGD database
-    * COHD database?
-    * Predict drug treats disease database?
+
+Rebuild and deploy to a new test instance:
+
+1. kg2canonicalized
