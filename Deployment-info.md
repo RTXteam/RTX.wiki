@@ -1,6 +1,6 @@
 ## Things that need updating when rolling out a new KG2 version
 
-Rebuild/edit and put copies in `/data/orangeboard/databases/kg2.X.X` on the server:
+Rebuild/edit and put copies in `/data/orangeboard/databases/KG2.X.X` on the server:
 
 1. `config.json`
 2. NodeSynonymizer (`node_synonymizer.sqlite`)
