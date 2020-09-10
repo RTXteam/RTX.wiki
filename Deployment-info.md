@@ -6,7 +6,7 @@ Rebuild/edit and put copies in `/data/orangeboard/databases/kg2.X.X` on the serv
 2. NodeSynonymizer (`node_synonymizer.sqlite`)
 3. NGD database (`curie_to_pmids.sqlite`)
 4. COHD database (`COHDdatabase_vX.X.db`)
-5. predict drug treats disease database (?)
+5. predict drug treats disease database (`GRAPH.sqlite`)
 
 Rebuild and push to the branch being used for integration (currently `kg2-arax-integration`):
 
