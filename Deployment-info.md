@@ -14,6 +14,7 @@ Rebuild and push to the branch being used for integration (currently `kg2-arax-i
 1. KG2 allowed node labels/predicate triples/relationship types CSVs [(here)](https://github.com/RTXteam/RTX/tree/master/code/ARAX/KnowledgeSources)
     * `cd RTX/code/ARAX/KnowledgeSources`
     * `python3 create_csv_of_kp_predicate_triples.py`
+2. any other code changes needed due to schema changes or the like in the new KG2 version
 
 Rebuild and deploy to a test neo4j instance:
 
