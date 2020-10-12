@@ -8,9 +8,9 @@ Rebuild/edit and put copies in `/data/orangeboard/databases/KG2.X.X` on the serv
 4. COHD database (`COHDdatabase_vX.X.db`)
 5. Predict drug treats disease database (`GRAPH.sqlite`)
 
-Push to the branch being used for integration (currently `kg2-arax-integration`):
+Push to a branch (e.g., the `kg2-arax-integration` branch):
 
-1. Newly generated KG2 allowed node labels/predicate triples/relationship types CSVs [(here)](https://github.com/RTXteam/RTX/tree/master/code/ARAX/KnowledgeSources)
+1. Newly generated KG2 allowed node_labels/predicate_triples/relationship_types CSVs [(here)](https://github.com/RTXteam/RTX/tree/master/code/ARAX/KnowledgeSources)
     * `cd RTX/code/ARAX/KnowledgeSources`
     * `python3 create_csv_of_kp_predicate_triples.py`
 2. Any other code changes needed due to schema changes or the like in the new KG2 version
