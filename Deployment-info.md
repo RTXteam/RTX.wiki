@@ -14,6 +14,7 @@ Push to a branch (e.g., the `kg2-arax-integration` branch):
     * `cd RTX/code/ARAX/KnowledgeSources`
     * `python3 create_csv_of_kp_predicate_triples.py`
 2. Any other code changes needed due to schema changes or the like in the new KG2 version
+    * In particular, `expand` may need to be adjusted
 
 Rebuild and deploy to a test neo4j instance:
 
