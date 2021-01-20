@@ -150,6 +150,24 @@ $sudo mysql
 >set password for 'rt'@'localhost'='PASSWORD';
 ```
 
+# Testing
+Pytest tests are included at: `RTX/code/ARAX/test/`
+To run all tests, `cd` to that folder and run
+```
+pytest -v .
+```
+To run the tests in a specific file
+```
+pytest -v <file.py>
+```
+To run a specific test:
+```
+pytest -v <file.py> -k <a test like test_example_3>
+```
+To run the slow tests:
+```
+pytest -v --runslow
+```
 
 
 
