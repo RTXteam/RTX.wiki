@@ -50,7 +50,7 @@ Step 1) Install one more needed modules for CORS support
 pip3 install flask_cors
 
 Step 2) Edit the code/UI/interactive/rtx.js to point to your local machine (don't commit this to the repo!)
-line 13 of code/UI/interactive/rtx.js should become:
+line 14 of code/UI/interactive/rtx.js should become:
 var baseAPI = "http://localhost:5001/devED/";
 
 Step 3) Start the Flask server (blocks this shell and runs until ^C)
