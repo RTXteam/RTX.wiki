@@ -41,26 +41,6 @@ NOTE: If during a branch switch/merge/commit you get a complaint about `NodeName
 
 
 
-### 3. Set up mySQL/RTXFeedback
-
-First run this, if necessary:
-```
-sudo apt update
-sudo apt install mysql-server
-```
-
-Then run the following:
-```
-sudo mysql
-(or maybe something like `mysql -u root -p mysql` depending on your setup)
-> CREATE USER 'rt'@'localhost' IDENTIFIED BY 'xxxxxxxxxxx';  # password in $RTX/code/config.json in your local working area
-> CREATE DATABASE RTXFeedback;
-> GRANT ALL PRIVILEGES ON * . * TO 'rt'@'localhost';
-> exit;
-cd ~\RTX\code\UI\Feedback
-python3 reinitiatizeDatabase.py yes
-```
-
 
 # Setting up local UI (optional)
 
@@ -69,24 +49,25 @@ If you are running ARAX_query and friends on your local machine and are generati
 Step 1) Install one more needed modules for CORS support
 pip3 install flask_cors
 
-Step 2) Pull the latest __main__.py from the demo branch
-Need latest demo for code/UI/OpenAPI/python-flask-server/swagger_server/__main__.py
-
-Step 3) Edit the rtx.js to point to your local machine (don't commit this to the repo!)
+Step 2) Edit the code/UI/interactive/rtx.js to point to your local machine (don't commit this to the repo!)
 line 13 of code/UI/interactive/rtx.js should become:
 var baseAPI = "http://localhost:5001/devED/";
 
-Step 4) Start the Flask server (blocks this shell and runs until ^C)
+Step 3) Start the Flask server (blocks this shell and runs until ^C)
 cd code/UI/OpenAPI/python-flask-server
-python3 -m swagger_server
+python3 -m openapi_server
 
-Step 5) Point your web browser to the UI files on your local filesystem, something like:
-file:///Repositories/GitHub/RTX/code/UI/interactive/index.html?m=2
-(the m number is the message id that you want to view in the UI)
+Step 4) Point your web browser to the UI files on your local filesystem, something like:
+file:///Repositories/GitHub/RTX/code/UI/interactive/index.html
+or
+file:///Repositories/GitHub/RTX/code/UI/interactive/index.html?r=1
+(the r number is the response id that you want to view in the UI)
 
-By changing the m number, you should be able to view the messages you are creating and storing via ARAQ_Query {make sure you don't have
+By changing the r number, you should be able to view the messages you are creating and storing via ARAQ_Query {make sure you don't have
 return(store=false)
-in your DSL otherwise there's no m number}
+in your DSL otherwise there's no r number}
+
+
 
 # For ARAX Developers: General software development guidelines
 
