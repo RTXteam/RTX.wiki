@@ -16,7 +16,7 @@ NOTE: Use **python 3.7**! (Other versions may result in errors.)
 git pull 
 ```
 
-If your `kg2_node_info.tsv`, `kg2_equivalencies`, and `kg2_synonyms.json` files are not already up to date (or you haven't created them yet), you should first do:
+If your `kg2_node_info.tsv`, `kg2_equivalencies.tsv`, and `kg2_synonyms.json` files are not already up to date (or you haven't created them yet), you should first do:
 ```
 cd $RTX/code/ARAX/NodeSynonymizer
 python3 dump_kg2_node_data.py
@@ -37,7 +37,7 @@ python3 node_synonymizer.py --lookup=rickets --kg_name=KG2
 ```
 scp ubuntu@arax.ncats.io:/data/orangeboard/databases/KG2.X.X/node_synonymizer.sqlite [your_root_path]/RTX/code/ARAX/NodeSynonymizer/
 ```
-NOTE: If during a branch switch/merge/commit you get a complaint about `NodeNamesDescriptions_KGx.tsv` being an untracked files that would be overwritten, it is safe to delete `NodeNamesDescriptions.tsv`. After building the new NodeSynonymizer database, you will not need those files around any more.
+NOTE: If during a branch switch/merge/commit you get a complaint about `kg2_node_info.tsv`, `kg2_equivalencies.tsv`, or `kg2_synonyms.json` being untracked files that would be overwritten, it is safe to delete them. After building the new NodeSynonymizer database, you will not need those files around any more.
 
 
 
