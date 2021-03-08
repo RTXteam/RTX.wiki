@@ -35,7 +35,7 @@ python3 node_synonymizer.py --lookup=rickets --kg_name=KG2
 
 **Alternatively, copy the database over**
 ```
-scp ubuntu@arax.ncats.io:/data/orangeboard/databases/KG2.X.X/node_synonymizer.sqlite [your_root_path]/RTX/code/ARAX/NodeSynonymizer/
+scp your_username@arax.ncats.io:/translator/data/orangeboard/databases/KG2.X.X/node_synonymizer_vX.X_KG2.X.X.sqlite $RTX/code/ARAX/NodeSynonymizer/
 ```
 NOTE: If during a branch switch/merge/commit you get a complaint about `kg2_node_info.tsv`, `kg2_equivalencies.tsv`, or `kg2_synonyms.json` being untracked files that would be overwritten, it is safe to delete them. After building the new NodeSynonymizer database, you will not need those files around any more.
 
