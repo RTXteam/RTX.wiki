@@ -16,12 +16,12 @@ NOTE: Use **python 3.7**! (Other versions may result in errors.)
 git pull 
 ```
 
-If your `NodeNameDescriptions` files are not already up to date (or you haven't created them yet), you should first do:
+If your `kg2_node_info.tsv`, `kg2_equivalencies`, and `kg2_synonyms.json` files are not already up to date (or you haven't created them yet), you should first do:
 ```
-cd $RTX/data/KGmetadata
-python3 dumpdata.py
+cd $RTX/code/ARAX/NodeSynonymizer
+python3 dump_kg2_node_data.py
 ```
-(These pull down a lot of data over the network and take 10+ minutes depending on network speed)
+(This pulls down a lot of data over the network and takes 10+ minutes depending on network speed)
 
 Then build the NodeSynonymizer database:
 (WARNING: The build process needs 25GB of free RAM to work! If that's not an option, or maybe it is faster anyway, see below about copying existing
