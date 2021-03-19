@@ -26,7 +26,7 @@ _Note: As databases are rebuilt, the new copy of `configv2.json` will need to be
 
 
 
-# Deployment Recipe
+# ARAX Deployment Recipe
 
 ## All but final step at user *rt* on arax.ncats.io
 
