@@ -1,24 +1,30 @@
-## Things that need updating when rolling out a new KG2 version
+# Moving ARAX to a new KG2 version
 
-Rebuild/edit and put copies in `/data/orangeboard/databases/KG2.X.X` on the server:
+#### Rebuild or edit and put copies in `/translator/data/orangeboard/databases/KG2.X.Y` on the server:
 
-1. `config.json`
-2. NodeSynonymizer (`node_synonymizer.sqlite`)
-3. NGD database (`curie_to_pmids.sqlite`)
-4. COHD database (`COHDdatabase_vX.X.db`)
-5. Predict drug treats disease database (`GRAPH.sqlite`, `LogModel.pkl`)
+1. `configv2.json` (should point to the new KG2)
+1. NodeSynonymizer
+1. NGD database
+1. COHD database
+1. DTD model
+1. DTD database
 
-Push to a branch (e.g., the `kg2-arax-integration` branch):
+_Note: As databases are rebuilt, the new copy of `configv2.json` will need to be updated to point to their new paths._
 
-1. Newly generated KG2 allowed node_labels/predicate_triples/relationship_types CSVs [(here)](https://github.com/RTXteam/RTX/tree/master/code/ARAX/KnowledgeSources)
+#### Build a new KG2c from the new KG2:
+* This must be done after items 1 and 2 above are done, but before items 3+ can be done
+* Update the new copy of `configv2.json` to point to this new KG2c
+
+#### Push to a branch (e.g., the `kg2-arax-integration` branch):
+
+1. Newly generated KG2/KG2c allowed node_labels/predicate_triples/relationship_types CSVs [(here)](https://github.com/RTXteam/RTX/tree/master/code/ARAX/KnowledgeSources)
     * `cd RTX/code/ARAX/KnowledgeSources`
     * `python3 create_csv_of_kp_predicate_triples.py`
 2. Any other code changes needed due to schema changes or the like in the new KG2 version
     * In particular, `expand` may need to be adjusted
+    * Whatever is needed to get the pytest suite passing :)
 
-Rebuild and deploy to a test neo4j instance:
 
-1. kg2canonicalized
 
 # Deployment Recipe
 
