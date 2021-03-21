@@ -17,7 +17,7 @@ _Note: As databases are rebuilt, the new copy of `configv2.json` will need to be
 
 #### Push to a branch (e.g., the `kg2-arax-integration` branch):
 
-1. Newly generated KG2/KG2c allowed node_labels/predicate_triples/relationship_types CSVs [(here)](https://github.com/RTXteam/RTX/tree/master/code/ARAX/KnowledgeSources)
+1. Newly generated KG2/KG2c allowed node labels, predicate triples, and relationship types CSVs [(here)](https://github.com/RTXteam/RTX/tree/master/code/ARAX/KnowledgeSources)
     * `cd RTX/code/ARAX/KnowledgeSources`
     * `python3 create_csv_of_kp_predicate_triples.py`
 2. Any other code changes needed due to schema changes or the like in the new KG2 version
