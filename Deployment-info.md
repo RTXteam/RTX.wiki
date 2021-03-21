@@ -24,7 +24,12 @@ _Note: As databases are rebuilt, the new copy of `configv2.json` will need to be
     * In particular, `expand` may need to be adjusted
     * Whatever is needed to get the pytest suite passing :)
 
+#### Test and roll out
 
+Once everything is rebuilt/edited, test everything together in a single dev environment. Once all is well:
+1. Merge whatever branch was used into `master`
+2. Roll `master` (and the new `configv2.json`) out to the KG2 API endpoint
+3. Roll `master` (and the new `configv2.json`) out to ARAX production
 
 # ARAX Deployment Recipe
 
