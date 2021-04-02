@@ -8,8 +8,6 @@ NOTE: Use **python 3.7**! (Other versions may result in errors.) Some sort of py
     * If you don't have an RSA key already, you'll need to [generate one](https://www.ssh.com/ssh/keygen/)
 1. Navigate to `RTX/code/ARAX/test` and run `pytest -v`
     * This will trigger automatic downloads of `confiv2.json` and all necessary databases
-1. Get set up to run the UI locally (see below section)
-    * You may or may not need this, depending on what you'll be working on
 
 
 
