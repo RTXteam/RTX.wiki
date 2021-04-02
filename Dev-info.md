@@ -1,16 +1,13 @@
 # Setting up for local dev work on ARAX
 
-### 1. General set up
+NOTE: Use **python 3.7**! (Other versions may result in errors.) Some sort of python environment management tool may be your friend (e.g., [pyenv](https://pypi.org/project/pyenv/), [virtualenv](https://pypi.org/project/virtualenv/)).
 
-NOTE: Use **python 3.7**! (Other versions may result in errors.)
-
-* Pull the repo
-* Navigate to `RTX/code` and do `pip install -r requirements.txt`
-* Give your public RSA key to another dev for authentication (if you don't have an RSA key already, you'll need to [generate one](https://www.ssh.com/ssh/keygen/))
-
-### 2. Trigger automatic downloads
-
-Navigate to `RTX/code/ARAX/test` and run `pytest -v` (this will trigger automatic downloads of `confiv2.json` and all necessary databases).
+1. Clone the RTX repo
+1. Navigate to `RTX/code` and do `pip install -r requirements.txt`
+1. Give your public RSA key to another dev for authentication
+    * If you don't have an RSA key already, you'll need to [generate one](https://www.ssh.com/ssh/keygen/)
+1. Navigate to `RTX/code/ARAX/test` and run `pytest -v`
+    * This will trigger automatic downloads of `confiv2.json` and all necessary databases
 
 
 # How to build the NodeSynonymizer
