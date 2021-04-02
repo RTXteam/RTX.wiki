@@ -9,7 +9,9 @@ NOTE: Use **python 3.7**! (Other versions may result in errors.)
 * Generate ssh RSA key and give to another dev for authentication
 
 
-### 2. Set up NodeSynonymizer (**Replaces KGNodeIndex**)
+### 2. How to build the NodeSynonymizer
+
+*Note: The synonymizer should be automatically downloaded into your dev environment upon running the pytest suite (or `ARAX_database_manager.py`). But if you need to build one yourself for some reason, this explains how to do so.*
 
 **How to build from scratch**:
 ```
@@ -24,18 +26,12 @@ python3 dump_kg2_node_data.py
 (This pulls down a lot of data over the network and takes 10+ minutes depending on network speed)
 
 Then build the NodeSynonymizer database:
-(WARNING: The build process needs 25GB of free RAM to work! If that's not an option, or maybe it is faster anyway, see below about copying existing
-database)
+(WARNING: The build process needs 25GB of free RAM to work!)
 ```
 cd $RTX/code/ARAX/NodeSynonymizer
 python3 sri_node_normalizer.py --build
 python3 node_synonymizer.py --build --kg_name=both
 python3 node_synonymizer.py --lookup=rickets --kg_name=KG2
-```
-
-**Alternatively, copy the database over**
-```
-scp your_username@arax.ncats.io:/translator/data/orangeboard/databases/KG2.X.X/node_synonymizer_vX.X_KG2.X.X.sqlite $RTX/code/ARAX/NodeSynonymizer/
 ```
 NOTE: If during a branch switch/merge/commit you get a complaint about `kg2_node_info.tsv`, `kg2_equivalencies.tsv`, or `kg2_synonyms.json` being untracked files that would be overwritten, it is safe to delete them. After building the new NodeSynonymizer database, you will not need those files around any more.
 
