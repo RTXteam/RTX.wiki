@@ -5,11 +5,15 @@
 NOTE: Use **python 3.7**! (Other versions may result in errors.)
 
 * Pull the repo
-* Install all `requirements.txt`
-* Generate ssh RSA key and give to another dev for authentication
+* Navigate to `RTX/code` and do `pip install -r requirements.txt`
+* Give your public RSA key to another dev for authentication (if you don't have an RSA key already, you'll need to [generate one](https://www.ssh.com/ssh/keygen/))
+
+### 2. Trigger automatic downloads
+
+Navigate to `RTX/code/ARAX/test` and run `pytest -v` (this will trigger automatic downloads of `confiv2.json` and all necessary databases).
 
 
-### 2. How to build the NodeSynonymizer
+# How to build the NodeSynonymizer
 
 *Note: The synonymizer should be automatically downloaded into your dev environment upon running the pytest suite (or `ARAX_database_manager.py`). But if you need to build one yourself for some reason, this explains how to do so.*
 
