@@ -10,6 +10,35 @@ NOTE: Use **python 3.7**! (Other versions may result in errors.) Some sort of py
     * This will trigger automatic downloads of `confiv2.json` and all necessary databases
 
 
+
+# Setting up local UI (optional)
+
+If you are running ARAX_query and friends on your local machine and are generating nice JSON, but you want to be able to visualize these JSON beasts through the UI, here's how you can do that (at least it worked for me on my Windows box):
+
+Step 1) Install one more needed modules for CORS support
+pip3 install flask_cors
+
+Step 2) Edit the code/UI/interactive/rtx.js to point to your local machine (don't commit this to the repo!)
+line 14 of code/UI/interactive/rtx.js should become:
+var baseAPI = "http://localhost:5001/devED/";
+
+Step 3) Start the Flask server (blocks this shell and runs until ^C)
+cd code/UI/OpenAPI/python-flask-server
+python3 -m openapi_server
+
+Step 4) Point your web browser to the UI files on your local filesystem, something like:
+file:///Repositories/GitHub/RTX/code/UI/interactive/index.html
+or
+file:///Repositories/GitHub/RTX/code/UI/interactive/index.html?r=1
+(the r number is the response id that you want to view in the UI)
+
+By changing the r number, you should be able to view the messages you are creating and storing via ARAQ_Query {make sure you don't have
+return(store=false)
+in your DSL otherwise there's no r number}
+
+
+
+
 # How to build the NodeSynonymizer
 
 *Note: The synonymizer should be automatically downloaded into your dev environment upon running the pytest suite (or `ARAX_database_manager.py`). But if you need to build one yourself for some reason, this explains how to do so.*
@@ -36,33 +65,6 @@ python3 node_synonymizer.py --lookup=rickets --kg_name=KG2
 ```
 NOTE: If during a branch switch/merge/commit you get a complaint about `kg2_node_info.tsv`, `kg2_equivalencies.tsv`, or `kg2_synonyms.json` being untracked files that would be overwritten, it is safe to delete them. After building the new NodeSynonymizer database, you will not need those files around any more.
 
-
-
-
-# Setting up local UI (optional)
-
-If you are running ARAX_query and friends on your local machine and are generating nice JSON, but you want to be able to visualize these JSON beasts through the UI, here's how you can do that (at least it worked for me on my Windows box):
-
-Step 1) Install one more needed modules for CORS support
-pip3 install flask_cors
-
-Step 2) Edit the code/UI/interactive/rtx.js to point to your local machine (don't commit this to the repo!)
-line 14 of code/UI/interactive/rtx.js should become:
-var baseAPI = "http://localhost:5001/devED/";
-
-Step 3) Start the Flask server (blocks this shell and runs until ^C)
-cd code/UI/OpenAPI/python-flask-server
-python3 -m openapi_server
-
-Step 4) Point your web browser to the UI files on your local filesystem, something like:
-file:///Repositories/GitHub/RTX/code/UI/interactive/index.html
-or
-file:///Repositories/GitHub/RTX/code/UI/interactive/index.html?r=1
-(the r number is the response id that you want to view in the UI)
-
-By changing the r number, you should be able to view the messages you are creating and storing via ARAQ_Query {make sure you don't have
-return(store=false)
-in your DSL otherwise there's no r number}
 
 
 
