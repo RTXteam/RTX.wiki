@@ -149,6 +149,14 @@ To run the slow tests:
 ```
 pytest -v --runslow
 ```
+To run the 'external' tests:
+```
+pytest -v --runexternal
+```
+To run **all** tests:
+```
+pytest -v --runslow --runexternal
+```
 
 
 
