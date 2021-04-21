@@ -1,0 +1,1 @@
+Please check out the navigation tabs to the right. Most of this information is for developers. If you are interested in the RTX/ARAX code base, please view this [README](https://github.com/RTXteam/RTX/blob/master/README.md). If you are interested in the RTX/ARAX knowledge graph (aka KG2), please view this [README](https://github.com/RTXteam/RTX/blob/master/code/kg2/README.md).
