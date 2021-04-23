@@ -5,7 +5,7 @@ NOTE: Use **python 3.7**! (Other versions may result in errors.) Some sort of py
 1. Clone the RTX repo
 1. Navigate to `RTX/code` and do `pip install -r requirements.txt`
 1. Give your public RSA key to another ARAX dev for authentication
-    * If you don't have an RSA key already, you'll need to [generate one](https://www.ssh.com/ssh/keygen/)
+    * If you don't have an RSA key already, you'll need to generate one
     * The dev will need to put your public key on `araxconfig.rtx.ai` and `arax.ncats.io`
 1. Navigate to `RTX/code/ARAX/test` and run `pytest -v`
     * This will trigger automatic downloads of `confiv2.json` and all necessary databases
