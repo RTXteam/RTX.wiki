@@ -4,9 +4,9 @@ This process essentially consists of building a new KG2c and other downstream da
 
 #### Build a new KG2c from this KG2 version:
 
-1. Build the new KG2c (will also build a node synonymizer)
-1. Host the new KG2c in Neo4j
-1. Load it into plover as well
+1. Build the new KG2c (will also build a node synonymizer) ([directions](https://github.com/RTXteam/RTX/tree/master/code/kg2/canonicalized#build-kg2canonicalized))
+1. Host the new KG2c in Neo4j ([directions](https://github.com/RTXteam/RTX/tree/master/code/kg2/canonicalized#host-kg2canonicalized-in-neo4j))
+1. Load it into plover as well ([directions](https://github.com/RTXteam/PloverDB#how-to-run))
 1. Put copies of these files (output by the KG2c build) into the KG2.X.Y directory on arax.ncats.io:
     * `kg2c_meta_kg.json`
     * `kg2c.sqlite` (rename appropriately to something like `kg2c_v1.0_KG2.X.Y.sqlite`)
