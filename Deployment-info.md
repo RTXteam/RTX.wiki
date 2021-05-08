@@ -33,10 +33,16 @@ _Note: As databases are rebuilt, the new copy of `configv2.json` will need to be
 
 #### Test and roll out
 
-Once everything is rebuilt/edited, test everything together in a single dev environment. Once all is well:
+Once everything is rebuilt/edited, test everything together in a single dev environment:
+* Save the new `configv2.json` as `config_local.json` in your local `RTX/code` directory
+    * This ensures that the new KG2c, plover, synonymizer, etc. will be used
+* Run the pytest suite, including slow tests (`pytest -v --runslow`)
+
+Once all is well:
 1. Merge whatever branch was used into `master`
-2. Roll `master` (and the new `configv2.json`) out to the KG2 API endpoint
-3. Roll `master` (and the new `configv2.json`) out to ARAX production
+1. Roll `master` (and the new `configv2.json`) out to the KG2 API endpoint
+1. Roll `master` (and the new `configv2.json`) out to ARAX production
+1. Make the new `configv2.json` the 'master' config file by putting it on araxconfig.rtx.ai
 
 # ARAX Deployment Recipe
 
