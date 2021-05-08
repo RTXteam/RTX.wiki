@@ -1,6 +1,6 @@
 # Moving ARAX to a new KG2 version
 
-This process essentially consists of building a new KG2c and other downstream databases off of this new KG2 version and putting copies of them on arax.ncats.io at `/translator/data/orangeboard/databases/KG2.X.Y`.
+This process essentially consists of building a new KG2c and other downstream databases off of this new KG2 version and putting necessary files on arax.ncats.io at `/translator/data/orangeboard/databases/KG2.X.Y`.
 
 #### Build a new KG2c from this KG2 version:
 
