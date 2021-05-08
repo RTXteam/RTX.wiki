@@ -1,9 +1,20 @@
 # Moving ARAX to a new KG2 version
 
-#### Rebuild or edit and put copies in `/translator/data/orangeboard/databases/KG2.X.Y` on the server:
+This process essentially consists of building a new KG2c and other downstream databases off of this new KG2 version and putting copies of them on arax.ncats.io at `/translator/data/orangeboard/databases/KG2.X.Y`.
 
-1. `configv2.json` (should point to the new KG2)
-1. NodeSynonymizer
+#### Build a new KG2c from this KG2 version:
+
+1. Build the new KG2c (will also build a node synonymizer)
+1. Host the new KG2c in Neo4j
+1. Load it into plover as well
+1. Put copies of these files (output by the KG2c build) into the KG2.X.Y directory on arax.ncats.io:
+    * `kg2c_meta_kg.json`
+    * `kg2c.sqlite` (rename appropriately to something like `kg2c_v1.0_KG2.X.Y.sqlite`)
+    * `node_synonymizer.sqlite` (rename appropriately to something like `node_synonymizer_v1.0_KG2.X.Y.sqlite`)
+1. Start a new `configv2.json` that points to this new KG2c, plover, kg2c sqlite, and node synonymizer and put it in the KG2.X.Y directory
+
+#### Rebuild other downstream databases and put copies in the KG2.X.Y directory on arax.ncats.io:
+
 1. NGD database
 1. COHD database
 1. DTD model
@@ -11,11 +22,7 @@
 
 _Note: As databases are rebuilt, the new copy of `configv2.json` will need to be updated to point to their new paths._
 
-#### Build a new KG2c from the new KG2:
-* This must be done after items 1 and 2 above are done, but before items 3+ can be done
-* Update the new copy of `configv2.json` to point to this new KG2c
-
-#### Push to a branch (e.g., the `kg2-arax-integration` branch):
+#### Push to a branch (e.g., `kg2-integration`):
 
 1. Newly generated KG2/KG2c allowed node labels, predicate triples, and relationship types CSVs [(here)](https://github.com/RTXteam/RTX/tree/master/code/ARAX/KnowledgeSources)
     * `cd RTX/code/ARAX/KnowledgeSources`
