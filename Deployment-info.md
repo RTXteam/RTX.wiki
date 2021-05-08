@@ -22,7 +22,7 @@ This process essentially consists of building a new KG2c and other downstream da
 
 _Note: As databases are rebuilt, the new copy of `configv2.json` will need to be updated to point to their new paths._
 
-#### Push to a branch (e.g., `kg2-integration`):
+#### Push any necessary code changes to a branch (e.g., `kg2-integration`):
 
 1. Newly generated KG2/KG2c allowed node labels, predicate triples, and relationship types CSVs [(here)](https://github.com/RTXteam/RTX/tree/master/code/ARAX/KnowledgeSources)
     * `cd RTX/code/ARAX/KnowledgeSources`
