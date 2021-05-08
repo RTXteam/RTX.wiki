@@ -38,7 +38,7 @@ Once everything is rebuilt/edited, test everything together in a single dev envi
     * This ensures that the new KG2c, plover, synonymizer, etc. will be used
 * Run the pytest suite, including slow tests (`pytest -v --runslow`)
 
-Once all is well:
+Once all is well and everyone is ready for this new KG2 version to be used by production:
 1. Merge whatever branch was used into `master`
 1. Roll `master` (and the new `configv2.json`) out to the KG2 API endpoint
 1. Roll `master` (and the new `configv2.json`) out to ARAX production
