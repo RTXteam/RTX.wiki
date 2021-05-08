@@ -11,7 +11,7 @@ This process essentially consists of building a new KG2c and other downstream da
     * `kg2c_meta_kg.json`
     * `kg2c.sqlite` (rename appropriately to something like `kg2c_v1.0_KG2.X.Y.sqlite`)
     * `node_synonymizer.sqlite` (rename appropriately to something like `node_synonymizer_v1.0_KG2.X.Y.sqlite`)
-1. Start a new `configv2.json` that points to this new KG2c, plover, kg2c sqlite, and node synonymizer and put it in the KG2.X.Y directory
+1. Start a new `configv2.json` that points to this new KG2c, plover, KG2c sqlite, and node synonymizer and put it in the KG2.X.Y directory
 
 #### Rebuild other downstream databases and put copies in the KG2.X.Y directory on arax.ncats.io:
 
