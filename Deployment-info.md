@@ -13,7 +13,7 @@ ARAX runs within a Docker container `rtx1` that has Ubuntu 16.04 as the base ima
 * mysql version 14.14 (Distrib 5.7.19)
 * git version 2.7.4
 * Neo4j version 3.2.6, Community Version (within the `rtx1` ARAX server container, Neo4j is a legacy dependency ; most Neo4j usage is via a Neo4j server `kg2canonicalized.rtx.ai` that is hosted separately from `arax.ncats.io`)
-* OpenAPI version 3.0.1
+* OpenAPI version 3.0.1 for code generation of interface python classes for the API
 
 # Moving ARAX to a new KG2 version
 
