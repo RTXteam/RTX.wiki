@@ -1,6 +1,6 @@
 # Capacity
 
-The production ARAX server (API endpoint) is hosted in AWS EC2 on an instance with 16 processors, 64 GiB of memory, a 32 GiB root filesystem, and a 1 TiB filesystem mounted as `/translator`. The host OS is Ubuntu 18.04.
+The production ARAX server (API endpoint) is hosted in AWS EC2 on an instance with 16 processors, 64 GiB of memory, a 32 GiB root filesystem, and a 1 TiB filesystem mounted as `/translator`. The host OS is Ubuntu 18.04 and is equipped with Docker version 19.03.12. Nginx running in the host OS is used as the TLS endpoint. ARAX runs within a Docker container that has Ubuntu 16.04 as the base image within the container.
 
 # Moving ARAX to a new KG2 version
 
