@@ -1,3 +1,7 @@
+# Capacity
+
+The production ARAX server (API endpoint) is hosted in AWS EC2 on an instance with 16 processors, 64 GiB of memory, a 32 GiB root filesystem, and a 1 TiB filesystem mounted as `/translator`. The host OS is Ubuntu 18.04.
+
 # Moving ARAX to a new KG2 version
 
 This process essentially consists of building a new KG2c and other downstream databases off of this new KG2 version and putting necessary files on arax.ncats.io at `/translator/data/orangeboard/databases/KG2.X.Y`.
