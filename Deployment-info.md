@@ -4,7 +4,7 @@ The production ARAX server (API endpoint) is hosted in AWS EC2 on an instance wi
 * Docker version 19.03.12 for containerization
 * Nginx version 1.14.0 (OpenSSL 1.1.1) for TLS termination (proxying 443 to 8080). 
 
-ARAX runs within a Docker container `rtx1` that has Ubuntu 16.04 as the base image within the container, and that uses the following stack:
+ARAX runs within a Docker container `rtx1` that has Ubuntu 16.04 as the base image within the container, and that uses the following stack within the container:
 * Apache version 2.4.18 as the webserver
 * Flask version 1.1.2 as WSGI web application framework
 * OpenSSH 7.2p2 (with OpenSSL 1.0.2g)
