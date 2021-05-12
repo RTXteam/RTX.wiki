@@ -8,6 +8,7 @@ ARAX runs within a Docker container `rtx1` that has Ubuntu 16.04 as the base ima
 * Apache version 2.4.18 as the webserver
 * Flask version 1.1.2 as WSGI web application framework
 * OpenSSH 7.2p2 (with OpenSSL 1.0.2g)
+* python3.7.3 (see the [ARAX requirements file](https://github.com/RTXteam/RTX/blob/master/requirements.txt) for packages)
 
 # Moving ARAX to a new KG2 version
 
