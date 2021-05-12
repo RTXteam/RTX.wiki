@@ -61,7 +61,7 @@ Once all is well and everyone is ready for this new KG2 version to be used by pr
 # ARAX Deployment Recipe
 
 All but the final step are to be executed within the `rtx1` docker container as user `rt`.
-From the host OS, logging into the container and becoming user `rt` would entail:
+From the host OS, logging into the `rtx1` container and becoming user `rt` would entail:
 ```
 sudo docker exec -it rtx1 bash -c "su - rt"
 ```
