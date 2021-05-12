@@ -140,4 +140,4 @@ tail -f /tmp/RTX_OpenAPI_$INST.elog
 
 ## Capacity
 
-The KG2 KP runs in an AWS EC2 instance of type `r5a.4xlarge` with 100 GiB of storage.
+The KG2 KP runs in an AWS EC2 instance of type `r5a.4xlarge` with 100 GiB of storage, with an Ubuntu 18.04 AMI.
