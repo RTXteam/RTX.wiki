@@ -66,8 +66,6 @@ From the host OS, logging into the `rtx1` container and becoming user `rt` would
 sudo docker exec -it rtx1 bash -c "su - rt"
 ```
 
-## All but final step at user *rt* on arax.ncats.io
-
 ## Database cache area
 Outside container is /data/orangeboard/databases/KG2.3.4
 
