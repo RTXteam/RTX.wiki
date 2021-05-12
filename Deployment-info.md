@@ -1,6 +1,6 @@
 # Capacity
 
-The production ARAX server (API endpoint) is hosted in AWS EC2 on an instance with 16 processors, 64 GiB of memory, a 32 GiB root filesystem, and a 1 TiB filesystem mounted as `/translator`. The host OS is Ubuntu 18.04 and it has the following stack:
+The production ARAX server (API endpoint) `arax.ncats.io` is hosted in AWS EC2 on an instance with 16 processors, 64 GiB of memory, a 32 GiB root filesystem, and a 1 TiB filesystem mounted as `/translator`. The host OS is Ubuntu 18.04 and it has the following stack:
 * Docker version 19.03.12 for containerization
 * Nginx version 1.14.0 (OpenSSL 1.1.1) for TLS termination (proxying 443 to 8080). 
 
@@ -58,6 +58,12 @@ Once all is well and everyone is ready for this new KG2 version to be used by pr
 1. Make the new `configv2.json` the 'master' config file by putting it on araxconfig.rtx.ai
 
 # ARAX Deployment Recipe
+
+All but the final step are to be executed within the `rtx1` docker container as user `rt`.
+From the host OS, logging into the container and becoming user `rt` would entail:
+```
+sudo docker exec -it rtx1 bash -c "su - rt"
+```
 
 ## All but final step at user *rt* on arax.ncats.io
 
