@@ -1,4 +1,4 @@
-# Capacity
+# Capacity and technology stack
 
 The production ARAX server (API endpoint) `arax.ncats.io` is hosted in AWS EC2 on an instance with 16 processors, 64 GiB of memory, a 32 GiB root filesystem, and a 1 TiB filesystem mounted as `/translator`. The host OS is Ubuntu 18.04 and it has the following stack:
 * Docker version 19.03.12 for containerization
