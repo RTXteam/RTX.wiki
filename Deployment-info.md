@@ -9,7 +9,7 @@ ARAX runs within a Docker container `rtx1` that has Ubuntu 16.04 as the base ima
 * Apache version 2.4.18 as the webserver
 * Flask version 1.1.2 as WSGI web application framework
 * OpenSSH version 7.2p2 (with OpenSSL 1.0.2g)
-* python version 3.7.3 (see the [ARAX requirements file](https://github.com/RTXteam/RTX/blob/master/requirements.txt) for packages)
+* python version 3.7.3 (we are using the system python, `/usr/bin/python`; see the [ARAX requirements file](https://github.com/RTXteam/RTX/blob/master/requirements.txt) for packages)
 * mysql version 14.14 (Distrib 5.7.19)
 * git version 2.7.4
 * Neo4j version 3.2.6, Community Version (within the `rtx1` ARAX server container, Neo4j is a legacy dependency ; most Neo4j usage is via a Neo4j server `kg2canonicalized.rtx.ai` that is hosted separately from `arax.ncats.io`)
