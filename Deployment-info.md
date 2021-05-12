@@ -29,7 +29,7 @@ This process essentially consists of building a new KG2c and other downstream da
     * `node_synonymizer.sqlite` (rename appropriately to something like `node_synonymizer_v1.0_KG2.X.Y.sqlite`)
 1. Start a new `configv2.json` that points to this new KG2c, plover, KG2c sqlite, and node synonymizer and put it in the KG2.X.Y directory
 
-#### Rebuild other downstream databases and put copies in the KG2.X.Y directory on arax.ncats.io:
+#### Rebuild other downstream databases and put copies in the `/translator/data/orangeboard/databases/KG2.X.Y` directory (host OS) on `arax.ncats.io`:
 
 1. NGD database
 1. COHD database
