@@ -136,6 +136,11 @@ sleep 1
 
 tail -f /tmp/RTX_OpenAPI_$INST.elog
 
+## Where are error log files?
+
+- Apache2 logfile: inside the container, `/var/log/apache2/error.log`
+- Python flask server logfile: inside the container, `/tmp/RTX_OpenAPI_XXXXXXXX.elog`, where instead of `XXXXXXXX`, substitute the deployment label like `production`, `test`, `legacy`, etc.
+
 # KG2 KP 
 
 ## Capacity and technology stack
