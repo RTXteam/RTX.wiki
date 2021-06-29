@@ -51,3 +51,24 @@
 ```
  * Starting system RTX_OpenAPI_production daemon                         [ OK ]
 ```
+
+# But what if the whole container has gone down?
+
+1. Check the list of containers `sudo docker ps -a`
+2a. If the container `rtx1` is running but is not responding restart it with `sudo docker restart rtx1`
+2b. Otherwise if it is stopped start it with `sudo docker start rtx1`
+3. get into the docker container: `sudo docker exec -ti rtx1 bash`
+4. Start all of the commonly used services:
+```
+service apache2 start
+service apache-htcacheclean start
+service mysql start
+service RTX_Complete start
+service RTX_OpenAPI_production start
+service RTX_OpenAPI_beta start
+service RTX_OpenAPI_test start
+service RTX_OpenAPI_devED start
+service RTX_OpenAPI_devLM start
+service RTX_OpenAPI_kg2 start
+```
+5. Wait a few seconds and double check that it is running at arax.ncats.io
