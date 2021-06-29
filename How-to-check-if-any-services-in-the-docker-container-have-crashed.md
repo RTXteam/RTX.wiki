@@ -55,8 +55,9 @@
 # But what if the whole container has gone down?
 
 1. Check the list of containers `sudo docker ps -a`
-2a. If the container `rtx1` is running but is not responding restart it with `sudo docker restart rtx1`
-2b. Otherwise if it is stopped start it with `sudo docker start rtx1`
+2. (a) If the container `rtx1` is running but is not responding restart it with `sudo docker restart rtx1`
+
+   (b) Otherwise, if it is stopped start it with `sudo docker start rtx1`
 3. get into the docker container: `sudo docker exec -ti rtx1 bash`
 4. Start all of the commonly used services:
 ```
