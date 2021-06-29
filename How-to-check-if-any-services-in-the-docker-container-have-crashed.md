@@ -54,7 +54,7 @@
 
 # But what if the whole container has gone down?
 
-1. Check the list of containers `sudo docker ps -a`
+1. Check the list of containers: `sudo docker ps -a`
 2. (a) If the container `rtx1` is running but is not responding restart it with `sudo docker restart rtx1`
 
    (b) Otherwise, if it is stopped start it with `sudo docker start rtx1`
