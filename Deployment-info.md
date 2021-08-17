@@ -18,49 +18,10 @@ ARAX runs within a Docker container `rtx1` (which maps host TCP port 8080 to wit
 
 # Moving ARAX to a new KG2 version
 
-This process essentially consists of building a new KG2c and other downstream databases off of this new KG2 version and putting necessary files on arax.ncats.io at `/translator/data/orangeboard/databases/KG2.X.Y`.
+This process essentially consists of building a new KG2c and other downstream databases off of this new KG2 version and putting necessary files on arax.ncats.io.
 
-#### Build a new KG2c from this KG2 version:
+See [this Github issue template](https://github.com/RTXteam/RTX/blob/master/ISSUE_TEMPLATES/kg2rollout.md) for steps to roll-out a new KG2 version. You can create a new issue from this template at: https://github.com/RTXteam/RTX/issues/new?template=kg2rollout.md.
 
-1. Build the new KG2c (will also build a node synonymizer) ([directions](https://github.com/RTXteam/RTX/tree/master/code/kg2/canonicalized#build-kg2canonicalized))
-1. Host the new KG2c in Neo4j ([directions](https://github.com/RTXteam/RTX/tree/master/code/kg2/canonicalized#host-kg2canonicalized-in-neo4j))
-1. Load it into plover as well ([directions](https://github.com/RTXteam/PloverDB#how-to-run))
-1. Put copies of these files (output by the KG2c build) into the KG2.X.Y directory on arax.ncats.io:
-    * `kg2c_meta_kg.json`
-    * `kg2c.sqlite` (rename appropriately to something like `kg2c_v1.0_KG2.X.Y.sqlite`)
-    * `node_synonymizer.sqlite` (rename appropriately to something like `node_synonymizer_v1.0_KG2.X.Y.sqlite`)
-1. Start a new `configv2.json` that points to this new KG2c, plover, KG2c sqlite, and node synonymizer and put it in the KG2.X.Y directory
-
-#### Rebuild other downstream databases and put copies in the `/translator/data/orangeboard/databases/KG2.X.Y` directory (host OS) on `arax.ncats.io`:
-
-1. NGD database
-1. COHD database
-1. DTD model
-1. DTD database
-
-_Note: As databases are rebuilt, the new copy of `configv2.json` will need to be updated to point to their new paths._
-
-#### Push any necessary code changes to a branch (e.g., `kg2-integration`):
-
-1. Newly generated KG2/KG2c allowed node labels, predicate triples, and relationship types CSVs [(here)](https://github.com/RTXteam/RTX/tree/master/code/ARAX/KnowledgeSources)
-    * `cd RTX/code/ARAX/KnowledgeSources`
-    * `python3 create_csv_of_kp_predicate_triples.py`
-2. Any other code changes needed due to schema changes or the like in the new KG2 version
-    * In particular, `expand` may need to be adjusted
-    * Whatever is needed to get the pytest suite passing :)
-
-#### Test and roll out
-
-Once everything is rebuilt/edited, test everything together in a single dev environment:
-* Save the new `configv2.json` as `config_local.json` in your local `RTX/code` directory
-    * This ensures that the new KG2c, plover, synonymizer, etc. will be used
-* Run the pytest suite, including slow tests (`pytest -v --runslow`)
-
-Once all is well and everyone is ready for this new KG2 version to be used by production:
-1. Merge whatever branch was used into `master`
-1. Roll `master` (and the new `configv2.json`) out to the KG2 API endpoint
-1. Roll `master` (and the new `configv2.json`) out to ARAX production
-1. Make the new `configv2.json` the 'master' config file by putting it on araxconfig.rtx.ai
 
 # ARAX Deployment Recipe
 
