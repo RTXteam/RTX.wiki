@@ -115,7 +115,7 @@ First enter the container:
 ```
 sudo docker exec -ti rtx1 bash
 ```
-Kill all python processes (this cause all RTX services to stop working correctly since they run python):
+Kill all python processes (this causes all RTX services to stop working correctly since they run python):
 ```
 killall python3
 ```
