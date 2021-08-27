@@ -121,13 +121,13 @@ killall python3
 ```
 Then to restart, run:
 ```
-service RTX_OpenAPI_production restart
-service RTX_OpenAPI_devED restart
-service RTX_OpenAPI_kg2 restart
-service RTX_Complete restart
-service RTX_OpenAPI_test restart
-service RTX_OpenAPI_beta restart
-service RTX_OpenAPI_devLM restart
+service RTX_OpenAPI_production start
+service RTX_OpenAPI_devED start
+service RTX_OpenAPI_kg2 start
+service RTX_Complete start
+service RTX_OpenAPI_test start
+service RTX_OpenAPI_beta start
+service RTX_OpenAPI_devLM start
 service RTX_OpenAPI_kg2NewFmt start
 service RTX_OpenAPI_NewFmt start
 ```
