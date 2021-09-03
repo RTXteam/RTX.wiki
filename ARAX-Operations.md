@@ -22,6 +22,10 @@ This is a draft operations page for the ARAX system. It is not complete. We are 
 
 # To fix arax.ncats.io when it's hanging
 
+Log into the instance:
+```
+ssh username@arax.ncats.io
+```
 Enter the container:
 ```
 sudo docker exec -ti rtx1 bash
