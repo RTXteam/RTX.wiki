@@ -111,7 +111,11 @@ See [this Github issue template](https://github.com/RTXteam/RTX/blob/master/ISSU
 
 # To fix arax.ncats.io when it's hanging
 
-First enter the container:
+If the container is not already running, start it with:
+```
+sudo docker start rtx1
+```
+Then enter the container:
 ```
 sudo docker exec -ti rtx1 bash
 ```
