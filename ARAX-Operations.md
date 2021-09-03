@@ -1,8 +1,10 @@
-# Caveat
+# Scope
 
 This is a draft operations page for the ARAX system. It is not complete. We are working on filling it with instructions and procedures.
 
-# What to do when NCATS restarts the `arax.ncats.io` instance
+# SOPs
+
+## What to do when NCATS restarts the `arax.ncats.io` instance
 
 1. establish a remote terminal session in the instance: `ssh username@arax.ncats.io`; you have to know what your Linux username on `arax.ncats.io` is, and it may not be the one you use on your home institution systems or dev system.
 2. start the `rtx1` container: `sudo docker start rtx1`
