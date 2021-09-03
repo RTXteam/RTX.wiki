@@ -26,7 +26,7 @@ Log into the instance:
 ```
 ssh username@arax.ncats.io
 ```
-Enter the container:
+Enter the `rtx1` container:
 ```
 sudo docker exec -ti rtx1 bash
 ```
