@@ -22,13 +22,13 @@ This is a draft operations page for the ARAX system. It is not complete. We are 
 9. start `apache2` inside the container: `sudo docker exec rtx1 service apache2 start`
 10. point your browser at https://arax.ncats.io and run a test query. Also test out the autocompleter.
 
-# To fix arax.ncats.io when it's hanging
+## How To fix `arax.ncats.io` when it's hanging
 
-Log into the instance:
+Log into the `arax.ncats.io` instance:
 ```
 ssh username@arax.ncats.io
 ```
-Enter the `rtx1` container:
+Enter the `rtx1` Docker container:
 ```
 sudo docker exec -ti rtx1 bash
 ```
@@ -48,4 +48,4 @@ service RTX_OpenAPI_devLM start
 service RTX_OpenAPI_kg2NewFmt start
 service RTX_OpenAPI_NewFmt start
 ```
-Note that the last two services are only relevant when we're bridging TRAPI versions.
+Note that the last two services are only relevant during the interim period where we are transitioning between TRAPI versions, and thus have separate ARAX and RTX-KG2 endpoints for the previous TRAPI version (1.1) and the new TRAPI version (1.2).
