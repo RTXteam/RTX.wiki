@@ -10,6 +10,13 @@ This is a draft operations page for the ARAX system. It is not complete. We are 
 4. start the autocomplete service inside the container: `sudo docker exec -it rtx1 service RTX_Complete start`
 5. start flask inside the container: `sudo docker exec -it rtx1 service RTX_OpenAPI_production start`
 6. (for any other ARAX UI endpoints like "beta" or "devED", do the same as above but substituting the other endpoint name instead of "production")
+ - `devED`
+ - `kg2`
+ - `test`
+ - `beta`
+ - `devLM`
+ - `kg2NewFmt`
+ - `NewFmt`
 7. start apache2 inside the container: `sudo docker exec -it rtx1 service apache2 start`
 8. point your browser at https://arax.ncats.io and run a test query
 
