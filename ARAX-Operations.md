@@ -22,7 +22,7 @@ This is a draft operations page for the ARAX system. It is not complete. We are 
 
 # What to do when arax.ncats.io is hanging (but doesn't have to be restarted)
 
-Enter the container:
+`ssh` into arax.ncats.io and enter the container:
 ```
 sudo docker exec -ti rtx1 bash
 ```
