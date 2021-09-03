@@ -8,38 +8,16 @@ This is a draft operations page for the ARAX system. It is not complete. We are 
 2. start the `rtx1` container: `sudo docker start rtx1`
 3. start mysql inside the container: `sudo docker exec -it rtx1 service mysql start`
 4. start the autocomplete service inside the container: `sudo docker exec -it rtx1 service RTX_Complete start`
-5. start flask inside the container: `sudo docker exec -it rtx1 service RTX_OpenAPI_production start`
-6. (for any other ARAX UI endpoints like "beta" or "devED", do the same as above but substituting the other endpoint name instead of "production")
+5. start the KG2 service inside the container: `sudo docker exec -it rtx1 service RTX_OpenAPI_kg2 start`
+6. (for any other KG2 endpoints like "kg2NewFmt", do the same as above but substituting the other endpoint name, i.e., "kg2NewFmt" instead of "kg2")
+7. start flask inside the container: `sudo docker exec -it rtx1 service RTX_OpenAPI_production start`
+8. (for any other ARAX UI endpoints like "beta" or "devED", do the same as above but substituting the other endpoint name instead of "production")
  - `devED`
- - `kg2`
  - `test`
  - `beta`
  - `devLM`
- - `kg2NewFmt`
  - `NewFmt`
-7. start apache2 inside the container: `sudo docker exec -it rtx1 service apache2 start`
-8. point your browser at https://arax.ncats.io and run a test query
+9. start apache2 inside the container: `sudo docker exec -it rtx1 service apache2 start`
+10. point your browser at https://arax.ncats.io and run a test query
 
-# What to do when arax.ncats.io is hanging (but doesn't have to be restarted)
 
-`ssh` into arax.ncats.io and enter the container:
-```
-sudo docker exec -ti rtx1 bash
-```
-Kill all python processes (this causes all RTX services to stop working correctly since they run python):
-```
-killall python3
-```
-Then to restart, run:
-```
-service RTX_OpenAPI_production start
-service RTX_OpenAPI_devED start
-service RTX_OpenAPI_kg2 start
-service RTX_Complete start
-service RTX_OpenAPI_test start
-service RTX_OpenAPI_beta start
-service RTX_OpenAPI_devLM start
-service RTX_OpenAPI_kg2NewFmt start
-service RTX_OpenAPI_NewFmt start
-```
-Note that the last two services are only relevant when we're bridging TRAPI versions.
