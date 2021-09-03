@@ -108,31 +108,3 @@ The KG2 KP runs in an AWS EC2 instance of type `r5a.4xlarge` with 100 GiB of sto
 This process essentially consists of building a new KG2c and other downstream databases off of this new KG2 version and putting necessary files on arax.ncats.io.
 
 See [this Github issue template](https://github.com/RTXteam/RTX/blob/master/ISSUE_TEMPLATES/kg2rollout.md) for steps to roll-out a new KG2 version. You can create a new issue from this template at: https://github.com/RTXteam/RTX/issues/new?template=kg2rollout.md.
-
-# To fix arax.ncats.io when it's hanging
-
-If the container is not already running, start it with:
-```
-sudo docker start rtx1
-```
-Then enter the container:
-```
-sudo docker exec -ti rtx1 bash
-```
-Kill all python processes (this causes all RTX services to stop working correctly since they run python):
-```
-killall python3
-```
-Then to restart, run:
-```
-service RTX_OpenAPI_production start
-service RTX_OpenAPI_devED start
-service RTX_OpenAPI_kg2 start
-service RTX_Complete start
-service RTX_OpenAPI_test start
-service RTX_OpenAPI_beta start
-service RTX_OpenAPI_devLM start
-service RTX_OpenAPI_kg2NewFmt start
-service RTX_OpenAPI_NewFmt start
-```
-Note that the last two services are only relevant when we're bridging TRAPI versions.
