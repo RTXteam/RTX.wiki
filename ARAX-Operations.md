@@ -7,20 +7,20 @@ This is a draft operations page for the ARAX system. It is not complete. We are 
 ## What to do when NCATS restarts the `arax.ncats.io` instance
 
 1. establish a remote terminal session in the instance: `ssh username@arax.ncats.io`; you have to know what your Linux username on `arax.ncats.io` is, and it may not be the one you use on your home institution systems or dev system. The rest of the steps below assume you are running commands in the bash shell in the host OS on `arax.ncats.io`.
-2. start the `rtx1` container: `sudo docker start rtx1`
-3. start mysql inside the container: `sudo docker exec rtx1 service mysql start`
-4. start the autocomplete service inside the container: `sudo docker exec -it rtx1 service RTX_Complete start`
-5. start the KG2 service inside the container: `sudo docker exec rtx1 service RTX_OpenAPI_kg2 start`
-6. (for any other KG2 endpoints like "kg2NewFmt", do the same as above but substituting the other endpoint name, i.e., "kg2NewFmt" instead of "kg2")
-7. start flask inside the container: `sudo docker exec rtx1 service RTX_OpenAPI_production start`
-8. (for any other ARAX UI endpoints like "beta" or "devED", do the same as above but substituting the other endpoint name instead of "production")
+2. start the `rtx1` Docker container: `sudo docker start rtx1`
+3. start `mysql` inside the container: `sudo docker exec rtx1 service mysql start`
+4. start the "autocomplete" service inside the container: `sudo docker exec -it rtx1 service RTX_Complete start`
+5. start the RTX-KG2 API service inside the container: `sudo docker exec rtx1 service RTX_OpenAPI_kg2 start`
+6. (for any other KG2 API endpoints like `kg2NewFmt`, do the same as above but substituting the other endpoint name, i.e., `kg2NewFmt` instead of `kg2`)
+7. start the production ARAX API inside the container: `sudo docker exec rtx1 service RTX_OpenAPI_production start`
+8. (for any other ARAX API endpoints like "beta" or "devED", do the same as above but substituting the other endpoint name instead of "production")
  - `devED`
  - `test`
  - `beta`
  - `devLM`
  - `NewFmt`
-9. start apache2 inside the container: `sudo docker exec rtx1 service apache2 start`
-10. point your browser at https://arax.ncats.io and run a test query
+9. start `apache2` inside the container: `sudo docker exec rtx1 service apache2 start`
+10. point your browser at https://arax.ncats.io and run a test query. Also test out the autocompleter.
 
 # To fix arax.ncats.io when it's hanging
 
