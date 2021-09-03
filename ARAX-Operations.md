@@ -20,4 +20,26 @@ This is a draft operations page for the ARAX system. It is not complete. We are 
 7. start apache2 inside the container: `sudo docker exec -it rtx1 service apache2 start`
 8. point your browser at https://arax.ncats.io and run a test query
 
+# What to do when arax.ncats.io is hanging (but doesn't have to be restarted)
 
+Enter the container:
+```
+sudo docker exec -ti rtx1 bash
+```
+Kill all python processes (this causes all RTX services to stop working correctly since they run python):
+```
+killall python3
+```
+Then to restart, run:
+```
+service RTX_OpenAPI_production start
+service RTX_OpenAPI_devED start
+service RTX_OpenAPI_kg2 start
+service RTX_Complete start
+service RTX_OpenAPI_test start
+service RTX_OpenAPI_beta start
+service RTX_OpenAPI_devLM start
+service RTX_OpenAPI_kg2NewFmt start
+service RTX_OpenAPI_NewFmt start
+```
+Note that the last two services are only relevant when we're bridging TRAPI versions.
