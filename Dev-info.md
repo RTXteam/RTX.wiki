@@ -33,13 +33,19 @@ edit config.js to contain:
 ```
 
 Step 3) Start the Flask server (blocks this shell and runs until ^C)
+```
 cd code/UI/OpenAPI/python-flask-server
 python3 -m openapi_server
+```
 
 Step 4) Point your web browser to the UI files on your local filesystem, something like:
+```
 file:///Repositories/GitHub/RTX/code/UI/interactive/index.html
+```
 or
+```
 file:///Repositories/GitHub/RTX/code/UI/interactive/index.html?r=1
+```
 (the r number is the response id that you want to view in the UI)
 
 By changing the r number, you should be able to view the messages you are creating and storing via ARAQ_Query {make sure you don't have
