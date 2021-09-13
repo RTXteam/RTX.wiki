@@ -28,7 +28,7 @@ Step 2) Add a custom endpoint destination:
 cd code/UI/interactive
 cp config.js.example config.js
 edit config.js to contain:
-   config.base    = 'http://localhost:5000/';
+   config.base    = 'http://localhost:5001/';
    config.baseAPI = config.base + "api/arax/v1.2";
 ```
 
