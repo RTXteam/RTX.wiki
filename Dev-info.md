@@ -18,15 +18,19 @@ NOTE: Use **python 3.7**! (Other versions may result in errors.) Some sort of py
 If you are running ARAX_query and friends on your local machine and are generating nice JSON, but you want to be able to visualize these JSON beasts through the UI, here's how you can do that (at least it worked for me on my Windows box):
 
 Step 1) Install one more needed modules for CORS support and make sure connexion[swagger-ui] are installed
+```
 pip3 install flask_cors
 pip3 install connexion[swagger-ui]
+```
 
 Step 2) Add a custom endpoint destination:
+```
 cd code/UI/interactive
 cp config.js.example config.js
 edit config.js to contain:
    config.base    = 'http://localhost:5000/';
    config.baseAPI = config.base + "api/arax/v1.2";
+```
 
 Step 3) Start the Flask server (blocks this shell and runs until ^C)
 cd code/UI/OpenAPI/python-flask-server
