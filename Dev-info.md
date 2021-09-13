@@ -40,18 +40,18 @@ python3 -m openapi_server
 
 Step 4) Point your web browser to the UI files on your local filesystem, something like:
 ```
-file:///Repositories/GitHub/RTX/code/UI/interactive/index.html
+file://G:/Repositories/GitHub/RTX/code/UI/interactive/index.html
 ```
 or
 ```
-file:///Repositories/GitHub/RTX/code/UI/interactive/index.html?r=1
+file://G:/Repositories/GitHub/RTX/code/UI/interactive/index.html?r=1
 ```
 (the r number is the response id that you want to view in the UI)
 
 By changing the r number, you should be able to view the messages you are creating and storing via ARAQ_Query {make sure you don't have
 return(store=false)
 in your DSL otherwise there's no r number}
-
+In theory launching queries from the GUI should work, too, but I haven't properly tested it.
 
 
 
