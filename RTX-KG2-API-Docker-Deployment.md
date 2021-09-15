@@ -1,6 +1,6 @@
 ## Name and Description
-#### KG2 API
-The KG2 API is a means of accessing the RTX-KG2 knowledge graph. 
+#### RTX-KG2 API
+The RTX-KG2 API is a means of accessing the RTX-KG2 knowledge graph. 
 RTX-KG2 is the second-generation knowledge graph for the
 [ARAX](https://github.com/RTXteam/RTX) biomedical reasoning system.  This [Github 
 repository](https://github.com/RTXteam/RTX-KG2) contains all of
