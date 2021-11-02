@@ -93,7 +93,7 @@ server {
 To build a new docker image:
 
 1. clone the RTX repo `git clone https://github.com/RTXteam/RTX.git`
-2. Build the docker image `docker build --rm -t arax:kg2 ./RTX/DockerBuild/ -f ./RTX/DockerBuild/KG2-Dockerfile`
+2. Build the docker image `docker build --no-cache=true --rm -t arax:kg2 ./RTX/DockerBuild/ -f ./RTX/DockerBuild/KG2-Dockerfile`
 3. Run the container `docker run -d -it --name kg2 -p 8080:80 arax:kg2`
 4. Ensure that both the configuration file and database files are placed in the correct locations inside the container as detailed above.
 5. From inside the container run the following to create the correct symlinks to the database files:
