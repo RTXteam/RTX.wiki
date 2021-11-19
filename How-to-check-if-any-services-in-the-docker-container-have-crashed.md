@@ -66,10 +66,11 @@ service apache-htcacheclean start
 service mysql start
 service RTX_Complete start
 service RTX_OpenAPI_production start
+service RTX_OpenAPI_kg2 start
 service RTX_OpenAPI_beta start
+service RTX_OpenAPI_kg2beta start
 service RTX_OpenAPI_test start
 service RTX_OpenAPI_devED start
 service RTX_OpenAPI_devLM start
-service RTX_OpenAPI_kg2 start
 ```
 5. Wait a few seconds and double check that it is running at arax.ncats.io
