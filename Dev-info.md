@@ -54,6 +54,15 @@ in your DSL otherwise there's no r number}
 In theory launching queries from the GUI should work, too, but I haven't properly tested it.
 
 
+# Testing /asyncquery with a callback receiver
+
+The /asyncquery endpoint is a bit hard to test because you need to have a callback receiver that is
+Internet accessible or accessible to ARAX. There is a crude callback receiver available on ARAX itself.
+
+How to use such a system is documented here: https://github.com/RTXteam/RTX/issues/1756
+
+
+
 
 # How to build the NodeSynonymizer
 
