@@ -100,7 +100,7 @@ NOTE: If during a branch switch/merge/commit you get a complaint about `kg2_node
     - `DEBUG`: Only something an ARAX team member would want to see
     - `INFO`: Something an API user might like to see to examine the steps behind the scenes. Good for innocuous assumptions.
     - `WARNING`: Something that an API user should sit up and notice. Good for assumptions with impact
-    - `ERROR`: A failure that prevents fulfilling the request. Note that logging an error may not halt processing. Several can accumulate
+    - `ERROR`: A failure that prevents fulfilling the request. Note that logging an error may not halt processing. Several can accumulate. If you need processing to terminate, either `return` or `raise` and `Exception` depending on where this error occurs.
 
 General response paradigm:
 - Major methods (not little helper ones that can't fail) and calls to different ARAX classes should always:
