@@ -182,5 +182,8 @@ To run **all** tests:
 pytest -v --runslow --runexternal
 ```
 
+# Which branches to commit to/merge into
+1. `Production` and `ITRB-test` should not be committed to, save for ITRB specific changes
+2. `Master` is to be merged into `Production` and/or `ITRB-test`, _not_ the other way around
 
 
