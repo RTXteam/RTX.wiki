@@ -186,4 +186,9 @@ pytest -v --runslow --runexternal
 1. `Production` and `ITRB-test` should not be committed to, save for ITRB specific changes
 2. `Master` is to be merged into `Production` and/or `ITRB-test`, _not_ the other way around
 
+# Different instances
+1. "our" prod: [arax.ncats.io](https://arax.ncats.io/)
+2. ITRB test: [arax.test.transltr.io](https://arax.test.transltr.io/)
+3. ITRB production: [arax.transltr.io](https://arax.transltr.io/)
+
 
