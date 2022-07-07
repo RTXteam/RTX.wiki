@@ -190,6 +190,7 @@ pytest -v --runslow --runexternal
 1. "our" prod: [arax.ncats.io](https://arax.ncats.io/)
 2. ITRB test: [arax.test.transltr.io](https://arax.test.transltr.io/)
 3. ITRB production: [arax.transltr.io](https://arax.transltr.io/)
-See also [this google doc](https://docs.google.com/spreadsheets/d/1eC3GrRW6gw5zn7XKjvaHD9KCulO-GqEaTJ3mG6PgOOY/edit?usp=sharing) with all endpoints
 
+See also [this google doc](https://docs.google.com/spreadsheets/d/1eC3GrRW6gw5zn7XKjvaHD9KCulO-GqEaTJ3mG6PgOOY/edit?usp=sharing) with all endpoints
+Dashboard for ITRB: https://deploy.transltr.io/
 
