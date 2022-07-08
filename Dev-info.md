@@ -194,3 +194,5 @@ pytest -v --runslow --runexternal
 See also [this google doc](https://docs.google.com/spreadsheets/d/1eC3GrRW6gw5zn7XKjvaHD9KCulO-GqEaTJ3mG6PgOOY/edit?usp=sharing) with all endpoints
 Dashboard for ITRB: https://deploy.transltr.io/
 
+# Merging a specific commit (and its history) into another branch
+See [this gist](https://gist.github.com/dkoslicki/8830942a85d8ccf4f99da356fd5462c7)
