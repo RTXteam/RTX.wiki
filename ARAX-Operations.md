@@ -4,6 +4,13 @@ This is a draft operations page for the ARAX system. It is not complete. We are 
 
 # SOPs
 
+
+## Rolling out a new KG2 version
+
+This process essentially consists of building a new KG2c and other downstream databases off of this new KG2 version and putting necessary files on arax.ncats.io.
+
+See [this Github issue template](https://github.com/RTXteam/RTX/blob/master/ISSUE_TEMPLATES/kg2rollout.md) for steps to roll-out a new KG2 version. You can create a new issue from this template at: https://github.com/RTXteam/RTX/issues/new?template=kg2rollout.md.
+
 ## What to do when NCATS restarts the `arax.ncats.io` instance
 
 1. establish a remote terminal session in the instance: `ssh username@arax.ncats.io`; you have to know what your Linux username on `arax.ncats.io` is, and it may not be the one you use on your home institution systems or dev system. The rest of the steps below assume you are running commands in the bash shell in the host OS on `arax.ncats.io`.
