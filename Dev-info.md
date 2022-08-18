@@ -96,7 +96,7 @@ We generally manage all work (bug fixes, features, and enhancements) via **GitHu
 1. Once your PR is merged, please delete your branch (assuming you aren't using it for any other issues)
 1. After `master` has been rolled out to one of our ARAX endpoints (either test, beta, or production - see the Different Instances section), verify that your changes are working as expected on that endpoint
 1. After that, post a message in the GitHub issue letting whoever submitted the issue know that the changes are complete (and which endpoint(s) they have been rolled out to)
-1. If the person who submitted the issue is satisfied, you can close the issue
+1. If the person who submitted the issue is satisfied, they or you can close the issue
 
 ### Other dev guidelines/rules
 
