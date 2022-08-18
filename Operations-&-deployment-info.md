@@ -4,6 +4,13 @@ This is a draft operations page for the ARAX system. It is not complete. We are 
 
 # SOPs
 
+## Rolling out a new KG2 version
+
+This process essentially consists of building a new KG2c and other downstream databases off of this new KG2 version, organizing the necessary build artifacts on arax.ncats.io, uploading them to ITRB's SFTP server, and making any necessary code changes to ensure ARAX is compatible with the new KG2 version.
+
+See [this Github issue template](https://github.com/RTXteam/RTX/blob/master/ISSUE_TEMPLATES/kg2rollout.md) for steps to roll-out a new KG2 version. You can create a new issue from this template at: https://github.com/RTXteam/RTX/issues/new?template=kg2rollout.md.
+
+
 ## How to check if any services in the docker container have crashed
 
 1. ssh into the arax server: `ssh <user>@<arax server name>`
@@ -82,13 +89,6 @@ service RTX_OpenAPI_devED start
 service RTX_OpenAPI_devLM start
 ```
 5. Wait a few seconds and double check that it is running at arax.ncats.io
-
-
-## Rolling out a new KG2 version
-
-This process essentially consists of building a new KG2c and other downstream databases off of this new KG2 version, organizing the necessary build artifacts on arax.ncats.io, uploading them to ITRB's SFTP server, and making any necessary code changes to ensure ARAX is compatible with the new KG2 version.
-
-See [this Github issue template](https://github.com/RTXteam/RTX/blob/master/ISSUE_TEMPLATES/kg2rollout.md) for steps to roll-out a new KG2 version. You can create a new issue from this template at: https://github.com/RTXteam/RTX/issues/new?template=kg2rollout.md.
 
 
 ## What to do when NCATS restarts the `arax.ncats.io` instance
