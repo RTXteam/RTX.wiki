@@ -109,7 +109,7 @@ service RTX_OpenAPI_devLM start
 9. start `apache2` inside the container: `sudo docker exec rtx1 service apache2 start`
 10. point your browser at https://arax.ncats.io and run a test query. Also test out the autocompleter.
 
-## How To fix `arax.ncats.io` when it's hanging
+## How to fix `arax.ncats.io` when it's hanging
 
 Log into the `arax.ncats.io` instance:
 ```
