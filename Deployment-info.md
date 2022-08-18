@@ -17,7 +17,21 @@ ARAX runs within a Docker container `rtx1` (which maps host TCP port 8080 to wit
 * OpenAPI version 3.0.1 for code generation of interface python classes for the API
 
 
-# ARAX Deployment Recipe
+# KG2 KP Capacity and technology stack
+
+The KG2 KP runs in an AWS EC2 instance of type `r5a.4xlarge` with 100 GiB of storage, with an Ubuntu 18.04 AMI.
+
+
+# Rolling out a new KG2 version
+
+This process essentially consists of building a new KG2c and other downstream databases off of this new KG2 version and putting necessary files on arax.ncats.io.
+
+See [this Github issue template](https://github.com/RTXteam/RTX/blob/master/ISSUE_TEMPLATES/kg2rollout.md) for steps to roll-out a new KG2 version. You can create a new issue from this template at: https://github.com/RTXteam/RTX/issues/new?template=kg2rollout.md.
+
+
+# ARAX Deployment Recipe - OLD
+
+**NOTE: This section is out of date; see [ARAX Docker Deployment](ARAX Docker Deployment) for more recent information.**
 
 All but the final step are to be executed within the `rtx1` docker container as user `rt`.
 From the host OS, logging into the `rtx1` container and becoming user `rt` would entail:
@@ -95,16 +109,3 @@ tail -f /tmp/RTX_OpenAPI_$INST.elog
 
 - Apache2 logfile: inside the container, `/var/log/apache2/error.log`
 - Python flask server logfile: inside the container, `/tmp/RTX_OpenAPI_XXXXXXXX.elog`, where instead of `XXXXXXXX`, substitute the deployment label like `production`, `test`, `legacy`, etc.
-
-# KG2 KP 
-
-## Capacity and technology stack
-
-The KG2 KP runs in an AWS EC2 instance of type `r5a.4xlarge` with 100 GiB of storage, with an Ubuntu 18.04 AMI.
-
-
-# Rolling out a new KG2 version
-
-This process essentially consists of building a new KG2c and other downstream databases off of this new KG2 version and putting necessary files on arax.ncats.io.
-
-See [this Github issue template](https://github.com/RTXteam/RTX/blob/master/ISSUE_TEMPLATES/kg2rollout.md) for steps to roll-out a new KG2 version. You can create a new issue from this template at: https://github.com/RTXteam/RTX/issues/new?template=kg2rollout.md.
