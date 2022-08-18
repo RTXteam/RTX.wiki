@@ -13,7 +13,7 @@ Docker file is located at at `RTX/DockerBuild/KG2-Dockerfile`
 ## Configuration File
 The configuration file must be placed within the container at the following path: 
 ```
-/mnt/data/orangeboard/kg2/RTX/code/config_local.json
+/mnt/data/orangeboard/kg2/RTX/code/config_secrets.json
 ```
 
 ## Database files
