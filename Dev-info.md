@@ -14,6 +14,8 @@ NOTE: Use **python 3.7**! (Other versions may result in errors.) Some sort of py
 
 # Setting up local UI
 
+**NOTE: This section is slightly outdated, doesn't seem to work as is.. needs updating**
+
 If you are running ARAX_query and friends on your local machine and are generating nice JSON, but you want to be able to visualize these JSON beasts through the UI, here's how you can do that (at least it worked for me on my Windows box):
 
 Step 1) Install one more needed modules for CORS support and make sure connexion[swagger-ui] are installed
