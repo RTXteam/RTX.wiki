@@ -156,6 +156,17 @@ See also [this google doc](https://docs.google.com/spreadsheets/d/1eC3GrRW6gw5zn
 The Jenkins dashboard for ITRB builds is here: https://deploy.transltr.io/.
 
 
+# Config files
+
+ARAX has one config file that does not live in the RTX repo; it is called `config_secrets.json`. The 'master copy' of this file lives on `araxconfig@araxconfig.rtx.ai` at `/home/araxconfig/config_secrets.json`. ARAX developers' public RSA keys need to be listed in `authorized_keys` on this instance; this allows `config_secrets.json` to be automatically downloaded to their machine when queries are run (it auto-refreshes every 24 hours).
+
+If desired, you may override `config_secrets.json` by creating a (local) copy of it at `RTX/code/config_secrets_local.json`, which you can tweak to contain whatever usernames/passwords you need. If a `config_secrets_local.json` file is present, it will always be used instead of the regular `config_secrets.json`.
+
+**NOTE: You should never push `config_secrets.json` or share its contents in a public space! (i.e., beyond our team)**
+
+The ARAX database config file lives in the RTX repo at `RTX/code/config_dbs.json`. This file specifies which versions of our various databases should be used. The `ARAXDatabaseManager` automatically takes care of downloading/removing databases from developers' machines as needed, according to what is specified in `config_dbs.json`.
+
+
 # Branches and merging
 
 ## Which branches to commit to/merge into
