@@ -159,8 +159,30 @@ The Jenkins dashboard for ITRB builds is here: https://deploy.transltr.io/.
 # Branches and merging
 
 ## Which branches to commit to/merge into
-1. `Production` and `ITRB-test` should not be committed to, save for ITRB specific changes
-2. `Master` is to be merged into `Production` and/or `ITRB-test`, _not_ the other way around
+1. `production` and `itrb-test` should not be committed to, save for ITRB-specific changes
+2. `master` is to be merged into `production` and/or `itrb-test`, _not_ the other way around
+
+## How to merge branches
+To merge `master` into `mybranch` (replace with your own branch name), do the following:
+```
+git checkout master
+git pull origin master
+git checkout mybranch
+git pull origin mybranch
+git merge --no-ff origin/master
+git push origin mybranch
+```
+To merge `mybranch` into `master`, do the following:
+
+WARNING: **Be very careful when merging anything into `master`!** Be sure your changes are fully tested before doing this.
+```
+git checkout mybranch
+git pull origin mybranch
+git checkout master
+git pull origin master
+git merge --no-ff origin/mybranch
+git push origin master
+```
 
 ## Merging a specific commit (and its history) into another branch
 See [this gist](https://gist.github.com/dkoslicki/8830942a85d8ccf4f99da356fd5462c7)
