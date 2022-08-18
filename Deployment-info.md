@@ -103,7 +103,7 @@ tail -f /tmp/RTX_OpenAPI_$INST.elog
 The KG2 KP runs in an AWS EC2 instance of type `r5a.4xlarge` with 100 GiB of storage, with an Ubuntu 18.04 AMI.
 
 
-# Moving ARAX to a new KG2 version
+# Rolling out a new KG2 version
 
 This process essentially consists of building a new KG2c and other downstream databases off of this new KG2 version and putting necessary files on arax.ncats.io.
 
