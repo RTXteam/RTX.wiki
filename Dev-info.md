@@ -90,6 +90,7 @@ We generally manage all work (bug fixes, features, and enhancements) via **GitHu
 1. Once you believe you are done implementing changes, merge `master` into your branch and run the ARAX Pytest suite
 1. If any tests are failing, you need to figure out why and address those
 1. Once all tests are passing, you can make a Pull Request to merge your branch into `master` (or whatever your parent branch was)
+    - Be sure to reference the issue from your PR (same way as in commit messages)
     - Once you become more experienced you may omit creating a PR and instead directly merge your branch into `master`, but it is best practice to issue a PR
 1. Next add the `verify in next deployment` tag to your issue
 1. Once your PR is merged, please delete your branch (assuming you aren't using it for any other issues)
