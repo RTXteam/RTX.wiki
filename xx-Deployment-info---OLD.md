@@ -1,3 +1,5 @@
+**NOTE: This page is out of date. Instead see [ARAX Docker Deployment](ARAX Docker Deployment) and [Operations & deployment info](Operations & deployment info).**
+
 # ARAX ARA Capacity and technology stack
 
 The production ARAX server (API endpoint) `arax.ncats.io` is hosted in AWS EC2 on an instance of type `m5a.4xlarge` with 16 processors, 64 GiB of memory, a 32 GiB root filesystem, and a 1 TiB filesystem mounted as `/translator`. The host OS is Ubuntu 18.04 and it has the following software stack:
@@ -23,8 +25,6 @@ The KG2 KP runs in an AWS EC2 instance of type `r5a.4xlarge` with 100 GiB of sto
 
 
 # ARAX Deployment Recipe - OLD
-
-**NOTE: This section is out of date; see [ARAX Docker Deployment](ARAX Docker Deployment) for more recent information.**
 
 All but the final step are to be executed within the `rtx1` docker container as user `rt`.
 From the host OS, logging into the `rtx1` container and becoming user `rt` would entail:
