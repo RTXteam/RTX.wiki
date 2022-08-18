@@ -63,36 +63,6 @@ How to use such a system is documented here: https://github.com/RTXteam/RTX/issu
 
 
 
-
-# How to build the NodeSynonymizer
-
-*Note: The synonymizer should be automatically downloaded into your dev environment upon running the pytest suite (or `ARAX_database_manager.py`). But if you need to build one yourself for some reason, this explains how to do so.*
-
-**How to build from scratch**:
-```
-git pull 
-```
-
-If your `kg2_node_info.tsv`, `kg2_equivalencies.tsv`, and `kg2_synonyms.json` files are not already up to date (or you haven't created them yet), you should first do:
-```
-cd $RTX/code/ARAX/NodeSynonymizer
-python3 dump_kg2_node_data.py
-```
-(This pulls down a lot of data over the network and takes 10+ minutes depending on network speed)
-
-Then build the NodeSynonymizer database:
-(WARNING: The build process needs 25GB of free RAM to work!)
-```
-cd $RTX/code/ARAX/NodeSynonymizer
-python3 sri_node_normalizer.py --build
-python3 node_synonymizer.py --build --kg_name=both
-python3 node_synonymizer.py --lookup=rickets --kg_name=KG2
-```
-NOTE: If during a branch switch/merge/commit you get a complaint about `kg2_node_info.tsv`, `kg2_equivalencies.tsv`, or `kg2_synonyms.json` being untracked files that would be overwritten, it is safe to delete them. After building the new NodeSynonymizer database, you will not need those files around any more.
-
-
-
-
 # For ARAX Developers: General software development guidelines
 
 - Care should be taken that the code never just dies because then there is no feedback about the problem in the API/UI
@@ -196,3 +166,31 @@ Dashboard for ITRB: https://deploy.transltr.io/
 
 # Merging a specific commit (and its history) into another branch
 See [this gist](https://gist.github.com/dkoslicki/8830942a85d8ccf4f99da356fd5462c7)
+
+# Old or infrequently used info
+
+## How to build the NodeSynonymizer
+
+*Note: The synonymizer should be automatically downloaded into your dev environment upon running the pytest suite (or `ARAX_database_manager.py`). But if you need to build one yourself for some reason, this explains how to do so.*
+
+**How to build from scratch**:
+```
+git pull 
+```
+
+If your `kg2_node_info.tsv`, `kg2_equivalencies.tsv`, and `kg2_synonyms.json` files are not already up to date (or you haven't created them yet), you should first do:
+```
+cd $RTX/code/ARAX/NodeSynonymizer
+python3 dump_kg2_node_data.py
+```
+(This pulls down a lot of data over the network and takes 10+ minutes depending on network speed)
+
+Then build the NodeSynonymizer database:
+(WARNING: The build process needs 25GB of free RAM to work!)
+```
+cd $RTX/code/ARAX/NodeSynonymizer
+python3 sri_node_normalizer.py --build
+python3 node_synonymizer.py --build --kg_name=both
+python3 node_synonymizer.py --lookup=rickets --kg_name=KG2
+```
+NOTE: If during a branch switch/merge/commit you get a complaint about `kg2_node_info.tsv`, `kg2_equivalencies.tsv`, or `kg2_synonyms.json` being untracked files that would be overwritten, it is safe to delete them. After building the new NodeSynonymizer database, you will not need those files around any more.
