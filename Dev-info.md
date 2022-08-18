@@ -12,7 +12,6 @@ NOTE: Use **python 3.7**! (Other versions may result in errors.) Some sort of py
     * Note that this can take over an hour depending on your internet connection as some of the databases that will be downloaded are quite large
 
 
-
 # Setting up local UI
 
 If you are running ARAX_query and friends on your local machine and are generating nice JSON, but you want to be able to visualize these JSON beasts through the UI, here's how you can do that (at least it worked for me on my Windows box):
@@ -54,15 +53,6 @@ in your DSL otherwise there's no r number}
 In theory launching queries from the GUI should work, too, but I haven't properly tested it.
 
 
-# Testing /asyncquery with a callback receiver
-
-The /asyncquery endpoint is a bit hard to test because you need to have a callback receiver that is
-Internet accessible or accessible to ARAX. There is a crude callback receiver available on ARAX itself.
-
-How to use such a system is documented here: https://github.com/RTXteam/RTX/issues/1756
-
-
-
 # For ARAX Developers: General software development guidelines
 
 - Care should be taken that the code never just dies because then there is no feedback about the problem in the API/UI
@@ -86,47 +76,13 @@ the location of `__FILE__` for your module and then construct a relative path to
 
 - The class may store the `Response` object as an object variable and sharing it among the methods that way (this may be convenient)
 
-# Dealing with Pull Requests
-
-1. Install `gh` via [these directions](https://github.com/cli/cli#installation).
-2. Check out the PR locally `gh pr checkout <PR number>`
-3. Edit, check, commit, etc.
-4. If everything looks good:
-    1. `git branch` to see what `<branch name>` you are on
-    1. `git checkout master` switch to master branch
-    1. `git pull origin master` to make sure master is up to date
-    1. `git checkout <branch name>` switch back to PR branch
-    2. `git merge --no-ff origin/master` merge master into PR
-    3. Fix any merge conflicts
-    4. `git checkout master` switch to master
-    5. `git merge --no-ff origin/<branch name>` to merge PR to master
-
-To switch back to master: `git checkout master`
-
-# Changing passwords
-## Neo4j pw in browser
-```
-:server change-password
-```
-## Neo4j pw on command line
-1. `sudo service neo4j stop`
-2. `sudo rm -rf /var/lib/neo4j/data/dbms`
-3. `sudo -u neo4j neo4j-admin set-initial-password PASSWORD`
-4. `sudo service neo4j start`
-
-## mySQL Feedback database
-```bash
-$sudo mysql
->GRANT ALL ON RTXFeedback.* TO "rt"@"localhost" IDENTIFIED BY 'PASSWORD';
-```
-If rejected use:
-```bash
-$sudo mysql
->set password for 'rt'@'localhost'='PASSWORD';
-```
 
 # Testing
-Pytest tests are included at: `RTX/code/ARAX/test/`
+
+## ARAX Pytest suite
+
+The ARAX Pytest suite lives at: `RTX/code/ARAX/test/`.
+
 To run all tests, `cd` to that folder and run
 ```
 pytest -v .
@@ -152,11 +108,16 @@ To run **all** tests:
 pytest -v --runslow --runexternal
 ```
 
-# Which branches to commit to/merge into
-1. `Production` and `ITRB-test` should not be committed to, save for ITRB specific changes
-2. `Master` is to be merged into `Production` and/or `ITRB-test`, _not_ the other way around
+## Testing /asyncquery with a callback receiver
+
+The /asyncquery endpoint is a bit hard to test because you need to have a callback receiver that is
+Internet accessible or accessible to ARAX. There is a crude callback receiver available on ARAX itself.
+
+How to use such a system is documented here: https://github.com/RTXteam/RTX/issues/1756
+
 
 # Different instances
+
 1. "our" prod: [arax.ncats.io](https://arax.ncats.io/)
 2. ITRB test: [arax.test.transltr.io](https://arax.test.transltr.io/)
 3. ITRB production: [arax.transltr.io](https://arax.transltr.io/)
@@ -164,8 +125,59 @@ pytest -v --runslow --runexternal
 See also [this google doc](https://docs.google.com/spreadsheets/d/1eC3GrRW6gw5zn7XKjvaHD9KCulO-GqEaTJ3mG6PgOOY/edit?usp=sharing) with all endpoints
 Dashboard for ITRB: https://deploy.transltr.io/
 
-# Merging a specific commit (and its history) into another branch
+
+# Branches and merging
+
+## Which branches to commit to/merge into
+1. `Production` and `ITRB-test` should not be committed to, save for ITRB specific changes
+2. `Master` is to be merged into `Production` and/or `ITRB-test`, _not_ the other way around
+
+## Merging a specific commit (and its history) into another branch
 See [this gist](https://gist.github.com/dkoslicki/8830942a85d8ccf4f99da356fd5462c7)
+
+
+# Dealing with Pull Requests
+
+1. Install `gh` via [these directions](https://github.com/cli/cli#installation).
+2. Check out the PR locally `gh pr checkout <PR number>`
+3. Edit, check, commit, etc.
+4. If everything looks good:
+    1. `git branch` to see what `<branch name>` you are on
+    1. `git checkout master` switch to master branch
+    1. `git pull origin master` to make sure master is up to date
+    1. `git checkout <branch name>` switch back to PR branch
+    2. `git merge --no-ff origin/master` merge master into PR
+    3. Fix any merge conflicts
+    4. `git checkout master` switch to master
+    5. `git merge --no-ff origin/<branch name>` to merge PR to master
+
+To switch back to master: `git checkout master`
+
+
+# Changing passwords
+
+## Neo4j pw in browser
+```
+:server change-password
+```
+
+## Neo4j pw on command line
+1. `sudo service neo4j stop`
+2. `sudo rm -rf /var/lib/neo4j/data/dbms`
+3. `sudo -u neo4j neo4j-admin set-initial-password PASSWORD`
+4. `sudo service neo4j start`
+
+## mySQL Feedback database
+```bash
+$sudo mysql
+>GRANT ALL ON RTXFeedback.* TO "rt"@"localhost" IDENTIFIED BY 'PASSWORD';
+```
+If rejected use:
+```bash
+$sudo mysql
+>set password for 'rt'@'localhost'='PASSWORD';
+```
+
 
 # Old or infrequently used info
 
