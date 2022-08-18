@@ -145,13 +145,15 @@ How to use such a system is documented here: https://github.com/RTXteam/RTX/issu
 # Different instances
 
 1. "our" prod: [arax.ncats.io](https://arax.ncats.io/)
+1. "our" test: [arax.ncats.io/test](https://arax.ncats.io/test)
+1. "our" beta: [arax.ncats.io/beta](https://arax.ncats.io/beta)
+1. ITRB production: [arax.transltr.io](https://arax.transltr.io/)
+1. ITRB test: [arax.test.transltr.io](https://arax.test.transltr.io/)
 1. ITRB CI/staging: [arax.ci.transltr.io](https://arax.ci.transltr.io/)
-2. ITRB test: [arax.test.transltr.io](https://arax.test.transltr.io/)
-3. ITRB production: [arax.transltr.io](https://arax.transltr.io/)
 
 See also [this google doc](https://docs.google.com/spreadsheets/d/1eC3GrRW6gw5zn7XKjvaHD9KCulO-GqEaTJ3mG6PgOOY/edit?usp=sharing) with all endpoints and the branches they run.
 
-Jenkins dashboard for ITRB builds is here: https://deploy.transltr.io/.
+The Jenkins dashboard for ITRB builds is here: https://deploy.transltr.io/.
 
 
 # Branches and merging
