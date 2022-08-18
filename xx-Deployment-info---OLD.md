@@ -1,4 +1,4 @@
-**NOTE: This page is out of date. Instead see [ARAX Docker Deployment](ARAX Docker Deployment) and [Operations & deployment info](Operations & deployment info).**
+**NOTE: This page is out of date. Instead see [ARAX Docker Deployment](ARAX-Docker-Deployment) and [Operations & deployment info](Operations-&-deployment-info).**
 
 # ARAX ARA Capacity and technology stack
 
