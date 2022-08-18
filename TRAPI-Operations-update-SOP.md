@@ -1,4 +1,4 @@
-# Steps to update operations
+# Steps to update TRAPI operations
 
 1. Manually update implemented operations in [OA3 ARAX yaml](https://github.com/RTXteam/RTX/blob/master/code/UI/OpenAPI/python-flask-server/RTX_OA3_TRAPI1.1_ARAX.yaml#L24-L38)
 2. Run [workflow2yaml.py](https://github.com/RTXteam/RTX/blob/master/code/UI/OpenAPI/python-flask-server/workflow2yaml.py) and look at printed output
