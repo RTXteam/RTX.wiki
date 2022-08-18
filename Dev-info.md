@@ -185,7 +185,7 @@ git push origin mybranch
 ```
 To merge `mybranch` into `master`, do the following:
 
-WARNING: **Be very careful when merging anything into `master`!** Be sure your changes are fully tested before doing this.
+WARNING: **Be very careful when merging anything into `master`!** Be sure your changes are fully tested and **always first merge `master` into your branch** and test before doing this.
 ```
 git checkout mybranch
 git pull origin mybranch
