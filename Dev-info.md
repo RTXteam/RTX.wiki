@@ -55,26 +55,50 @@ In theory launching queries from the GUI should work, too, but I haven't properl
 
 # For ARAX Developers: General software development guidelines
 
-- Care should be taken that the code never just dies because then there is no feedback about the problem in the API/UI
-- Use the response.error mechanism. Always set up a response object and always return it
-    - `DEBUG`: Only something an ARAX team member would want to see
-    - `INFO`: Something an API user might like to see to examine the steps behind the scenes. Good for innocuous assumptions.
-    - `WARNING`: Something that an API user should sit up and notice. Good for assumptions with impact
-    - `ERROR`: A failure that prevents fulfilling the request. Note that logging an error may not halt processing. Several can accumulate. If you need processing to terminate, either `return` or `raise` and `Exception` depending on where this error occurs.
+### Logging and response objects
 
-General response paradigm:
+Care should be taken that the code never just dies because then there is no feedback about the problem in the API/UI. Use the `ARAXResponse.error` mechanism to log informative messages throughout your code (see below section for more details):
+- `DEBUG`: Only something an ARAX team member would want to see
+- `INFO`: Something an API user might like to see to examine the steps behind the scenes. Good for innocuous assumptions.
+- `WARNING`: Something that an API user should sit up and notice. Good for assumptions with impact
+- `ERROR`: A failure that prevents fulfilling the request. Note that logging an error may not halt processing. Several can accumulate. If you need processing to terminate, either `return` or `raise` an `Exception` depending on where this error occurs.
+
+#### General response paradigm
+
+An `ARAXResponse` object is passed into each ARAX module's `apply()` method; among many things, this object serves as ARAX's log. You may either use this same response object throughout your module by passing it to different methods/classes as needed OR you may instantiate new response objects and then merge them with the response object that is ultimately returned from the module's `apply()` method.
 - Major methods (not little helper ones that can't fail) and calls to different ARAX classes should always:
-	- Instantiate a `Response()` object
-	- Log with `response.debug`, `response.info`, `response.warning`, `response.error`
+        - Either instantiate a new `ARAXResponse` object or take one as an input parameter
+	- Log with `response.debug`, `response.info`, `response.warning`, and `response.error`
 	- Place returned data objects in the `response.data` envelope (`dict`)
-	- always return the `response` object
+        - Return that response object
 - Callers of major methods should call with `result = object.method()`
-- Then immediately merge the new result into active response
+- Then immediately merge the new result into the active response (if they are separate response objects)
 - Then immediately check `result.status` to make sure it is `'OK'`, and if not, return response or take some other action for method call failure
+- The class may store the `Response` object as an object variable and sharing it among the methods that way (this may be convenient)
+
+### Best practice dev workflow
+
+We generally manage all work (bug fixes, features, and enhancements) via **GitHub issues**. The general workflow for working on a GitHub issue is as follows:
+- Create a branch for your issue (typically off of the `master` branch, but possibly another branch depending on your particular issue)
+- Implement the necessary code changes for your issue in your branch
+    - Ensure your commit messages are under 70 characters and **always reference the issue in your commit** (e.g., with '#1000', if your issue number was 1000)
+    - It is generally ok to push commits to your branch that leave the system in a broken state, unless the branch is shared with other devs who do not expect the system to be broken (but you should **never** push breaking changes to `master`!)
+- If you are working on this issue for an extended period of time you will likely want to periodically merge `master` (or whatever your parent branch was) into your branch (see section on Branches and Merging)
+- It is generally a good idea to add one or more pytests (see the Testing section) that test out your fix/changes, but please ensure the test completes speedily (within ~10 seconds) or mark it with `@pytest.mark.slow`!
+- Once you believe you are done implementing changes, merge `master` into your branch and run the ARAX Pytest suite
+- If any tests are failing, you need to figure out why and address those
+- Once all tests are passing, you can make a Pull Request to merge your branch into `master` (or whatever your parent branch was)
+    - Once you become more experienced you may omit creating a PR and instead directly merge your branch into `master`, but it is best practice to issue a PR
+- Next add the `verify in next deployment` tag to your issue
+- Once your PR is merged and the code has been rolled out to one of our ARAX endpoints (either test, beta, or production - see the Different Instances section), verify that your changes are working as expected on that endpoint
+- After that, post a message in the GitHub issue letting whoever submitted the issue know that the changes are complete (and which endpoint(s) they have been rolled out to)
+- If the person who submitted the issue is satisfied, you can close the issue
+
+### Other dev guidelines/rules
+
 - In your code, do not assume a particular location for the "current working directory". In general, try to use `os.path.abspath` to find
 the location of `__FILE__` for your module and then construct a relative path to find other ARAX/RTX files/modules.
-
-- The class may store the `Response` object as an object variable and sharing it among the methods that way (this may be convenient)
+- Always run the ARAX Pytest suite before pushing to `master`; do not push your changes to `master` if any pytests are failing!
 
 
 # Testing
