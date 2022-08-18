@@ -181,6 +181,7 @@ git pull origin master
 git checkout mybranch
 git pull origin mybranch
 git merge --no-ff origin/master
+[if any merge conflicts: fix them and commit]
 git push origin mybranch
 ```
 To merge `mybranch` into `master`, do the following:
@@ -192,6 +193,7 @@ git pull origin mybranch
 git checkout master
 git pull origin master
 git merge --no-ff origin/mybranch
+[if any merge conflicts: fix them and commit]
 git push origin master
 ```
 
