@@ -8,7 +8,7 @@ Docker file is located at at `RTX/DockerBuild/Dockerfile`
 ## Configuration File
 The configuration file must be placed within the container at the following path: 
 ```
-/mnt/data/orangeboard/production/RTX/code/config_local.json
+/mnt/data/orangeboard/production/RTX/code/config_secrets.json
 ```
 
 ## Database files
