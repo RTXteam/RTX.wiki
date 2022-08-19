@@ -1,3 +1,5 @@
+### Overview
+
 Every commit to `master` automatically runs our CI test suite on an EC2 instance via Github Actions (using a "self-hosted runner").
 
 This is what determines the passing/failing 'Test Build' badge in our GitHub repo.
