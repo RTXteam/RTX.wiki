@@ -1,4 +1,4 @@
-### Overview
+# Overview
 
 Every commit to `master` automatically runs our CI test suite on an EC2 instance via Github Actions (using a "self-hosted runner").
 
@@ -6,7 +6,7 @@ This is what determines the passing/failing 'Test Build' badge in our GitHub rep
 
 The EC2 instance this automatic testing is done on is `cicd.rtx.ai`; it should be left running all the time. Ask another dev if you need access to this instance.
 
-### Starting and stopping the runner
+# Starting and stopping the runner
 
 The runner should always be left running, but in the event you need to start it, do the following:
 ```
@@ -24,7 +24,7 @@ sudo ./svc.sh stop
 ```
 More details/how-tos for the runner software are [here](https://docs.github.com/en/actions/hosting-your-own-runners/configuring-the-self-hosted-runner-application-as-a-service).
 
-### The runner's workflow
+# The runner's workflow
 
 With every run, the runner does a fresh build of ARAX via Docker from the `master` branch. It uses the "merged" Dockerfile (at `RTX/code/DockerBuild/Merged-Dockerfile`).
 
