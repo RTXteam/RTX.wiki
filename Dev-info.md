@@ -91,7 +91,7 @@ We generally manage all work (bug fixes, features, and enhancements) via **GitHu
 1. If any tests are failing, you need to figure out why and address those
 1. Once all tests are passing, you can make a Pull Request to merge your branch into `master` (or whatever your parent branch was)
     - Be sure to reference the issue from your PR (same way as in commit messages)
-    - Once you become more experienced you may omit creating a PR and instead directly merge your branch into `master`, but it is best practice to issue a PR
+    - Once you become more experienced you may omit creating a PR and instead directly merge your branch into `master`
 1. Next add the `verify in next deployment` tag to your issue
 1. Once your PR is merged, please delete your branch (assuming you aren't using it for any other issues)
 1. After `master` has been rolled out to one of our ARAX endpoints (either test, beta, or production - see the Different Instances section), verify that your changes are working as expected on that endpoint
