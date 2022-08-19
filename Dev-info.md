@@ -103,6 +103,7 @@ We generally manage all work (bug fixes, features, and enhancements) via **GitHu
 - In your code, do not assume a particular location for the "current working directory". In general, try to use `os.path.abspath` to find
 the location of `__FILE__` for your module and then construct a relative path to find other ARAX/RTX files/modules.
 - Always run the ARAX Pytest suite before pushing to `master`; do not push your changes to `master` if any pytests are failing!
+- Strive to adhere to [PEP8](https://peps.python.org/pep-0008/) style in your Python code.
 
 
 # Testing
