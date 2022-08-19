@@ -24,7 +24,7 @@ More details/how-tos for the runner software are [here](https://docs.github.com/
 
 ### The runner's workflow
 
-With every run, the runner does a fresh build of ARAX via Docker from the `master` branch. It uses the "merged" Dockerfile (at `RTX/code/DockerBuild/Merged-Dockerfile`).
+With every run, the runner does a fresh build of ARAX on `cicd.rtx.ai` via Docker from the `master` branch. It uses the "merged" Dockerfile (at `RTX/code/DockerBuild/Merged-Dockerfile`).
 
 The exact steps the runner takes are defined in the config file at `RTX/.github/workflows/pytest.yml`.
 
