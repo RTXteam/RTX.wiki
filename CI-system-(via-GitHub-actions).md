@@ -2,7 +2,7 @@ Every commit to `master` automatically runs our CI test suite on an EC2 instance
 
 This is what determines the passing/failing 'Test Build' badge in our GitHub repo.
 
-The CI instance this automatic testing is done on is `cicd.rtx.ai`; it should be left running all the time. Ask another dev if you need access to this instance.
+The EC2 instance this automatic testing is done on is `cicd.rtx.ai`; it should be left running all the time. Ask another dev if you need access to this instance.
 
 ### Starting and stopping the runner
 
