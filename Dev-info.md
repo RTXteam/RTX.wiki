@@ -86,7 +86,7 @@ We generally manage all work (bug fixes, features, and enhancements) via **GitHu
     - Ensure your commit messages are under 70 characters and **always reference the issue in your commit** (e.g., with '#1000', if your issue number was 1000)
     - It is generally ok to push commits to your branch that leave the system in a broken state, unless the branch is shared with other devs who do not expect the system to be broken (but you should **never** push breaking changes to `master`!)
 1. If you are working on this issue for an extended period of time you will likely want to periodically merge `master` (or whatever your parent branch was) into your branch (see section on Branches and Merging)
-1. It is generally a good idea to add one or more pytests (see the Testing section) that test out your fix/changes, but please ensure the test completes speedily (within ~10 seconds) or mark it with `@pytest.mark.slow`!
+1. It is generally a good idea to add one or more pytests (see the Testing section) that test out your fix/changes, but please ensure the test completes speedily (within ~30 seconds) or mark it with `@pytest.mark.slow`!
 1. Once you believe you are done implementing changes, merge `master` into your branch and run the ARAX Pytest suite
 1. If any tests are failing, you need to figure out why and address those
 1. Once all tests are passing, you can make a Pull Request to merge your branch into `master` (or whatever your parent branch was)
