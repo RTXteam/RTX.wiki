@@ -18,7 +18,7 @@ This file lives in the RTX repo (at `RTX/code/config_dbs.json`). It essentially 
 
 ## Overriding maturity, Plover URL, and KG2 URL
 
-`RTXConfiguration` dynamically determines a machine's 'maturity' (based on current branch and/or instance/domain name), which is used to select which Plover and KG2 URLs to use. But `RTXConfiguration` provides a mechanism that allows you to **override** the maturity. If, for example, you wanted your own machine to run as 'production' maturity, simply create a local one-line file called `maturity_override.txt` that contains that maturity:
+`RTXConfiguration` dynamically determines a machine's 'maturity' (based on current branch and/or instance/domain name), which is used to select which Plover and KG2 URLs to use. But it also provides a mechanism for **overriding** that maturity. If, for example, you wanted your own machine to run as 'production' maturity, simply create a local one-line file called `maturity_override.txt` that contains that maturity:
 ```
 echo "production" > RTX/code/maturity_override.txt
 ```
