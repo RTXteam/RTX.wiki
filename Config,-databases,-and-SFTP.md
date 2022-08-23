@@ -14,7 +14,7 @@ In the event you want to override the 'master' `config_secrets.json`, simply cre
 
 ## `config_dbs.json`
 
-This file lives in the RTX repo (at `RTX/code/config_dbs.json`). It essentially contains the paths for the 'master' copies of the various databases on `arax.ncats.io` that are auto-downloaded to machines running ARAX code (see below section) as well as the current Plover and KG2pre/KG2c Neo4j endpoints.
+This file lives in the RTX repo (at `RTX/code/config_dbs.json`). It essentially contains the paths for the 'master' copies of the various databases on `arax.ncats.io` that are auto-downloaded to machines running ARAX code (by `ARAX_database_manager.py`) as well as the current Plover and KG2pre/KG2c Neo4j endpoints.
 
 **Note: Before pushing a change to `config_dbs.json`, ensure that any new databases pointed to have already been uploaded to `arax.ncats.io` in the proper KG2 directory as well as to the ITRB SFTP server!** If you point `config_dbs.json` to a database that does not exist in one of those two places, things will break.
 
