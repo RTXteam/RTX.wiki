@@ -1,5 +1,3 @@
-This page describes the ARAX config and database download systems.
-
 # Config files
 
 There are two ARAX config files: `config_secrets.json` and `config_dbs.json`.
