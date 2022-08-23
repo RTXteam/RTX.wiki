@@ -1,4 +1,4 @@
-This page describes the ARAX config and database download system.
+This page describes the ARAX config and database download systems.
 
 # Config files
 
