@@ -16,6 +16,26 @@ This file lives in the RTX repo (at `RTX/code/config_dbs.json`). It essentially 
 
 **Note: Before pushing a change to `config_dbs.json`, ensure that any new databases pointed to have already been uploaded to `arax.ncats.io` in the proper KG2 directory as well as to the ITRB SFTP server!** If you point `config_dbs.json` to a database that does not exist in one of those two places, things will break.
 
+## Overriding maturity, Plover URL, and KG2 URL
+
+`RTXConfiguration` dynamically determines a machine's 'maturity' (based on current branch and/or instance/domain name), which is used to select which Plover and KG2 URLs to use. But `RTXConfiguration` provides a mechanism that allows you to **override** the maturity. If, for example, you wanted your own machine to run as 'production' maturity, simply create a local one-line file called `maturity_override.txt` that contains that maturity:
+```
+echo "production" > RTX/code/maturity_override.txt
+```
+Similar techniques can be used for overriding the dynamically determined Plover and KG2 API URls as well. 
+
+Here is an example for overriding the Plover URL:
+```
+echo "http://kg2cplover.rtx.ai:9990" > RTX/code/plover_url_override.txt
+```
+And an example for overriding the KG2 URL:
+```
+echo "https://arax.ncats.io/kg2/api/rtxkg2/v1.2" > RTX/code/kg2_url_override.txt
+```
+Being able to override URLs in this way can be useful if, for instance, a particular Plover instance went down, so you'd like to point a KG2 instance to a Plover that is still up, or if you're doing dev work and want to be using a particular KG2/Plover URL.
+
+Remember to delete your local override file after you're done!
+
 # Uploading databases to ITRB's SFTP server
 
 In addition to `arax.ncats.io`, all databases must be uploaded to ITRB's SFTP server, which is the instance ITRB's system downloads databases from.
