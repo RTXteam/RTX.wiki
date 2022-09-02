@@ -40,7 +40,7 @@ Remember to delete your local override file after you're done!
 
 In addition to `arax.ncats.io`, all databases must be uploaded to ITRB's SFTP server, which is the instance ITRB's system downloads databases from.
 
-ITRB controls users/access to the SFTP server (contact them if you need to gain access).
+ITRB manages users for the SFTP server (contact them if you need to gain access).
 
 When uploading databases to the SFTP server, you need to upload not only the database file itself, but **also its md5 checksum**.
 
