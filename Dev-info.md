@@ -1,6 +1,6 @@
 # Setting up for local dev work on ARAX
 
-NOTE: Use **python 3.7**! (Other versions may result in errors.) Some sort of python environment management tool may be your friend (e.g., [pyenv](https://pypi.org/project/pyenv/), [virtualenv](https://pypi.org/project/virtualenv/)).
+NOTE: Use **python 3.9**! (Other versions may result in errors.) Some sort of python environment management tool may be your friend (e.g., [pyenv](https://pypi.org/project/pyenv/), [virtualenv](https://pypi.org/project/virtualenv/)).
 
 1. Clone the RTX repo and navigate into it (`cd RTX`)
 1. Run `pip install -r requirements.txt`
