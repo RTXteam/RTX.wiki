@@ -10,6 +10,7 @@ NOTE: Use **python 3.9**! (Other versions may result in errors.) Some sort of py
 1. Navigate to `RTX/code/ARAX/test` and run `pytest -v`
     * This will trigger automatic downloads of `confiv2.json` and all necessary databases
     * Note that this can take over an hour depending on your internet connection as some of the databases that will be downloaded are quite large
+    * Note: The databases take up about 200G combined, so make sure you have that much space free on your machine!
 
 
 # Setting up local UI
