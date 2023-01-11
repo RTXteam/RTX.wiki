@@ -12,7 +12,7 @@ In the event you want to override the 'master' `config_secrets.json`, simply cre
 
 ## `config_dbs.json`
 
-This file lives in the RTX repo (at `RTX/code/config_dbs.json`). It essentially contains the paths for the 'master' copies of the various databases on `arax.ncats.io` that are auto-downloaded to machines running ARAX code (by `ARAX_database_manager.py`) as well as the current Plover and KG2pre/KG2c Neo4j endpoints.
+This file lives in the RTX repo (at `RTX/code/config_dbs.json`). It essentially contains the paths for the 'master' copies of the various databases on `arax-databases.rtx.ai` that are auto-downloaded to machines running ARAX code (by `ARAX_database_manager.py`) as well as the current Plover and KG2pre/KG2c Neo4j endpoints.
 
 **Note: Before pushing a change to `config_dbs.json` in `master`, ensure that any new databases pointed to have already been uploaded to `arax-databases.rtx.ai` in the proper KG2 directory as well as to the ITRB SFTP server! (how-to [below](#uploading-databases-to-itrbs-sftp-server))** If you point `config_dbs.json` (in the `master` branch) to a database that does not exist in **both** of those two places, things will break.
 
@@ -38,7 +38,7 @@ Remember to delete your local override file after you're done!
 
 # Uploading databases to ITRB's SFTP server
 
-In addition to `arax.ncats.io`, all databases must be uploaded to ITRB's SFTP server, which is the instance ITRB's system downloads databases from.
+In addition to `arax-databases.rtx.ai`, all databases must be uploaded to ITRB's SFTP server, which is the instance ITRB's system downloads databases from.
 
 ITRB manages users for the SFTP server (contact them if you need to gain access).
 
