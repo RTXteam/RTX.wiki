@@ -44,7 +44,7 @@ ITRB manages users for the SFTP server (contact them if you need to gain access)
 
 When uploading databases to the SFTP server, you need to upload not only the database file itself, but **also its md5 checksum**.
 
-Below is a complete example showing how to upload a single database (in this case, 'curie_to_pmids_v1.0_KG2.7.6.sqlite') and its md5 checksum to ITRB's SFTP server.
+Below is a complete example showing how to upload a single database (in this case, `curie_to_pmids_v1.0_KG2.7.6.sqlite`) and its md5 checksum to ITRB's SFTP server:
 ```
 ssh myuser@arax.ncats.io
 cd /data/orangeboard/databases/KG2.7.6
@@ -56,6 +56,32 @@ cd databases/KG2.7.6
 put curie_to_pmids_v1.0_KG2.7.6.sqlite
 cd ../../md5_sums/KG2.7.6
 put curie_to_pmids_v1.0_KG2.7.6.sqlite.md5
+exit
+```
+Generally it's easier to do this for all new databases at once. Below is an example of doing so for the KG2.8.0 databases:
+```
+# First upload all database files to the SFTP server
+ssh arax.ncats.io
+cd /data/orangeboard/databases/KG2.8.0
+sftp team-expander-[myuser]@sftp.transltr.io
+cd databases
+mkdir KG2.8.0
+cd KG2.8.0
+put *2.8.0*
+exit
+
+# Then create their md5 checksums and upload those as well
+sudo bash
+mkdir md5_sums
+chmod 777 md5_sums
+exit
+for file in *2.8.0*; do md5sum ${file} > md5_sums/${file}.md5; done
+cd md5_sums
+sftp team-expander-[myuser]@sftp.transltr.io
+cd md5_sums
+mkdir KG2.8.0
+cd KG2.8.0
+put *2.8.0*
 exit
 ```
 You do not need to warn ITRB when deploying a new database; simply ensure that you have uploaded it and its md5 checksum to the SFTP server in the way shown above, and then push your code change to `config_dbs.json` that points to that new database. If your commit was to `master` it will trigger a rebuild of the ITRB ARAX CI instance (`arax.ci.transltr.io`); it would be wise to test this instance approximately 10 minutes after your commit to ensure it seems to be working properly. Note that if your commit involved pointing to a new database in `config_dbs.json`, you may need to wait up to around an hour to test the instance since it will take the system a while to download the new database(s) while it's rebuilding. If the system isn't working after said timeframe, post a message in the `devops-teamexpanderagent` channel in the Translator slack workspace and do `@Pouyan Ahmadi` and/or `@Ke Wang`.
