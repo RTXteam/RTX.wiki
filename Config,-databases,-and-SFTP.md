@@ -44,6 +44,7 @@ ITRB manages users for the SFTP server (contact them if you need to gain access)
 
 When uploading databases to the SFTP server, you need to upload not only the database file itself, but **also its md5 checksum**.
 
+### Steps for a single database
 Below is a complete example showing how to upload a single database (in this case, `curie_to_pmids_v1.0_KG2.7.6.sqlite`) and its md5 checksum to ITRB's SFTP server:
 ```
 ssh myuser@arax.ncats.io
@@ -58,7 +59,9 @@ cd ../../md5_sums/KG2.7.6
 put curie_to_pmids_v1.0_KG2.7.6.sqlite.md5
 exit
 ```
-Generally it's easier to do this for all new databases at once. Below is an example of doing so for the KG2.8.0 databases:
+
+### Steps for all databases at once
+Generally it's easier to upload all the new databases for a new KG2 version to the SFTP server in one batch. Below is an example of doing so for the KG2.8.0 databases:
 ```
 # First upload all database files to the SFTP server
 ssh arax.ncats.io
