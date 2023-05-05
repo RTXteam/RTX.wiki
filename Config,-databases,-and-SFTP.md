@@ -95,16 +95,18 @@ You do not need to warn ITRB when deploying a new database; simply ensure that y
 
 When you update a database, whether for a new KG2 version or for any other reason, follow these steps (order is important!):
 
-1. Test the new/updated database locally
+1. Make sure to give the new/updated database a new (unique) name (e.g., bump v1.0 --> v1.1)
+1. Locally or in the branch you're working in (if applicable), update `config_dbs.json` to refer to the new database name
+1. Test the new database locally
    1. This includes running the ARAX pytest suite! Make sure you didn't break any tests.
 1. If all tests pass, upload the database to `arax-databases.rtx.ai` under the proper KG2 directory (e.g., `/home/rtxconfig/KG2.8.0`)
-1. Copy the database from arax-databases.rtx.ai to arax.ncats.io:
+1. Copy the database from `arax-databases.rtx.ai` to `arax.ncats.io`:
    1. `scp youruser@arax.ncats.io`
    1. `cd ../../data/orangeboard/databases/KG2.X.Y`
    1. `scp rtxconfig@arax-databases.rtx.ai:/home/rtxconfig/KG2.X.Y/my_database.sqlite .`
 1. Follow the steps in the above section called [Uploading databases to ITRB's SFTP server](#uploading-databases-to-itrbs-sftp-server) to upload the new database and its md5sum to the ITRB SFTP server
 1. Update `config_dbs.json` in `master` to point to the new database.
    1. This should trigger an auto-deployment to ITRB's Staging instances, which should already have access to the new databases thanks to the previous step
-1. At this point it's safe for `master` to be rolled out to arax.ncats.io.
+1. At this point it's safe for `master` to be rolled out to `arax.ncats.io`.
    1. It's generally a good idea to run the DatabaseManger when doing so, but it shouldn't be required.
 
