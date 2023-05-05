@@ -90,3 +90,21 @@ put *2.8.0*
 exit
 ```
 You do not need to warn ITRB when deploying a new database; simply ensure that you have uploaded it and its md5 checksum to the SFTP server in the way shown above, and then push your code change to `config_dbs.json` that points to that new database. If your commit was to `master` it will trigger a rebuild of the ITRB ARAX CI instance (`arax.ci.transltr.io`); it would be wise to test this instance approximately 10 minutes after your commit to ensure it seems to be working properly. Note that if your commit involved pointing to a new database in `config_dbs.json`, you may need to wait up to around an hour to test the instance since it will take the system a while to download the new database(s) while it's rebuilding. If the system isn't working after said timeframe, post a message in the `devops-teamexpanderagent` channel in the Translator slack workspace and do `@Pouyan Ahmadi` and/or `@Ke Wang`.
+
+# Steps when updating a database
+
+When you update a database, whether for a new KG2 version or for any other reason, follow these steps (order is important!):
+
+1. Test the new/updated database locally
+   1. This includes running the ARAX pytest suite! Make sure you didn't break any tests.
+1. If all tests pass, upload the database to `arax-databases.rtx.ai` under the proper KG2 directory (e.g., `/home/rtxconfig/KG2.8.0`)
+1. Copy the database from arax-databases.rtx.ai to arax.ncats.io:
+   1. `scp youruser@arax.ncats.io`
+   1. `cd ../../data/orangeboard/databases/KG2.X.Y`
+   1. `scp rtxconfig@arax-databases.rtx.ai:/home/rtxconfig/KG2.X.Y/my_database.sqlite .`
+1. Follow the steps in the above section called [Uploading databases to ITRB's SFTP server](#uploading-databases-to-itrbs-sftp-server) to upload the new database and its md5sum to the ITRB SFTP server
+1. Update `config_dbs.json` in `master` to point to the new database.
+   1. This should trigger an auto-deployment to ITRB's Staging instances, which should already have access to the new databases thanks to the previous step
+1. At this point it's safe for `master` to be rolled out to arax.ncats.io.
+   1. It's generally a good idea to run the DatabaseManger when doing so, but it shouldn't be required.
+
