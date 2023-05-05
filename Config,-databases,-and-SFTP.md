@@ -14,6 +14,8 @@ In the event you want to override the 'master' `config_secrets.json`, simply cre
 
 This file lives in the RTX repo (at `RTX/code/config_dbs.json`). It essentially contains the paths for the 'master' copies of the various databases on `arax-databases.rtx.ai` that are auto-downloaded to machines running ARAX code (by `ARAX_database_manager.py`) as well as the current Plover and KG2pre/KG2c Neo4j endpoints.
 
+**NOTE**: The root of the paths in `config_dbs.json` (i.e., `/translator/data/orangeboard/databases/`) is not the current root path for them on `arax-databases.rtx.ai` (`/home/rtxconfig/`); ITRB could not adjust their scripts to work with the actual current root paths, so we left those root paths as they were in `config_dbs.json`, and instead `RTXConfiguration` maps from the old root paths to the current root paths as appropriate. It's silly, but it works. When you upload a database to `arax-databases.rtx.ai`, just put it under the proper KG2 directory (e.g., `/home/rtxconfig/KG2.8.0`).
+
 **Note: Before pushing a change to `config_dbs.json` in `master`, ensure that any new databases pointed to have already been uploaded to `arax-databases.rtx.ai` in the proper KG2 directory as well as to the ITRB SFTP server! (how-to [below](#uploading-databases-to-itrbs-sftp-server))** If you point `config_dbs.json` (in the `master` branch) to a database that does not exist in **both** of those two places, things will break.
 
 ## Overriding maturity, Plover URL, and KG2 URL
