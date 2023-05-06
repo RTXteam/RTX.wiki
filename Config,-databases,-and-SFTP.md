@@ -107,7 +107,7 @@ When you update a database, whether for a new KG2 version or for any other reaso
 1. Follow the steps in the above section called [Uploading databases to ITRB's SFTP server](#uploading-databases-to-itrbs-sftp-server) to upload the new database and its md5sum to the ITRB SFTP server
 1. Update `config_dbs.json` in `master` to point to the new database.
    1. If you're working in a branch, merge your branch into `master` at this point; this should carry your previous change to `config_dbs.json` into `master`.
-   1. This should trigger an auto-deployment to ITRB's Staging instances, which should already have access to the new databases thanks to Step 6.
+   1. This should trigger an auto-deployment to ITRB's Staging instances, which should already have access to the new database thanks to Step 6.
 1. At this point it's safe for `master` to be rolled out to `arax.ncats.io`.
    1. It's generally a good idea to run the DatabaseManger when doing so, but it shouldn't be required.
 1. Download the new database to `cicd.rtx.ai` (automatic downloads to that instance don't currently work), via these steps:
