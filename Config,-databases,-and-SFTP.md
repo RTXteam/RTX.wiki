@@ -115,4 +115,4 @@ When you update a database, whether for a new KG2 version or for any other reaso
    1. `cd RTX/`
    1. `git pull origin master`
    1. `python3 code/ARAX/ARAXQuery/ARAX_database_manager.py --mnt --skip-if-exists --remove_unused`
-   1. Note: Prior to completing this step, any commits will show as 'Failing' in GitHub. You can do this step either before or after Step 5.
+   1. Note: Prior to completing this step, any commits will show as 'Failing' in GitHub. You can do this step either before or after Step 8.
