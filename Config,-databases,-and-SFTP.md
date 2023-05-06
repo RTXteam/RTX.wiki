@@ -95,7 +95,7 @@ You do not need to warn ITRB when deploying a new database; simply ensure that y
 
 When you update a database, whether for a new KG2 version or for any other reason, follow these steps (order is important!):
 
-1. Make sure to give the new/updated database a new (unique) name (e.g., bump v1.0 --> v1.1)
+1. Make sure to give the new/updated database a new (unique) name (e.g., bump v1.0 --> v1.1, or KG2.X.1 --> KG2.X.2 if updating for a new KG2 version)
 1. Locally or in the branch you're working in (if applicable), update `config_dbs.json` to refer to the new database name
 1. Test the new database locally
    1. This includes running the ARAX pytest suite! Make sure you didn't break any tests.
