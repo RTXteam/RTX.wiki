@@ -113,6 +113,6 @@ When you update a database, whether for a new KG2 version or for any other reaso
    1. `cd RTX/`
    1. `git pull origin master`
    1. `python3 code/ARAX/ARAXQuery/ARAX_database_manager.py --mnt --skip-if-exists --remove_unused`
-   1. Note: Prior to completing this step, any commits will show as failing in GitHub
+   1. Note: Prior to completing this step, any commits will show as 'Failing' in GitHub
 1. At this point it's safe for `master` to be rolled out to `arax.ncats.io`.
    1. It's generally a good idea to run the DatabaseManger when doing so, but it shouldn't be required.
