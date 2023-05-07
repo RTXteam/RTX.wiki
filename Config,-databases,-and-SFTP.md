@@ -18,7 +18,7 @@ This file lives in the RTX repo (at `RTX/code/config_dbs.json`). It essentially 
 
 **Note: Before pushing a change to `config_dbs.json` in `master`, ensure that any new databases pointed to have already been uploaded to `arax-databases.rtx.ai` in the proper KG2 directory as well as to the ITRB SFTP server!** If you point `config_dbs.json` (in the `master` branch) to a database that does not exist in **both** of those two places, things will break. 
 
-**When updating a database, follow the steps in the section [Steps when updating a database](#steps-when-updating-a-database) to ensure nothing breaks.**
+**When updating a database, follow the steps in the section [Steps when updating a database](#steps-when-updating-a-database) to ensure nothing breaks!**
 
 ## Overriding maturity, Plover URL, and KG2 URL
 
