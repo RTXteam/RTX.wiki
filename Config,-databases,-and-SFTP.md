@@ -44,7 +44,7 @@ Remember to delete your local override file after you're done!
 
 # Steps when updating a database
 
-When you update a database, whether for a new KG2 version or for any other reason, follow these steps (order is important!):
+When you need to update one of the auto-downloaded databases listed in `config_dbs.json`, whether for a new KG2 version or for any other reason, follow these steps (order is important!):
 
 1. Make sure to give the new/updated database a new (unique) name (e.g., bump v1.0 --> v1.1, or KG2.X.1 --> KG2.X.2, as appropriate)
 1. Locally or in the branch you're working in (if applicable), update `config_dbs.json` to refer to the new database name
