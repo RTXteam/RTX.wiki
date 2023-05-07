@@ -55,7 +55,7 @@ When you need to update one of the auto-downloaded databases listed in `config_d
    1. `scp youruser@arax.ncats.io`
    1. `cd ../../data/orangeboard/databases/KG2.X.Y`
    1. `scp rtxconfig@arax-databases.rtx.ai:/home/rtxconfig/KG2.X.Y/my_database_v1.1_KG2.X.Y.sqlite .`
-1. Follow the steps in the above section called [Uploading databases to ITRB's SFTP server](#uploading-databases-to-itrbs-sftp-server) to upload the new database and its md5sum to the ITRB SFTP server
+1. Follow the steps in the section [Uploading databases to ITRB's SFTP server](#uploading-databases-to-itrbs-sftp-server) to upload the new database and its md5sum to the ITRB SFTP server
 1. Update `config_dbs.json` in `master` to point to the new database.
    1. If you're working in a branch, merge your branch into `master` at this point; this should carry your previous change to `config_dbs.json` into `master`.
    1. This should trigger an auto-deployment to ITRB's Staging instances, which should already have access to the new database thanks to Step 6.
