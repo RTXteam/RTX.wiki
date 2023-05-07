@@ -16,7 +16,9 @@ This file lives in the RTX repo (at `RTX/code/config_dbs.json`). It essentially 
 
 **NOTE**: The root of the paths in `config_dbs.json` (i.e., `/translator/data/orangeboard/databases/`) is not the current root path for databases on `arax-databases.rtx.ai` (which is actually `/home/rtxconfig/`); they are legacy paths from our old database storage location. ITRB could not adjust their scripts to work with the new root paths when we moved to `arax-databases.rtx.ai`, so we left those root paths as they were in `config_dbs.json`, and instead `RTXConfiguration` maps from the old root paths to the current root paths as appropriate. It's silly, but it works. When you upload a database to `arax-databases.rtx.ai`, just put it under the proper KG2 directory (e.g., `/home/rtxconfig/KG2.8.0`).
 
-**Note: Before pushing a change to `config_dbs.json` in `master`, ensure that any new databases pointed to have already been uploaded to `arax-databases.rtx.ai` in the proper KG2 directory as well as to the ITRB SFTP server! (how-to [below](#uploading-databases-to-itrbs-sftp-server))** If you point `config_dbs.json` (in the `master` branch) to a database that does not exist in **both** of those two places, things will break.
+**Note: Before pushing a change to `config_dbs.json` in `master`, ensure that any new databases pointed to have already been uploaded to `arax-databases.rtx.ai` in the proper KG2 directory as well as to the ITRB SFTP server!** If you point `config_dbs.json` (in the `master` branch) to a database that does not exist in **both** of those two places, things will break. 
+
+**When updating a database, follow the steps in the section [Steps when updating a database](#steps-when-updating-a-database) to ensure nothing breaks.**
 
 ## Overriding maturity, Plover URL, and KG2 URL
 
@@ -37,6 +39,36 @@ echo "https://arax.ncats.io/kg2/api/rtxkg2/v1.2" > RTX/code/kg2_url_override.txt
 Being able to override URLs in this way can be useful if, for instance, a particular Plover instance went down, so you'd like to point a KG2 instance to a Plover that is still up, or if you're doing dev work and want to be using a particular KG2/Plover URL.
 
 Remember to delete your local override file after you're done!
+
+
+
+# Steps when updating a database
+
+When you update a database, whether for a new KG2 version or for any other reason, follow these steps (order is important!):
+
+1. Make sure to give the new/updated database a new (unique) name (e.g., bump v1.0 --> v1.1, or KG2.X.1 --> KG2.X.2, as appropriate)
+1. Locally or in the branch you're working in (if applicable), update `config_dbs.json` to refer to the new database name
+1. Test the new database locally
+   1. This includes running the ARAX pytest suite! Make sure you didn't break any tests.
+1. If all tests pass, upload the database to `arax-databases.rtx.ai` under the proper KG2 directory (e.g., `/home/rtxconfig/KG2.8.0`)
+1. Copy the database from `arax-databases.rtx.ai` to `arax.ncats.io`:
+   1. `scp youruser@arax.ncats.io`
+   1. `cd ../../data/orangeboard/databases/KG2.X.Y`
+   1. `scp rtxconfig@arax-databases.rtx.ai:/home/rtxconfig/KG2.X.Y/my_database_v1.1_KG2.X.Y.sqlite .`
+1. Follow the steps in the above section called [Uploading databases to ITRB's SFTP server](#uploading-databases-to-itrbs-sftp-server) to upload the new database and its md5sum to the ITRB SFTP server
+1. Update `config_dbs.json` in `master` to point to the new database.
+   1. If you're working in a branch, merge your branch into `master` at this point; this should carry your previous change to `config_dbs.json` into `master`.
+   1. This should trigger an auto-deployment to ITRB's Staging instances, which should already have access to the new database thanks to Step 6.
+1. At this point it's safe for `master` to be rolled out to `arax.ncats.io`.
+   1. It's generally a good idea to run the DatabaseManger when doing so, but it shouldn't be required.
+1. Download the new database to `cicd.rtx.ai` (automatic downloads to that instance don't currently work quite right), via these steps:
+   1. `ssh ubuntu@cicd.rtx.ai`
+   1. `cd RTX/`
+   1. `git pull origin master`
+   1. `python3 code/ARAX/ARAXQuery/ARAX_database_manager.py --mnt --skip-if-exists --remove_unused`
+   1. Note: You can do this step either before or after Step 8. Prior to completing this step, commits may show as 'Failing' in GitHub.
+
+
 
 # Uploading databases to ITRB's SFTP server
 
@@ -90,29 +122,3 @@ put *2.8.0*
 exit
 ```
 You do not need to warn ITRB when deploying a new database; simply ensure that you have uploaded it and its md5 checksum to the SFTP server in the way shown above, and then push your code change to `config_dbs.json` that points to that new database. If your commit was to `master` it will trigger a rebuild of the ITRB ARAX CI instance (`arax.ci.transltr.io`); it would be wise to test this instance approximately 10 minutes after your commit to ensure it seems to be working properly. Note that if your commit involved pointing to a new database in `config_dbs.json`, you may need to wait up to around an hour to test the instance since it will take the system a while to download the new database(s) while it's rebuilding. If the system isn't working after said timeframe, post a message in the `devops-teamexpanderagent` channel in the Translator slack workspace and do `@Pouyan Ahmadi` and/or `@Ke Wang`.
-
-# Steps when updating a database
-
-When you update a database, whether for a new KG2 version or for any other reason, follow these steps (order is important!):
-
-1. Make sure to give the new/updated database a new (unique) name (e.g., bump v1.0 --> v1.1, or KG2.X.1 --> KG2.X.2, as appropriate)
-1. Locally or in the branch you're working in (if applicable), update `config_dbs.json` to refer to the new database name
-1. Test the new database locally
-   1. This includes running the ARAX pytest suite! Make sure you didn't break any tests.
-1. If all tests pass, upload the database to `arax-databases.rtx.ai` under the proper KG2 directory (e.g., `/home/rtxconfig/KG2.8.0`)
-1. Copy the database from `arax-databases.rtx.ai` to `arax.ncats.io`:
-   1. `scp youruser@arax.ncats.io`
-   1. `cd ../../data/orangeboard/databases/KG2.X.Y`
-   1. `scp rtxconfig@arax-databases.rtx.ai:/home/rtxconfig/KG2.X.Y/my_database_v1.1_KG2.X.Y.sqlite .`
-1. Follow the steps in the above section called [Uploading databases to ITRB's SFTP server](#uploading-databases-to-itrbs-sftp-server) to upload the new database and its md5sum to the ITRB SFTP server
-1. Update `config_dbs.json` in `master` to point to the new database.
-   1. If you're working in a branch, merge your branch into `master` at this point; this should carry your previous change to `config_dbs.json` into `master`.
-   1. This should trigger an auto-deployment to ITRB's Staging instances, which should already have access to the new database thanks to Step 6.
-1. At this point it's safe for `master` to be rolled out to `arax.ncats.io`.
-   1. It's generally a good idea to run the DatabaseManger when doing so, but it shouldn't be required.
-1. Download the new database to `cicd.rtx.ai` (automatic downloads to that instance don't currently work quite right), via these steps:
-   1. `ssh ubuntu@cicd.rtx.ai`
-   1. `cd RTX/`
-   1. `git pull origin master`
-   1. `python3 code/ARAX/ARAXQuery/ARAX_database_manager.py --mnt --skip-if-exists --remove_unused`
-   1. Note: You can do this step either before or after Step 8. Prior to completing this step, commits may show as 'Failing' in GitHub.
