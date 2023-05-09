@@ -51,10 +51,13 @@ When you need to update one of the auto-downloaded databases listed in `config_d
 1. Test the new database locally
    1. This includes running the ARAX pytest suite! Make sure you didn't break any tests.
 1. If all tests pass, upload the database to `arax-databases.rtx.ai` under the proper KG2 directory (e.g., `/home/rtxconfig/KG2.8.0`)
+   1. Before uploading, ensure there is enough free disk space on `arax-databases.rtx.ai` (e.g., using `df -h`)
 1. Copy the database from `arax-databases.rtx.ai` to `arax.ncats.io`:
-   1. `scp youruser@arax.ncats.io`
-   1. `cd ../../data/orangeboard/databases/KG2.X.Y`
-   1. `scp rtxconfig@arax-databases.rtx.ai:/home/rtxconfig/KG2.X.Y/my_database_v1.1_KG2.X.Y.sqlite .`
+   1. First ensure there is enough free disk space on `arax.ncats.io`
+   1. Then run these commands:
+      1. `scp youruser@arax.ncats.io`
+      1. `cd ../../data/orangeboard/databases/KG2.X.Y`
+      1. `scp rtxconfig@arax-databases.rtx.ai:/home/rtxconfig/KG2.X.Y/my_database_v1.1_KG2.X.Y.sqlite .`
 1. Follow the steps in the section [Uploading databases to ITRB's SFTP server](#uploading-databases-to-itrbs-sftp-server) to upload the new database and its md5sum to the ITRB SFTP server
 1. Update `config_dbs.json` in `master` to point to the new database.
    1. If you're working in a branch, merge your branch into `master` at this point; this should carry your previous change to `config_dbs.json` into `master`.
