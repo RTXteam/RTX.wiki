@@ -6,11 +6,12 @@ NOTE: Use **python 3.9**! (Other versions may result in errors.) Some sort of py
 1. Run `pip install -r requirements.txt`
 1. Give your public RSA key to another ARAX dev for authentication
     * If you don't have an RSA key already, you'll need to [generate one](https://www.ssh.com/academy/ssh/keygen)
-    * The dev will need to put your public key on `araxconfig.rtx.ai` (under the `araxconfig` user) and `arax-databases.rtx.ai` (under the `rtxconfig` user)
+    * The dev will need to put your public key on `araxconfig.rtx.ai` (under the `araxconfig` user) and `arax-databases.rtx.ai` (under the `rtxconfig` user).
+    * A simple test to see if it has worked is to run `ssh rtxconfig@arax-databases.rtx.ai`
 1. Navigate to `RTX/code/ARAX/test` and run `pytest -v`
     * This will trigger automatic downloads of `config_secrets.json` and all necessary databases
     * Note that this can take over an hour depending on your internet connection as some of the databases that will be downloaded are quite large
-    * **Note**: The databases take up about 200G combined, so make sure you have that much space free on your machine!
+    * **Note**: The databases take up about 200GB combined, so make sure you have that much space free on your machine!
 
 
 # Setting up local UI
