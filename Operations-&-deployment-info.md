@@ -130,6 +130,34 @@ service RTX_OpenAPI_NewFmt start
 ```
 Note that the last two services are only relevant during the interim period where we are transitioning between TRAPI versions, and thus have separate ARAX and RTX-KG2 endpoints for the previous TRAPI version (1.1) and the new TRAPI version (1.2).
 
+## How to deploy code changes on arax.ncats.io
+
+Deploying changes to the endpoint `/foo` (e.g., `/kg2beta`) which is running branch `currentbranch` (e.g., `master`) involves (approximately) the following steps:
+```
+ssh arax.ncats.io
+sudo docker exec -it rtx1 bash
+su - rt
+cd /mnt/data/orangeboard/foo/RTX
+git status
+```
+check that the only modifications to tracked files are in `openapi.yaml` and then do:
+```
+git pull origin currentbranch
+exit
+service RTX_OpenAPI_foo restart
+tail -f /tmp/RTX_OpenAPI_foo.elog
+```
+
+If you need to switch the branch that the endpoint `/foo` is on, say from `currentbranch` to `otherbranch`, the above steps would instead look something like this:
+```
+git pull origin currentbranch
+git checkout otherbranch
+git pull origin otherbranch
+exit
+service RTX_OpenAPI_foo restart
+tail -f /tmp/RTX_OpenAPI_foo.elog
+```
+
 ## Rolling out a new KG2 version
 
 This process essentially consists of building a new KG2c and other downstream databases off of this new KG2 version, organizing the necessary build artifacts on arax.ncats.io, uploading them to ITRB's SFTP server, and making any necessary code changes to ensure ARAX is compatible with the new KG2 version.
