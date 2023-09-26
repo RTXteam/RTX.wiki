@@ -132,7 +132,7 @@ Note that the last two services are only relevant during the interim period wher
 
 ## How to deploy code changes on arax.ncats.io
 
-Deploying changes to the endpoint `/foo` (e.g., `/kg2beta`) which is running branch `currentbranch` (e.g., `master`) involves (approximately) the following steps:
+Deploying changes to the endpoint `/foo` on arax.ncats.io (e.g., `/kg2beta`) which is running branch `currentbranch` (e.g., `master`) involves (approximately) the following steps:
 ```
 ssh arax.ncats.io
 sudo docker exec -it rtx1 bash
