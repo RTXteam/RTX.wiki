@@ -7,7 +7,7 @@ The NCATS Biomedical Translator Project's Expander Agent Team has built an early
 * [ARAX code repository (github.com)](https://github.com/RTXteam/RTX)
 * [ARAX overview `README.md` (github.com)](https://github.com/RTXteam/RTX/blob/demo/README.md)
 * [Try out ARAX in your browser (arax.ncats.io)](https://arax.ncats.io/)
-* [Documentation for the ARAX web API (arax.ncats.io)](https://arax.ncats.io/api/arax/v1.0/ui/)
+* [Documentation for the ARAX web API (arax.ncats.io)](https://arax.ncats.io/api/arax/v1.4/ui/)
 
 
  
