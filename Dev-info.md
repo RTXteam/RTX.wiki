@@ -1,3 +1,6 @@
+# Coding guidelines
+Please see the [coding guidelines](https://github.com/RTXteam/RTX/blob/master/code/coding-guidelines.md) for SOP's and general practices.
+
 # Setting up for local dev work on ARAX
 
 NOTE: Use **python 3.9**! (Other versions may result in errors.) Some sort of python environment management tool may be your friend (e.g., [pyenv](https://pypi.org/project/pyenv/), [virtualenv](https://pypi.org/project/virtualenv/)).
