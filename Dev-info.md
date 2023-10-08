@@ -1,3 +1,30 @@
+# Table of contents
+- [Coding guidelines](#coding-guidelines)
+- [Setting up for local dev work on ARAX](#setting-up-for-local-dev-work-on-arax)
+- [Setting up local UI](#setting-up-local-ui)
+- [For ARAX Developers: General software development guidelines](#for-arax-developers--general-software-development-guidelines)
+    + [Logging and response objects](#logging-and-response-objects)
+      - [General response paradigm](#general-response-paradigm)
+    + [Best practice dev workflow](#best-practice-dev-workflow)
+    + [Other dev guidelines/rules](#other-dev-guidelines-rules)
+- [Testing](#testing)
+  * [ARAX Pytest suite](#arax-pytest-suite)
+  * [Testing /asyncquery with a callback receiver](#testing--asyncquery-with-a-callback-receiver)
+  * [Locally testing KG2 API code](#locally-testing-kg2-api-code)
+- [Different instances](#different-instances)
+- [Config files](#config-files)
+- [Branches and merging](#branches-and-merging)
+  * [Which branches to commit to/merge into](#which-branches-to-commit-to-merge-into)
+  * [How to merge branches](#how-to-merge-branches)
+  * [Merging a specific commit (and its history) into another branch](#merging-a-specific-commit--and-its-history--into-another-branch)
+- [Dealing with Pull Requests](#dealing-with-pull-requests)
+- [Changing passwords](#changing-passwords)
+  * [Neo4j pw in browser](#neo4j-pw-in-browser)
+  * [Neo4j pw on command line](#neo4j-pw-on-command-line)
+  * [mySQL Feedback database](#mysql-feedback-database)
+- [Old or infrequently used info](#old-or-infrequently-used-info)
+  * [How to build the NodeSynonymizer](#how-to-build-the-nodesynonymizer)
+
 # Coding guidelines
 Please see the [coding guidelines](https://github.com/RTXteam/RTX/blob/master/code/coding-guidelines.md) for SOP's and general practices.
 
