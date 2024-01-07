@@ -42,7 +42,7 @@ NOTE: Use **python 3.9**! (Other versions may result in errors.) Some sort of py
     * This downloads all necessary databases and can take over an hour depending on your internet connection
     * **Note**: The databases take up about 200GB combined, so make sure you have that much space free on your machine!
 1. Navigate to `RTX/code/ARAX/ARAXQuery/Expand` and run `python kp_info_cacher.py`
-    * This grabs the meta knowledge graphs from KPs so that Expand can figure out which to query
+    * This grabs the meta knowledge graphs from KPs so that Expand can figure out which KPs to query
     * Note that currently you need to run this on a daily(?) basis (on ARAX servers, this task is run by a background process, but that doesn't happen when you're running ARAX code locally, outside of the Flask application)
 1. Navigate to `RTX/code/ARAX/test` and run `pytest -v`
 
