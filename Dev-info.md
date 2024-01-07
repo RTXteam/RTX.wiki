@@ -38,10 +38,13 @@ NOTE: Use **python 3.9**! (Other versions may result in errors.) Some sort of py
     * If you don't have an RSA key already, you'll need to [generate one](https://www.ssh.com/academy/ssh/keygen)
     * The dev will need to put your public key on `araxconfig.rtx.ai` (under the `araxconfig` user) and `arax-databases.rtx.ai` (under the `rtxconfig` user).
     * A simple test to see if it has worked is to run `ssh rtxconfig@arax-databases.rtx.ai`
-1. Navigate to `RTX/code/ARAX/test` and run `pytest -v`
-    * This will trigger automatic downloads of `config_secrets.json` and all necessary databases
-    * Note that this can take over an hour depending on your internet connection as some of the databases that will be downloaded are quite large
+1. Navigate to `RTX/code/ARAX/ARAXQuery` and run `python ARAX_database_manager.py`
+    * This downloads all necessary databases and can take over an hour depending on your internet connection
     * **Note**: The databases take up about 200GB combined, so make sure you have that much space free on your machine!
+1. Navigate to `RTX/code/ARAX/ARAXQuery/Expand` and run `python kp_info_cacher.py`
+    * This grabs the meta knowledge graphs from KPs so that Expand can figure out which to query
+    * Note that currently you need to run this on a daily(?) basis (on ARAX servers, this task is run by a background process, but that doesn't happen when you're running ARAX code locally, outside of the Flask application)
+1. Navigate to `RTX/code/ARAX/test` and run `pytest -v`
 
 
 # Setting up local UI
