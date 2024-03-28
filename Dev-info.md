@@ -146,8 +146,8 @@ the location of `__FILE__` for your module and then construct a relative path to
 
 ## ARAX Pytest suite
 
-The ARAX Pytest suite lives at: `RTX/code/ARAX/test/`. The [README in that directory](https://github.com/RTXteam/RTX/tree/master/code/ARAX/test) provides details on how to use the test suite, but some examples are provided below as well.
-
+The ARAX Pytest suite lives at: `RTX/code/ARAX/test/`. The [README in that directory](https://github.com/RTXteam/RTX/tree/master/code/ARAX/test) provides details on how to use the test suite, but some examples are provided below as well.  
+**NOTE: Make sure you run `python kp_info_cacher.py` before running pytests.**
 To run all tests, `cd` to that folder and run
 ```
 pytest -v .
