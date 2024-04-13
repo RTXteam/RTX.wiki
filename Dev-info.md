@@ -169,10 +169,6 @@ To run **all** tests:
 pytest -v --runslow --runexternal
 ```
 
-### If you see xDTD tests failing, please:
-1. Make sure you have the latest xDTD database (currently ExplainableDTD_v1.0_KG2.8.4.db) locally. Otherwise, you need to manually run python `ARAX_database_manager.py` to update your local database (this is also the solution to fix issue https://github.com/RTXteam/RTX/issues/2257).
-2. Go to `/RTX/code/ARAX/ARAXQuery/Expand` directory and run python `kp_info_cacher.py` (this is also the solution to fix issue https://github.com/RTXteam/RTX/issues/2252)
-
 ## Testing /asyncquery with a callback receiver
 
 The /asyncquery endpoint is a bit hard to test because you need to have a callback receiver that is
