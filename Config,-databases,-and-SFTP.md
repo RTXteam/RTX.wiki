@@ -106,7 +106,7 @@ cd /data/orangeboard/databases/KG2.8.0
 sftp team-expander-[myuser]@sftp.transltr.io
 cd databases
 mkdir KG2.8.0
-cd KG2.8.0                     <------ IMPORTANT. Missed last time for 2.9.0
+cd KG2.8.0
 put *2.8.0*
 exit
 
@@ -120,7 +120,7 @@ cd md5_sums
 sftp team-expander-[myuser]@sftp.transltr.io
 cd md5_sums
 mkdir KG2.8.0
-cd KG2.8.0
+cd KG2.8.0        <------ IMPORTANT. Missed last time for 2.9.0
 put *2.8.0*
 exit
 ```
