@@ -4,6 +4,19 @@ This is a draft operations page for the ARAX system. It is not complete. We are 
 
 # SOPs
 
+## How to check what version of RTX-KG2 is deployed via the ARAX web browser UI
+
+1. Navigate your web browser to the ARAX web browser UI but for the RTX-KG2 service endpoint, for example [kg2.test.transltr.io](https://kg2.test.transltr.io). 
+2. In the Queries page (selected using the "Queries" navigation link in the section "Input" of the navigation bar in the left-hand side of the window), click on the `{JSON}` tab.
+3. In the text-box below "JSON input", enter the following TRAPI query graph verbatim: 
+```
+{"nodes": {"n00": {"ids": ["RTX:KG2c"]}}, "edges": {}}
+```
+4. Click the blue "Post to ARAX" button
+5. In the navigation bar in the left-hand side of the window, under the "Output" section, click on the "Results" navigation link.
+6. In the "Expansion Results" section, you should see a single "result", whose title should indicate the RTX-KG2 release version, like 
+"Result 1 :: RTX-KG2.10.0c".
+
 ## How to check if any services in the docker container have crashed
 
 1. ssh into the arax server: `ssh <user>@<arax server name>`
