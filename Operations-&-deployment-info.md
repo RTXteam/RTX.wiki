@@ -96,6 +96,8 @@ service RTX_OpenAPI_devLM start
 ```
 5. Wait a few seconds and double check that it is running at arax.ncats.io
 
+*Important*: Please do not start ARAX or RTX-KG2 by running the init script `/etc/init.d/RTX_OpenAPI_<DEVAREA>` directly. Instead always
+use the `service` command to start ARAX or RTX-KG2. Otherwise it will cause issues like [RTX issue 2350](https://github.com/RTXteam/RTX/issues/2350).
 
 ## What to do when NCATS restarts the `arax.ncats.io` instance
 
