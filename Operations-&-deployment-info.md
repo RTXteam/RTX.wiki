@@ -205,3 +205,12 @@ Uptime:			380 days 21 hours 41 min 7 sec
 
 Threads: 27  Questions: 424280834  Slow queries: 820  Opens: 695  Flush tables: 3  Open tables: 465  Queries per second avg: 12.892
 ```
+If you see these errors in the ARAX log:
+```
+2024-09-09T19:15:05.622014 ERROR: Unable to store response record in MySQL
+```
+the recommended countermeasure is to restart mysqld on `arax-responses.rtx.ai`,
+```
+ssh ubuntu@arax-responses.rtx.ai
+sudo docker exec 4394c6724a54 service mysql restart
+```
