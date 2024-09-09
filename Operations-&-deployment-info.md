@@ -209,7 +209,12 @@ If you see these errors in the ARAX log:
 ```
 2024-09-09T19:15:05.622014 ERROR: Unable to store response record in MySQL
 ```
-the recommended countermeasure is to restart mysqld on `arax-responses.rtx.ai`,
+and if they are recurring and reported by multiple users, MySQL may be down. You can check:
+```
+ssh ubuntu@arax-responses.rtx.ai
+sudo docker exec 4394c6724a54 service mysql status
+```
+If MySQL is indeed down or not accepting connections, the recommended fix would be to restart mysqld on `arax-responses.rtx.ai`,
 ```
 ssh ubuntu@arax-responses.rtx.ai
 sudo docker exec 4394c6724a54 service mysql restart
