@@ -182,3 +182,26 @@ See [this Github issue template](https://github.com/RTXteam/RTX/blob/master/ISSU
 ## Nginx
 
 On `arax.ncats.io`, we use Nginx as a TLS endpoint which proxies unencrypted HTTP requests to port 8080 on the host OS. We currently set the number of `worker_connections` to 10000.
+
+## ARAX response database
+
+For all ARAX services (both ITRB deployed services and those that are running on our team's development instance and that are not ITRB deployed), we use a central database server for storing records of ARAX queries and pointers to their result JSON in an S3 bucket. The database server is running on on-demand EC2 instance `arax-responses.rtx.ai` in the `us-east-1` AWS region. The server is running inside a Docker container `4394c6724a54` on that instance. Within the container, as root, you would run `service mysqld status` to check the status:
+```
+service mysqld status
+mysqld: unrecognized service
+root@4394c6724a54:/# service mysql status
+ * /usr/bin/mysqladmin  Ver 8.0.34-0ubuntu0.20.04.1 for Linux on x86_64 ((Ubuntu))
+Copyright (c) 2000, 2023, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Server version		8.0.34-0ubuntu0.20.04.1
+Protocol version	10
+Connection		Localhost via UNIX socket
+UNIX socket		/var/run/mysqld/mysqld.sock
+Uptime:			380 days 21 hours 41 min 7 sec
+
+Threads: 27  Questions: 424280834  Slow queries: 820  Opens: 695  Flush tables: 3  Open tables: 465  Queries per second avg: 12.892
+```
