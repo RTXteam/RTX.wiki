@@ -219,3 +219,7 @@ If MySQL is indeed down or not accepting connections, the recommended fix would 
 ssh ubuntu@arax-responses.rtx.ai
 sudo docker exec 4394c6724a54 service mysql restart
 ```
+
+# Jaeger/Opentelemetry
+
+Translator services are required to gather web request telemetry data (on both the client side if the client is a Translator service and on the server side if the server is another Translator service) via OpenTelemetry and to deposit those telemetry data into a Jaeger data collector. ITRB-deployed ARAX and RTX-KG2 services transmit their OpenTelemetry data to an ITRB-provided Jaeger service. But ARAX and RTX-KG2 services on `arax.ncats.io` (our development instance) send their OpenTelemetry data to a Jaeger service on the EC2 instance `jaeger.rtx.ai`. Therefore, the `jaeger.rtx.ai` instance should be kept running at all times.
