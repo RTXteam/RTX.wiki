@@ -290,7 +290,8 @@ Here, there are two ways of filtering out generic concepts
 * **Specifying Curies:**
  In the `curie` section, add the curies you want to filter out in **lower case** to the list. It is not necessary to specify equivalent curies as they get filtered out too.
 * **Specifying terms:**
- In the `synonyms` section, add the terms to the list you want to filter out to the list. This can be specified either as a string; for example `congenital` or a valid python regular expression such as  `pharmacolog.*`. These terms provided can be case insensitive. A node gets filtered out if its name or any of its synonyms(specified in the Node attributes) match with an item in this list.
+ In the `synonyms` section, add the terms to the list you want to filter out to the list. This can be specified either as a string; for example `congenital` . These terms provided can be case insensitive. A node gets filtered out if its name or any of its synonyms(specified in the Node attributes) match with an item in this list.
+In the `patterns` section,  a valid python regular expression such as  `pharmacolog.*` can be added and a node gets filtered out if its name or any of its synonyms(specified in the Node attributes) match with an item in this list.
 # Old or infrequently used info
 
 ## How to build the NodeSynonymizer
