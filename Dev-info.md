@@ -176,13 +176,6 @@ Internet accessible or accessible to ARAX. There is a crude callback receiver av
 
 How to use such a system is documented here: https://github.com/RTXteam/RTX/issues/1756
 
-## Locally testing KG2 API code
-
-Normally when running the pytest suite on your dev machine, any queries Expand does of KG2 are sent to the KG2 API. This means that the KG2 API-specific code (which is mixed into the ARAX Expand code) is not actually run on your machine. If you're doing development work on KG2 API-specific pieces of code (which is essentially code within an `if mode == "RTXKG2:"` block), for testing you want your own machine to act as the KG2 API instead of calling our arax.ncats.io KG2 endpoint. Follow these steps to do so:
-
-1. Locally flip the `force_local` variable to `True` in `ARAX_expander.py` (on [this](https://github.com/RTXteam/RTX/blob/f1a8038751103aac74fb8aa565ea8a3414eb91e7/code/ARAX/ARAXQuery/ARAX_expander.py#L173) line)
-1. Then run the pytest suite in the usual way
-
 
 # Different instances
 
