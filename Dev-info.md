@@ -114,18 +114,18 @@ We generally manage all work (bug fixes, features, and enhancements) via **GitHu
 1. Create a branch for your issue (typically off of the `master` branch, but possibly another branch depending on your particular issue)
 1. Implement the necessary code changes for your issue in your branch
     - Ensure your commit messages are under 70 characters and **always reference the issue in your commit** (e.g., with '#1000', if your issue number was 1000)
-    - It is generally ok to push commits to your branch that leave the system in a broken state, unless the branch is shared with other devs who do not expect the system to be broken (but you should **never** push breaking changes to `master`!)
+    - It is generally ok to push commits to your branch that leave the system in a broken state, unless the branch is shared with other devs who do not expect the system to be broken (but you should never push breaking changes to `master`!)
 1. If you are working on this issue for an extended period of time you will likely want to periodically merge `master` (or whatever your parent branch was) into your branch (see section on Branches and Merging)
-1. It is generally a good idea to add one or more pytests (see the Testing section) that test out your fix/changes, but please ensure the test completes speedily (within ~10 seconds) or mark it with `@pytest.mark.slow`!
+1. It can be a good idea to add one or more pytests (see the Testing section) that test out your fix/changes, but please ensure the test completes speedily (within ~10 seconds) or mark it with `@pytest.mark.slow`!
 1. Once you believe you are done implementing changes, merge `master` into your branch and run the ARAX Pytest suite
 1. If any tests are failing, you need to figure out why and address those
 1. Once all tests are passing, you can make a Pull Request to merge your branch into `master` (or whatever your parent branch was)
     - Be sure to reference the issue from your PR (same way as in commit messages)
     - Once you become more experienced you may omit creating a PR and instead directly merge your branch into `master`
-1. Next add the `verify in next deployment` tag to your issue
 1. Once your PR is merged, please delete your branch (assuming you aren't using it for any other issues)
-1. After `master` has been rolled out to one of our ARAX endpoints (either test, beta, or production - see the Different Instances section), verify that your changes are working as expected on that endpoint
-1. After that, post a message in the GitHub issue letting whoever submitted the issue know that the changes are complete (and which endpoint(s) they have been rolled out to)
+1. Within about 10 minutes after your code is merged to `master`, it should be live on `arax.ci.transltr.io` (thanks to ITRB's auto-deployment)
+1. **Verify that your changes are working as expected on arax.ci.transltr.io!**
+1. After that, post a message in the GitHub issue letting whoever submitted the issue know that the changes are complete (and ideally provide a link to an example response demonstrating the changes, like https://arax.ci.transltr.io/?r=317043)
 1. If the person who submitted the issue is satisfied, the issue can be closed
 
 ### Other dev guidelines/rules
