@@ -12,7 +12,7 @@ In the event you want to override the 'master' `config_secrets.json`, simply cre
 
 ## `config_dbs.json`
 
-This file lives in the RTX repo (at `RTX/code/config_dbs.json`). It essentially contains the paths for the 'master' copies of the various databases on `arax-databases.rtx.ai` that are auto-downloaded to machines running ARAX code (by `ARAX_database_manager.py`), as well as the paths of the current Plover and KG2pre/KG2c Neo4j endpoints.
+This file lives in the RTX repo (at `RTX/code/config_dbs.json`). It essentially contains the paths for the 'master' copies of the various databases on `arax-databases.rtx.ai` that are auto-downloaded to machines running ARAX code (by `ARAX_database_manager.py`), as well as the paths of the current KG2pre/KG2c Neo4j endpoints.
 
 **NOTE**: The root of the paths in `config_dbs.json` (i.e., `/translator/data/orangeboard/databases/`) is not the current root path for databases on `arax-databases.rtx.ai` (which is actually `/home/rtxconfig/`); they are legacy paths from our old database storage location. ITRB could not adjust their scripts to work with the new root paths when we moved to `arax-databases.rtx.ai`, so we left those root paths as they were in `config_dbs.json`, and instead `RTXConfiguration` maps from the old root paths to the current root paths as appropriate. It's silly, but it works. When you upload a database to `arax-databases.rtx.ai`, just put it under the proper KG2 directory (e.g., `/home/rtxconfig/KG2.8.0`).
 
@@ -20,26 +20,19 @@ This file lives in the RTX repo (at `RTX/code/config_dbs.json`). It essentially 
 
 **When updating a database, follow the steps in the section [Steps when updating a database](#steps-when-updating-a-database) to ensure nothing breaks!**
 
-## Overriding maturity, Plover URL, and KG2 URL
+## Overriding maturity and Plover/KG2 URL
 
 `RTXConfiguration` dynamically determines a machine's 'maturity' (based on current branch and/or instance/domain name), which is used to select which Plover and KG2 URLs to use. But it also provides a mechanism for **overriding** that maturity. If, for example, you wanted your own machine to run as 'production' maturity, simply create a local one-line file called `maturity_override.txt` that contains that maturity:
 ```
 echo "production" > RTX/code/maturity_override.txt
 ```
-Similar techniques can be used for overriding the dynamically determined Plover and KG2 API URls as well. 
-
-Here is an example for overriding the Plover URL:
-```
-echo "http://kg2cplover.rtx.ai:9990" > RTX/code/plover_url_override.txt
-```
-And an example for overriding the KG2 URL:
-```
-echo "https://arax.ncats.io/kg2/api/rtxkg2/v1.2" > RTX/code/kg2_url_override.txt
-```
-Being able to override URLs in this way can be useful if, for instance, a particular Plover instance went down, so you'd like to point a KG2 instance to a Plover that is still up, or if you're doing dev work and want to be using a particular KG2/Plover URL.
-
 Remember to delete your local override file after you're done!
 
+By default, ARAX will determine the correct URL to use for querying KG2 (hosted in Plover2.0) by looking at KG2's SmartAPI registration. If, however, you want ARAX to use a _different_ KG2 URL (e.g., you're working on rolling out a new KG2 version), you can force ARAX to use a certain KG2 URL by putting it in the `plover_url_override` slot in `RTX/code/config_dbs.json`. So, for instance, that line in `config_dbs.json` might look like this:
+```
+   "plover_url_override": "https://kg2cplover.rtx.ai:9990",
+```
+When you're done, be sure to set the `plover_url_override` slot back to `null`.
 
 
 # Steps when updating a database
