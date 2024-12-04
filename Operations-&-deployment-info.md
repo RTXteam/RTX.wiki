@@ -4,9 +4,9 @@ This is a draft operations page for the ARAX system. It is not complete. We are 
 
 # SOPs
 
-## How to check what version of RTX-KG2 is deployed via the ARAX web browser UI
+## How to check what version of RTX-KG2 is being used via the ARAX web browser UI
 
-1. Navigate your web browser to the ARAX web browser UI but for the RTX-KG2 service endpoint, for example [kg2.test.transltr.io](https://kg2.test.transltr.io). 
+1. Navigate your web browser to the ARAX web browser UI, for example [arax.test.transltr.io](https://arax.test.transltr.io). 
 2. In the Queries page (selected using the "Queries" navigation link in the section "Input" of the navigation bar in the left-hand side of the window), click on the `{JSON}` tab.
 3. In the text-box below "JSON input", enter the following TRAPI query graph verbatim: 
 ```
@@ -28,7 +28,6 @@ This is a draft operations page for the ARAX system. It is not complete. We are 
  [ + ]  RTX_OpenAPI_devED
  [ + ]  RTX_OpenAPI_devLM
  [ - ]  RTX_OpenAPI_dili
- [ + ]  RTX_OpenAPI_kg2
  [ - ]  RTX_OpenAPI_legacy
  [ - ]  RTX_OpenAPI_mvp
  [ - ]  RTX_OpenAPI_production
@@ -87,35 +86,31 @@ service apache-htcacheclean start
 service mysql start
 service RTX_Complete start
 service RTX_OpenAPI_production start
-service RTX_OpenAPI_kg2 start
 service RTX_OpenAPI_beta start
-service RTX_OpenAPI_kg2beta start
 service RTX_OpenAPI_test start
 service RTX_OpenAPI_devED start
 service RTX_OpenAPI_devLM start
 ```
 5. Wait a few seconds and double check that it is running at arax.ncats.io
 
-*Important*: Please do not start ARAX or RTX-KG2 by running the init script `/etc/init.d/RTX_OpenAPI_<DEVAREA>` directly. Instead always
-use the `service` command to start ARAX or RTX-KG2. Otherwise it will cause issues like [RTX issue 2350](https://github.com/RTXteam/RTX/issues/2350).
+*Important*: Please do not start ARAX by running the init script `/etc/init.d/RTX_OpenAPI_<DEVAREA>` directly. Instead always
+use the `service` command to start ARAX. Otherwise it will cause issues like [RTX issue 2350](https://github.com/RTXteam/RTX/issues/2350).
 
 ## What to do when NCATS restarts the `arax.ncats.io` instance
 
 1. establish a remote terminal session in the instance: `ssh username@arax.ncats.io`; you have to know what your Linux username on `arax.ncats.io` is, and it may not be the one you use on your home institution systems or dev system. The rest of the steps below assume you are running commands in the bash shell in the host OS on `arax.ncats.io`.
-2. start the `rtx1` Docker container: `sudo docker start rtx1`
-3. start `mysql` inside the container: `sudo docker exec rtx1 service mysql start`
-4. start the "autocomplete" service inside the container: `sudo docker exec -it rtx1 service RTX_Complete start`
-5. start the RTX-KG2 API service inside the container: `sudo docker exec rtx1 service RTX_OpenAPI_kg2 start`
-6. (for any other KG2 API endpoints like `kg2NewFmt`, do the same as above but substituting the other endpoint name, i.e., `kg2NewFmt` instead of `kg2`)
-7. start the production ARAX API inside the container: `sudo docker exec rtx1 service RTX_OpenAPI_production start`
-8. (for any other ARAX API endpoints like "beta" or "devED", do the same as above but substituting the other endpoint name instead of "production")
+1. start the `rtx1` Docker container: `sudo docker start rtx1`
+1. start `mysql` inside the container: `sudo docker exec rtx1 service mysql start`
+1. start the "autocomplete" service inside the container: `sudo docker exec -it rtx1 service RTX_Complete start`
+1. start the production ARAX API inside the container: `sudo docker exec rtx1 service RTX_OpenAPI_production start`
+1. (for any other ARAX API endpoints like "beta" or "devED", do the same as above but substituting the other endpoint name instead of "production")
  - `devED`
  - `test`
  - `beta`
  - `devLM`
  - `NewFmt`
-9. start `apache2` inside the container: `sudo docker exec rtx1 service apache2 start`
-10. point your browser at https://arax.ncats.io and run a test query. Also test out the autocompleter.
+1. start `apache2` inside the container: `sudo docker exec rtx1 service apache2 start`
+1. point your browser at https://arax.ncats.io and run a test query. Also test out the autocompleter.
 
 ## How to fix `arax.ncats.io` when it's hanging
 
@@ -135,19 +130,17 @@ Then to restart, run:
 ```
 service RTX_OpenAPI_production start
 service RTX_OpenAPI_devED start
-service RTX_OpenAPI_kg2 start
 service RTX_Complete start
 service RTX_OpenAPI_test start
 service RTX_OpenAPI_beta start
 service RTX_OpenAPI_devLM start
-service RTX_OpenAPI_kg2NewFmt start
 service RTX_OpenAPI_NewFmt start
 ```
-Note that the last two services are only relevant during the interim period where we are transitioning between TRAPI versions, and thus have separate ARAX and RTX-KG2 endpoints for the previous TRAPI version (1.1) and the new TRAPI version (1.2).
+Note that the last service is only relevant during the interim period where we are transitioning between TRAPI versions, and thus have separate ARAX endpoints for the previous TRAPI version (e.g., 1.1) and the new TRAPI version (e.g., 1.2).
 
 ## How to deploy code changes on arax.ncats.io
 
-Deploying changes to the endpoint `/foo` on arax.ncats.io (e.g., `/kg2beta`) which is running branch `currentbranch` (e.g., `master`) involves (approximately) the following steps:
+Deploying changes to the endpoint `/foo` on arax.ncats.io (e.g., `/beta`) which is running branch `currentbranch` (e.g., `master`) involves (approximately) the following steps:
 ```
 ssh arax.ncats.io
 sudo docker exec -it rtx1 bash
@@ -222,4 +215,4 @@ sudo docker exec 4394c6724a54 service mysql restart
 
 # Jaeger/Opentelemetry
 
-Translator services are required to gather web request telemetry data (on both the client side if the client is a Translator service and on the server side if the server is another Translator service) via OpenTelemetry and to deposit those telemetry data into a Jaeger data collector. ITRB-deployed ARAX, RTX-KG2, and Plover2.0 services transmit their OpenTelemetry data to an ITRB-provided Jaeger service. But ARAX and RTX-KG2 services on `arax.ncats.io` (our development instance) and our development Plover2.0 instances (when running) send their OpenTelemetry data to a Jaeger service on the EC2 instance `jaeger.rtx.ai`. Therefore, the `jaeger.rtx.ai` instance should be kept running at all times. All ITRB instances of ARAX, RTX-KG2, and Plover2.0 send their telemetry data to `jaeger-otel-agent.sri`.
+Translator services are required to gather web request telemetry data (on both the client side if the client is a Translator service and on the server side if the server is another Translator service) via OpenTelemetry and to deposit those telemetry data into a Jaeger data collector. ITRB-deployed ARAX and Plover2.0 services transmit their OpenTelemetry data to an ITRB-provided Jaeger service. But ARAX services on `arax.ncats.io` (our development instance) and our development Plover2.0 instances (when running) send their OpenTelemetry data to a Jaeger service on the EC2 instance `jaeger.rtx.ai`. Therefore, the `jaeger.rtx.ai` instance should be kept running at all times. All ITRB instances of ARAX and Plover2.0 send their telemetry data to `jaeger-otel-agent.sri`.
