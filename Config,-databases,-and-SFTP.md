@@ -22,7 +22,7 @@ This file lives in the RTX repo (at `RTX/code/config_dbs.json`). It essentially 
 
 ## Overriding maturity and Plover/KG2 URL
 
-`RTXConfiguration` dynamically determines a machine's 'maturity' (based on current branch and/or instance/domain name), which is used to select which Plover and KG2 URLs to use. But it also provides a mechanism for **overriding** that maturity. If, for example, you wanted your own machine to run as 'production' maturity, simply create a local one-line file called `maturity_override.txt` that contains that maturity:
+`RTXConfiguration` dynamically determines a machine's 'maturity' (based on current branch and/or instance/domain name), which is used to select which Plover KG2 URLs to use. But it also provides a mechanism for **overriding** that maturity. If, for example, you wanted your own machine to run as 'production' maturity, simply create a local one-line file called `maturity_override.txt` that contains that maturity:
 ```
 echo "production" > RTX/code/maturity_override.txt
 ```
@@ -117,4 +117,4 @@ cd KG2.8.0        <------ IMPORTANT. Missed last time for 2.9.0
 put *2.8.0*
 exit
 ```
-You do not need to warn ITRB when deploying a new database; simply ensure that you have uploaded it and its md5 checksum to the SFTP server in the way shown above, and then push your code change to `config_dbs.json` that points to that new database. If your commit was to `master` it will trigger a rebuild of the ITRB ARAX/KG2 CI instances (`arax.ci.transltr.io` and `kg2.ci.transltr.io`); it would be wise to test these instances to ensure they seem to be working properly. Note that if your commit involved pointing to a new database in `config_dbs.json`, **you may need to wait up to around an hour** to test the instance since it will take the system a while to download the new database(s) while it's rebuilding. If the system isn't working after said timeframe, post a message in the `devops-teamexpanderagent` channel in the Translator slack workspace and 'at' `@Pouyan Ahmadi` and/or `@Ke Wang`.
+You do not need to warn ITRB when deploying a new database; simply ensure that you have uploaded it and its md5 checksum to the SFTP server in the way shown above, and then push your code change to `config_dbs.json` that points to that new database. If your commit was to `master` it will trigger a rebuild of the ITRB ARAX CI instance (`arax.ci.transltr.io`); it would be wise to test this instance to ensure it seems to be working properly. Note that if your commit involved pointing to a new database in `config_dbs.json`, **you may need to wait up to around an hour** to test the instance since it will take the system a while to download the new database(s) while it's rebuilding. If the system isn't working after said timeframe, post a message in the `devops-teamexpanderagent` channel in the Translator slack workspace and 'at' `@Pouyan Ahmadi`.
