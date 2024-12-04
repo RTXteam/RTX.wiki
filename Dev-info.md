@@ -10,7 +10,6 @@
 - [Testing](#testing)
   * [ARAX Pytest suite](#arax-pytest-suite)
   * [Testing /asyncquery with a callback receiver](#testing--asyncquery-with-a-callback-receiver)
-  * [Locally testing KG2 API code](#locally-testing-kg2-api-code)
 - [Different instances](#different-instances)
 - [Config files](#config-files)
 - [Branches and merging](#branches-and-merging)
@@ -291,24 +290,4 @@ In the `patterns` section,  a valid python regular expression such as  `pharmaco
 
 *Note: The synonymizer should be automatically downloaded into your dev environment upon running the pytest suite (or `ARAX_database_manager.py`). But if you need to build one yourself for some reason, this explains how to do so.*
 
-**How to build from scratch**:
-```
-git pull 
-```
-
-If your `kg2_node_info.tsv`, `kg2_equivalencies.tsv`, and `kg2_synonyms.json` files are not already up to date (or you haven't created them yet), you should first do:
-```
-cd $RTX/code/ARAX/NodeSynonymizer
-python3 dump_kg2_node_data.py
-```
-(This pulls down a lot of data over the network and takes 10+ minutes depending on network speed)
-
-Then build the NodeSynonymizer database:
-(WARNING: The build process needs 25GB of free RAM to work!)
-```
-cd $RTX/code/ARAX/NodeSynonymizer
-python3 sri_node_normalizer.py --build
-python3 node_synonymizer.py --build --kg_name=both
-python3 node_synonymizer.py --lookup=rickets --kg_name=KG2
-```
-NOTE: If during a branch switch/merge/commit you get a complaint about `kg2_node_info.tsv`, `kg2_equivalencies.tsv`, or `kg2_synonyms.json` being untracked files that would be overwritten, it is safe to delete them. After building the new NodeSynonymizer database, you will not need those files around any more.
+See the "Build the synonymizer" instructions [here](https://github.com/RTXteam/RTX/tree/master/code/kg2c#recommended-steps).
