@@ -12,7 +12,7 @@ In the event you want to override the 'master' `config_secrets.json`, simply cre
 
 ## `config_dbs.json`
 
-This file lives in the RTX repo (at `RTX/code/config_dbs.json`). It essentially contains the paths for the 'master' copies of the various databases on `arax-databases.rtx.ai` that are auto-downloaded to machines running ARAX code (by `ARAX_database_manager.py`), as well as the paths of the current KG2pre/KG2c Neo4j endpoints.
+This file lives in the RTX repo (at `RTX/code/config_dbs.json`). It essentially contains the paths for the 'master' copies of the various databases on `arax-databases.rtx.ai` (user name: `rtxconfig`) that are auto-downloaded to machines running ARAX code (by `ARAX_database_manager.py`), as well as the paths of the current KG2pre/KG2c Neo4j endpoints.
 
 **NOTE**: The root of the paths in `config_dbs.json` (i.e., `/translator/data/orangeboard/databases/`) is not the current root path for databases on `arax-databases.rtx.ai` (which is actually `/home/rtxconfig/`); they are legacy paths from our old database storage location. ITRB could not adjust their scripts to work with the new root paths when we moved to `arax-databases.rtx.ai`, so we left those root paths as they were in `config_dbs.json`, and instead `RTXConfiguration` maps from the old root paths to the current root paths as appropriate. It's silly, but it works. When you upload a database to `arax-databases.rtx.ai`, just put it under the proper KG2 directory (e.g., `/home/rtxconfig/KG2.8.0`).
 
