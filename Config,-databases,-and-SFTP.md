@@ -118,3 +118,9 @@ put *2.8.0*
 exit
 ```
 You do not need to warn ITRB when deploying a new database; simply ensure that you have uploaded it and its md5 checksum to the SFTP server in the way shown above, and then push your code change to `config_dbs.json` that points to that new database. If your commit was to `master` it will trigger a rebuild of the ITRB ARAX CI instance (`arax.ci.transltr.io`); it would be wise to test this instance to ensure it seems to be working properly. Note that if your commit involved pointing to a new database in `config_dbs.json`, **you may need to wait up to around an hour** to test the instance since it will take the system a while to download the new database(s) while it's rebuilding. If the system isn't working after said timeframe, post a message in the `devops-teamexpanderagent` channel in the Translator slack workspace and 'at' `@Pouyan Ahmadi`.
+
+# AIDE
+We recommend exempting the main filesystem for ARAX files from AIDE, the Advanced Intrusion Detection System. On `arax.ncats.io`, this means the `/translator` filesystem (on the host OS). This can be done by adding the following line to `/etc/aide/aide.conf` in the host OS:
+```
+!/translator
+```
