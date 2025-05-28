@@ -151,4 +151,4 @@ We recommend exempting the main filesystem for ARAX files from AIDE, the Advance
 
 <!-- TOC --><a name="rtx-kg2-artifacts"></a>
 # RTX-KG2 artifacts
-You can find build artifacts (nodes, edges, etc.) at: (https://rtx-kg2-public.s3.us-west-2.amazonaws.com/index.html)[https://rtx-kg2-public.s3.us-west-2.amazonaws.com/index.html)
+You can find build artifacts (nodes, edges, etc.) at: [https://rtx-kg2-public.s3.us-west-2.amazonaws.com/index.html](https://rtx-kg2-public.s3.us-west-2.amazonaws.com/index.html)
