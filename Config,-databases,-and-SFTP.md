@@ -1,7 +1,24 @@
+<!-- TOC start (generated with https://github.com/derlin/bitdowntoc) -->
+
+- [Config files](#config-files)
+   * [`config_secrets.json`](#config_secretsjson)
+   * [`config_dbs.json`](#config_dbsjson)
+   * [Overriding maturity and Plover/KG2 URL](#overriding-maturity-and-ploverkg2-url)
+- [Steps when updating a database](#steps-when-updating-a-database)
+- [Uploading databases to ITRB's SFTP server](#uploading-databases-to-itrbs-sftp-server)
+      + [Steps for a single database](#steps-for-a-single-database)
+      + [Steps for all databases at once](#steps-for-all-databases-at-once)
+- [AIDE](#aide)
+- [RTX-KG2 artifacts](#rtx-kg2-artifacts)
+
+<!-- TOC end -->
+
+<!-- TOC --><a name="config-files"></a>
 # Config files
 
 There are two ARAX config files: `config_secrets.json` and `config_dbs.json`.
 
+<!-- TOC --><a name="config_secretsjson"></a>
 ## `config_secrets.json`
 
 This config file is auto-downloaded to machines running ARAX code (appx. every 24 hours, using the same auto-download system as the old `configv2.json`) from the 'master' copy on `araxconfig.rtx.ai` at `/home/araxconfig/config_secrets.json`.
@@ -10,6 +27,7 @@ This config file is meant to contain things that should never be checked into th
 
 In the event you want to override the 'master' `config_secrets.json`, simply create a local copy of `config_secrets.json`, rename it `config_secrets_local.json`, and edit its contents how you'd like. If a `config_secrets_local.json` is present it will always be used preferentially over `config_secrets.json`.
 
+<!-- TOC --><a name="config_dbsjson"></a>
 ## `config_dbs.json`
 
 This file lives in the RTX repo (at `RTX/code/config_dbs.json`). It essentially contains the paths for the 'master' copies of the various databases on `arax-databases.rtx.ai` (user name: `rtxconfig`) that are auto-downloaded to machines running ARAX code (by `ARAX_database_manager.py`), as well as the paths of the current KG2pre/KG2c Neo4j endpoints.
@@ -20,6 +38,7 @@ This file lives in the RTX repo (at `RTX/code/config_dbs.json`). It essentially 
 
 **When updating a database, follow the steps in the section [Steps when updating a database](#steps-when-updating-a-database) to ensure nothing breaks!**
 
+<!-- TOC --><a name="overriding-maturity-and-ploverkg2-url"></a>
 ## Overriding maturity and Plover/KG2 URL
 
 `RTXConfiguration` dynamically determines a machine's 'maturity' (based on current branch and/or instance/domain name), which is used to select which Plover KG2 URLs to use. But it also provides a mechanism for **overriding** that maturity. If, for example, you wanted your own machine to run as 'production' maturity, simply create a local one-line file called `maturity_override.txt` that contains that maturity:
@@ -35,6 +54,7 @@ By default, ARAX will determine the correct URL to use for querying KG2 (hosted 
 When you're done, be sure to set the `plover_url_override` slot back to `null`.
 
 
+<!-- TOC --><a name="steps-when-updating-a-database"></a>
 # Steps when updating a database
 
 When you need to update one of the auto-downloaded databases listed in `config_dbs.json`, whether for a new KG2 version or for any other reason, follow these steps (order is important!):
@@ -66,6 +86,7 @@ When you need to update one of the auto-downloaded databases listed in `config_d
 
 
 
+<!-- TOC --><a name="uploading-databases-to-itrbs-sftp-server"></a>
 # Uploading databases to ITRB's SFTP server
 
 In addition to `arax-databases.rtx.ai`, all databases must be uploaded to ITRB's SFTP server, which is the instance ITRB's system downloads databases from.
@@ -74,6 +95,7 @@ ITRB manages users for the SFTP server (contact them if you need to gain access)
 
 When uploading databases to the SFTP server, you need to upload not only the database file itself, but **also its md5 checksum**.
 
+<!-- TOC --><a name="steps-for-a-single-database"></a>
 ### Steps for a single database
 Below is a complete example showing how to upload a single database (in this case, `curie_to_pmids_v1.0_KG2.7.6.sqlite`) and its md5 checksum to ITRB's SFTP server:
 ```
@@ -90,6 +112,7 @@ put curie_to_pmids_v1.0_KG2.7.6.sqlite.md5
 exit
 ```
 
+<!-- TOC --><a name="steps-for-all-databases-at-once"></a>
 ### Steps for all databases at once
 Generally it's easier to upload all the new databases for a new KG2 version to the SFTP server in one batch. Below is an example of doing so for the KG2.8.0 databases:
 ```
@@ -119,8 +142,13 @@ exit
 ```
 You do not need to warn ITRB when deploying a new database; simply ensure that you have uploaded it and its md5 checksum to the SFTP server in the way shown above, and then push your code change to `config_dbs.json` that points to that new database. If your commit was to `master` it will trigger a rebuild of the ITRB ARAX CI instance (`arax.ci.transltr.io`); it would be wise to test this instance to ensure it seems to be working properly. Note that if your commit involved pointing to a new database in `config_dbs.json`, **you may need to wait up to around an hour** to test the instance since it will take the system a while to download the new database(s) while it's rebuilding. If the system isn't working after said timeframe, post a message in the `devops-teamexpanderagent` channel in the Translator slack workspace and 'at' `@Pouyan Ahmadi`.
 
+<!-- TOC --><a name="aide"></a>
 # AIDE
 We recommend exempting the main filesystem for ARAX files from AIDE, the Advanced Intrusion Detection System. On `arax.ncats.io`, this means the `/translator` filesystem (on the host OS). This can be done by adding the following line to `/etc/aide/aide.conf` in the host OS:
 ```
 !/translator
 ```
+
+<!-- TOC --><a name="rtx-kg2-artifacts"></a>
+# RTX-KG2 artifacts
+You can find build artifacts (nodes, edges, etc.) at: (https://rtx-kg2-public.s3.us-west-2.amazonaws.com/index.html)[https://rtx-kg2-public.s3.us-west-2.amazonaws.com/index.html)
