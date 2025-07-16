@@ -17,6 +17,7 @@ sudo docker exec rtx1 system RTX_OpenAPI_beta restart
 sudo docker exec rtx1 system RTX_OpenAPI_test restart
 sudo docker exec rtx1 system RTX_OpenAPI_devED restart
 sudo docker exec rtx1 system RTX_OpenAPI_devLM restart
+sudo docker exec rtx1 system RTX_Complete restart
 ```
 
 ## How to check what version of RTX-KG2 is being used via the ARAX web browser UI
