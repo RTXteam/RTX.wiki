@@ -40,7 +40,7 @@ NOTE: Use **python 3.9**! (Other versions may result in errors.) Some sort of py
     * A simple test to see if it has worked is to run `ssh rtxconfig@arax-databases.rtx.ai`
 1. Navigate to `RTX/code/ARAX/test` and run `pytest -v`
     * Note that this triggers downloading of the necessary sqlite databases to your machine and can take over an hour depending on your internet connection. The databases take up about 200GB combined, so make sure you have that much space free on your machine! And also make sure your computer doesn't go to sleep while this step is running (otherwise some of the downloads may fail).
-
+    * Do not store the Node Synonymizer sqlite database (e.g., `node_synonymizer_v1.0_KG2.10.2.sqlite` in `RTX/code/ARAX/NodeSynonymizer`; instead, you have to store it in a _different_ directory, like `/foo/node_synonymizer_v1.0_KG2.10.2.sqlite`) and then create a sym link `RTX/code/ARAX/NodeSynonymizer/node_synonymizer_v1.0_KG2.10.2.sqlite` that points to `/foo/node_synonymizer_v1.0_KG2.10.2.sqlite`. Otherwise, `ARAX_background_tasker.py` will detect an anomaly and it will _delete_ your node synonymizer file!
 # Setting up local UI
 
 **NOTE: This section is slightly outdated, doesn't seem to work as is.. needs updating**
