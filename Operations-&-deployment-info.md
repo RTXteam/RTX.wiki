@@ -4,6 +4,21 @@ This is a draft operations page for the ARAX system. It is not complete. We are 
 
 # SOPs
 
+## What if networking is suddenly not working inside the `rtx1` container on `arax.ncats.io`?
+
+On the host OS on `arax.ncats.io`, try the following:
+```
+sudo nft flush ruleset
+sudo systemctl restart docker
+sudo docker start rtx1
+sudo docker exec rtx1 system apache2 restart
+sudo docker exec rtx1 system RTX_OpenAPI_production restart
+sudo docker exec rtx1 system RTX_OpenAPI_beta restart
+sudo docker exec rtx1 system RTX_OpenAPI_test restart
+sudo docker exec rtx1 system RTX_OpenAPI_devED restart
+sudo docker exec rtx1 system RTX_OpenAPI_devLM restart
+```
+
 ## How to check what version of RTX-KG2 is being used via the ARAX web browser UI
 
 1. Navigate your web browser to the ARAX web browser UI, for example [arax.test.transltr.io](https://arax.test.transltr.io). 
