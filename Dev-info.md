@@ -40,7 +40,66 @@ NOTE: Use **python 3.9**! (Other versions may result in errors.) Some sort of py
     * A simple test to see if it has worked is to run `ssh rtxconfig@arax-databases.rtx.ai`
 1. Navigate to `RTX/code/ARAX/test` and run `pytest -v`
     * Note that this triggers downloading of the necessary sqlite databases to your machine and can take over an hour depending on your internet connection. The databases take up about 200GB combined, so make sure you have that much space free on your machine! And also make sure your computer doesn't go to sleep while this step is running (otherwise some of the downloads may fail).
-    * Do not store the Node Synonymizer sqlite database (e.g., `node_synonymizer_v1.0_KG2.10.2.sqlite` in `RTX/code/ARAX/NodeSynonymizer`; instead, you have to store it in a _different_ directory, like `/foo/node_synonymizer_v1.0_KG2.10.2.sqlite`) and then create a sym link `RTX/code/ARAX/NodeSynonymizer/node_synonymizer_v1.0_KG2.10.2.sqlite` that points to `/foo/node_synonymizer_v1.0_KG2.10.2.sqlite`. Otherwise, `ARAX_background_tasker.py` will detect an anomaly and it will _delete_ your node synonymizer file!
+* Do not store the Node Synonymizer sqlite database (e.g., `node_synonymizer_v1.0_KG2.10.2.sqlite` directly in the local code directory `RTX/code/ARAX/NodeSynonymizer`; instead, you have to store it in a _different_ directory, like `/foo/node_synonymizer_v1.0_KG2.10.2.sqlite`), and then create a symbolic link `RTX/code/ARAX/NodeSynonymizer/node_synonymizer_v1.0_KG2.10.2.sqlite` that points to `/foo/node_synonymizer_v1.0_KG2.10.2.sqlite`. Otherwise, `ARAX_background_tasker.py` will detect an anomaly and it will _delete_ your node synonymizer file!
+* On an MBP, you will have to comment out a bunch of code in `openai_server/__main__.py` that does the forking; use this code for `__main__.py`:
+```
+import sys
+import os
+import traceback
+import json
+
+sys.path.append(os.path.dirname(os.path.abspath(__file__)) +
+                "/../../../../ARAX/ARAXQuery")
+sys.path.append(os.path.dirname(os.path.abspath(__file__)) +
+                "/../../../..")
+
+from RTXConfiguration import RTXConfiguration
+from ARAX_database_manager import ARAXDatabaseManager
+
+def eprint(*args, **kwargs): print(*args, file=sys.stderr, **kwargs)
+
+
+FLASK_DEFAULT_TCP_PORT = 8080
+
+CONFIG_FILE = 'openapi_server/flask_config.json'
+
+
+def main():
+    rtx_config = RTXConfiguration()  # noqa: F841
+    dbmanager = ARAXDatabaseManager(allow_downloads=True)
+    try:
+        eprint("Checking for complete databases")
+        if dbmanager.check_versions():
+            eprint("Databases incomplete; running update_databases")
+            dbmanager.update_databases()
+        else:
+            eprint("Databases seem to be complete")
+    except Exception as e:
+        eprint(traceback.format_exc())
+        raise e
+    del dbmanager
+
+    # Read any load configuration details for this instance
+    try:
+        with open(CONFIG_FILE, 'r') as infile:
+            local_config = json.load(infile)
+    except Exception:
+        eprint(f"Error loading config file: {CONFIG_FILE}")
+        local_config = {"port": FLASK_DEFAULT_TCP_PORT}
+
+    import connexion
+    import flask_cors
+    import openapi_server.encoder
+    app = connexion.App(__name__, specification_dir='./openapi/')
+
+    app.app.json_encoder = openapi_server.encoder.JSONEncoder
+    app.add_api('openapi.yaml',
+                arguments={'title': 'ARAX Translator Reasoner'},
+                pythonic_params=True)
+    flask_cors.CORS(app.app)
+    app.run(port=local_config['port'], threaded=True)
+```
+
 # Setting up local UI
 
 **NOTE: This section is slightly outdated, doesn't seem to work as is.. needs updating**
