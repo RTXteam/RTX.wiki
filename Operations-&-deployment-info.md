@@ -215,4 +215,12 @@ sudo docker exec 4394c6724a54 service mysql restart
 
 # Jaeger/Opentelemetry
 
-Translator services are required to gather web request telemetry data (on both the client side if the client is a Translator service and on the server side if the server is another Translator service) via OpenTelemetry and to deposit those telemetry data into a Jaeger data collector. ITRB-deployed ARAX and Plover2.0 services transmit their OpenTelemetry data to an ITRB-provided Jaeger service. But ARAX services on `arax.ncats.io` (our development instance) and our development Plover2.0 instances (when running) send their OpenTelemetry data to a Jaeger service on the EC2 instance `jaeger.rtx.ai`. Therefore, the `jaeger.rtx.ai` instance should be kept running at all times. All ITRB instances of ARAX and Plover2.0 send their telemetry data to `jaeger-otel-agent.sri`.
+Translator services are required to gather web request telemetry data (on both the client side if the client is a Translator service and on the server side if the server is another Translator service) via OpenTelemetry and to deposit those telemetry data into a Jaeger data collector. ITRB-deployed ARAX and Plover2.0 services transmit their OpenTelemetry data to an ITRB-provided Jaeger service. But ARAX services on `arax.ncats.io` (our development instance) and our development Plover2.0 instances (when running) send their OpenTelemetry data to a Jaeger service on the EC2 instance `jaeger.rtx.ai`. Therefore, the `jaeger.rtx.ai` instance should be kept running at all times. All ITRB instances of ARAX and Plover2.0 send their telemetry data to `jaeger-otel-agent.sri`. To restart Jaeger on our dev instance for Jaeger/OTel telemetry collection, do the following:
+```
+ssh ubuntu@jaeger.rtx.ai
+screen
+```
+and within a screen session run:
+```
+./run-jaeger.sh
+```
