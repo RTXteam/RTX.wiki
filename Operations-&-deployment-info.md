@@ -4,6 +4,13 @@ This is a draft operations page for the ARAX system. It is not complete. We are 
 
 # SOPs
 
+## How to obtain the ARAX logfile from an ITRB-deployed ARAX instance?
+
+Use the `/status/logs` API command, like this:
+```
+wget -O zzlog1.txt https://arax.ci.transltr.io/api/arax/v1.4/status/logs
+```
+
 ## What if networking is suddenly not working inside the `rtx1` container on `arax.ncats.io`?
 
 On the host OS on `arax.ncats.io`, try the following:
