@@ -359,3 +359,12 @@ In the `patterns` section,  a valid python regular expression such as  `pharmaco
 *Note: The synonymizer should be automatically downloaded into your dev environment upon running the pytest suite (or `ARAX_database_manager.py`). But if you need to build one yourself for some reason, this explains how to do so.*
 
 See the "Build the synonymizer" instructions [here](https://github.com/RTXteam/RTX/tree/master/code/kg2c#recommended-steps).
+
+# How to generate the OpenAPI model classes
+
+Once you have installed the `requirements.txt` into your python virtualenv and activated your virtualenv, you should have the `openapi-generator-cli` command in your path already. Then `cd` into `RTX/code/UI/OpenAPI` and run:
+```
+openapi-generator-cli generate -i python-flask-server/openapi_server/openapi/openapi.yaml \
+                               -g python-flask \
+                               -o python-flask-server
+```
