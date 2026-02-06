@@ -366,5 +366,6 @@ Once you have installed the `requirements.txt` into your python virtualenv and a
 ```
 openapi-generator-cli generate -i python-flask-server/openapi_server/openapi/openapi.yaml \
                                -g python-flask \
-                               -o python-flask-server
+                               -o python-flask-server \
+                               --global-property models,apis
 ```
