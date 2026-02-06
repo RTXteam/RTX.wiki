@@ -97,6 +97,18 @@ def main():
     app.run(port=local_config['port'], threaded=True)
 ```
 
+# Setting up databases
+To set up your local development machine to run the ARAX pytest suite, you'll need to download
+the database files from `arax-databases.rtx.ai` (logged in via `ssh` as remote user `rtxconfig`).
+Put the database files in some directory on your local machine that you choose, which I will
+call `DB_DIR`, with subdirectories like this: `DB_DIR/KG2.10.2`, `DB_DIR/KG2.10.0`, etc., since
+in general not all database files are in the same remote "KG2" directory on `arax-databases.rtx.ai`.
+Then, on your local development machine, `cd` to the directory immediately above the `RTX` root directory
+for the project code, and run:
+```
+code/generate-db-symlinks.sh
+```
+
 # Setting up local UI
 
 **NOTE: This section is slightly outdated, doesn't seem to work as is.. needs updating**
