@@ -17,7 +17,7 @@ On the host OS on `arax.ncats.io`, try the following:
 ```
 sudo nft flush ruleset
 sudo systemctl restart docker
-sudo docker start rtx2
+sudo docker restart rtx2
 sudo docker exec rtx2 service apache2 start
 sudo docker exec rtx2 service RTX_OpenAPI_production start
 sudo docker exec rtx2 service RTX_OpenAPI_beta start
