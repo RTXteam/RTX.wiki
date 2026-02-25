@@ -18,14 +18,14 @@ On the host OS on `arax.ncats.io`, try the following:
 sudo nft flush ruleset
 sudo systemctl restart docker
 sudo docker start rtx2
-sudo docker exec rtx2 service apache2 restart
-sudo docker exec rtx2 service RTX_OpenAPI_production restart
-sudo docker exec rtx2 service RTX_OpenAPI_beta restart
-sudo docker exec rtx2 service RTX_OpenAPI_test restart
-sudo docker exec rtx2 service RTX_OpenAPI_shepherd restart
-sudo docker exec rtx2 service RTX_OpenAPI_devED restart
-sudo docker exec rtx2 service RTX_OpenAPI_devLM restart
-sudo docker exec rtx2 service RTX_Complete restart
+sudo docker exec rtx2 service apache2 start
+sudo docker exec rtx2 service RTX_OpenAPI_production start
+sudo docker exec rtx2 service RTX_OpenAPI_beta start
+sudo docker exec rtx2 service RTX_OpenAPI_test start
+sudo docker exec rtx2 service RTX_OpenAPI_shepherd start
+sudo docker exec rtx2 service RTX_OpenAPI_devED start
+sudo docker exec rtx2 service RTX_OpenAPI_devLM start
+sudo docker exec rtx2 service RTX_Complete start
 ```
 
 ## How to check what version of RTX-KG2 is being used via the ARAX web browser UI
