@@ -34,6 +34,7 @@ NOTE: Use **python 3.9**! (Other versions may result in errors.) Some sort of py
 
 1. Clone the RTX repo and navigate into it (`cd RTX`)
 1. Run `pip install -r requirements.txt`
+1. Run `pip install -r dev-requirements.txt` (to get code analysis tools like ruff, mypy, and pylint)
 1. Give your public RSA key to another ARAX dev for authentication
     * If you don't have an RSA key already, you'll need to [generate one](https://www.ssh.com/academy/ssh/keygen)
     * The dev will need to put your public key on `araxconfig.rtx.ai` (under the `araxconfig` user) and `arax-databases.rtx.ai` (under the `rtxconfig` user).
