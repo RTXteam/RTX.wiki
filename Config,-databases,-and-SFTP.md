@@ -1,6 +1,7 @@
 <!-- TOC start (generated with https://github.com/derlin/bitdowntoc) -->
 
 - [Config files](#config-files)
+   * [`flask_config.json`](#flask_configjson)
    * [`config_secrets.json`](#config_secretsjson)
    * [`config_dbs.json`](#config_dbsjson)
    * [Overriding maturity and Plover/KG2 URL](#overriding-maturity-and-ploverkg2-url)
