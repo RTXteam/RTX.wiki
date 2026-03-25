@@ -18,6 +18,60 @@
 
 There are two ARAX config files: `config_secrets.json` and `config_dbs.json`.
 
+<!-- TOC --><a name="flask_configjson"></a>
+## `flask_config.json`
+ARAX's Flask server at start-up loads a JSON config file
+`RTX/code/UI/OpenAPI/python-flask-server/openapi_server/flask_config.json`.
+If the file doesn't exist, then an empty JSON object `{}` is used in the place
+of the object (i.e., python dictionary) that would have been loaded from the config 
+file. So the file does not have to be present, and ARAX gracefully handles the
+absence of the file as explained above 
+(but if the file has malformed JSON, or is present but 
+unreadable, then ARAX will raise and exception and not continue with startup
+of the Flask server). There are no required entries in the config file; it
+can in principle be a pair of curly braces with nothing in between them (which
+should be equivalent to the case where there is no `flask_config.json` file present).
+On ARAX running on ITRB CI, there is no `flask_config.json` file present, and thus, the 
+default configuration settings are used. 
+
+In the `flask_config.json` file's JSON object, the allowed entries are:
+- `port`: data type is a number (specifically, an integer). If not specified in the config 
+file, ARAX `__main__.py` uses a default value of 5000. This controls the TCP port number
+on which the Flask server listens. Must correspond to a valid and available TCP port number.
+On a Linux development machine, you can use the default probably; on a macOS development
+machine, use 5001. Various `arax.ncats.io` devareas use different ports, such as 
+5003 for `/beta`.
+- `check_databases`: data type is boolean. If not specified in the config file, ARAX
+`__main__.py` uses a default value of `true`. Controls whether or not ARAX will, at startup,
+instantiate the `ARAXDatabaseManager` object and use that object to check for whether any
+databases are missing (and if any are missing, download them from `arax-databases.rtx.ai`).
+All of these things are done together, or not at all, and controlled by this Boolean flag.
+On a development machine, you would specifically set `check_databases: false`.
+- `run_background_tasker`: data type is boolean. If not specified in the config file, ARAX
+`__main__.py` uses a default value of `true`. Controls whether or not ARAX will, at startup,
+fork, and in the child process, exec the ARAX "background tasker" (which will be a python
+process that has an instance of `ARAXBackgroundTasker` running the instance method 
+`run_tasks`). On a development machine, you would normally set `run_background_tasker: false`.
+- `query_fork_mode`: data type is boolean. If not specified in the config file, ARAX
+`__main__.py` uses a default value of `true`. Controls whether or not ARAX will, when the
+`/query` API command is run, (i.e., in `query_controller.py`), 
+fork and in the child process exec a python process running
+`run_query_dict_in_child_process`. The `/query` parent process and child process communicate
+over a Unix pipe, by which the child process streams updates (HTTP events) to the parent process.
+- `child_process_rlimit`: data type is number (specifically, an integer number of bytes). 
+If not specified in the config file, ARAX `__main__.py` uses a default value of 34359738368 
+(corresponding to 32 GiB). This option is silently ignored by `query_controller.py` if
+`query_fork_mode` is `false` (though it is kind of nonsensical to
+specify `child_process_rlimit` and `query_fork_mode = true`, so don't assume
+that combination will always be allowed in the `flask_config.json` file). 
+If `query_fork_mode` is `true`, in `query_controller.py`, in the parent process,
+the child process's `RLIMIT_AS` limit will be set to the value specified by
+the `child_process_rlimit` config variable (or its default value). This
+config option is ignored (with a warning printed to `stderr`) if specified
+on a macOS platform, since we have empirically determined that specifying
+a child process's `RLIMIT_AS` limit in python3.12 on macOS does not work, and in fact,
+always raises a python `ValueError`.  
+
 <!-- TOC --><a name="config_secretsjson"></a>
 ## `config_secrets.json`
 
