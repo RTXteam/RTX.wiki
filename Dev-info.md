@@ -30,6 +30,8 @@ Please see the [coding guidelines](https://github.com/RTXteam/RTX/blob/master/co
 
 # Setting up for local dev work on ARAX
 
+WARNING: This section is likely obsolete. See instead: https://github.com/RTXteam/RTX/blob/master/notes/arax-maintenance-sop.md#preparing-your-local-dev-computer-to-maintain-arax
+
 NOTE: Use **python 3.9**! (Other versions may result in errors.) Some sort of python environment management tool may be your friend (e.g., [pyenv](https://pypi.org/project/pyenv/), [virtualenv](https://pypi.org/project/virtualenv/)).
 
 1. Clone the RTX repo and navigate into it (`cd RTX`)
