@@ -11,7 +11,8 @@ Use the `/status/logs` API command, like this:
 wget -O zzlog1.txt https://arax.ci.transltr.io/api/arax/v1.4/status/logs
 ```
 
-## What if networking is suddenly not working inside the `rtx1` container on `arax.ncats.io`?
+## What if networking is suddenly not working inside the `rtx2` container on `arax.ncats.io`?
+(A typical symptom is error message like "Temporary failure in name resolution" when trying to start an ARAX service)
 
 On the host OS on `arax.ncats.io`, try the following:
 ```
