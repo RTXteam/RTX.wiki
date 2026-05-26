@@ -191,11 +191,37 @@ service RTX_OpenAPI_foo restart
 tail -f /tmp/RTX_OpenAPI_foo.elog
 ```
 
-## Rolling out a new KG2 version
+## Updating a database file on an `arax.ncats.io` devarea
+- First, in the host OS of `arax.ncats.io`, you will need to copy the updated database 
+file from `ubuntu@arax-databases.rtx.ai` to the appropriate local subdirectory `arax.ncats.io:/translator/data/orangeboard/databases/tier0-2026XXXX` and make sure that
+the updated database file has ownership `ubuntu:ubuntu` .
+- If the filename has changed, you will need to update its symbolic link inside the ARAX
+code base inside the `rtx2` container and regenerate the file 
+`/mnt/data/orangeboard/devarea/RTX/code/ARAX/KnowledgeSources/db_versions.json`, like this:
+```
+sudo docker exec -it rtx2 bash
+su - rt
+cd /mnt/data/orangeboard/devarea/RTX
+git fetch origin
+git status
+git pull origin master
+cd ..
+RTX/code/generate-db-symlinks.sh
+python3.12 RTX/code/ARAX/ARAXQuery/ARAX_database_manager.py -g
+```
+Then become root and restart ARAX:
+```
+exit
+service RTX_OpenAPI_devarea stop
+service RTX_OpenAPI_devarea start
+tail -f /tmp/RTX_OpenAPI_devarea.elog
+```
 
-This process essentially consists of building a new KG2c and other downstream databases off of this new KG2 version, organizing the necessary build artifacts on arax.ncats.io, uploading them to ITRB's SFTP server, and making any necessary code changes to ensure ARAX is compatible with the new KG2 version.
+## Rolling out a new Tier0 graph version
 
-See [this Github issue template](https://github.com/RTXteam/RTX/blob/master/ISSUE_TEMPLATES/kg2rollout.md) for steps to roll-out a new KG2 version. You can create a new issue from this template at: https://github.com/RTXteam/RTX/issues/new?template=kg2rollout.md.
+This process essentially consists of building  downstream databases off of the new Tier0 graph, organizing the necessary build artifacts on arax.ncats.io, uploading them to ITRB's SFTP server, and making any necessary code changes to ensure ARAX is compatible with the new KG2 version.
+
+See [this Github issue template](https://github.com/RTXteam/RTX/blob/master/ISSUE_TEMPLATES/tier0-arax-rollout.md) for steps to roll-out a new Tier0 graph version. You can create a new issue from this template at: https://github.com/RTXteam/RTX/issues/new?template=tier0-arax-rollout.md.
 
 ## Nginx
 
