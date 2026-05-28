@@ -15,16 +15,12 @@
 - [ ] Note in parent issue (e.g., on NCATSTranslator/Feedback, or ARAX parent issue), if applicable
 
 ## Who is this document for?
-This procedure is _primarily_ intended for use by Ramsey Lab team members working
-on maintenance of the ARAX system; it is specialized for the parts of the ARAX
-system that the Ramsey Lab team members are likely to work on (Expand, Resultify,
-NodeSynonymizer, etc.). However, much of the content may also be useful for 
-other developers working on ARAX (and those non-OSU team members can skip over the 
-process steps and suggested coding standards described in this document that 
-don't apply to them or the parts of ARAX that they work on).
+This procedure is _primarily_ intended for use by team members working
+on maintenance of the ARAX system.
 
 ## Preparing your local dev computer to maintain ARAX
-At least for the Ramsey Lab maintained artifacts and dev area, `x86_64` and `ARM64` architectures both work. Your local development computer should have:
+So far as the author is aware, the `x86_64` and `ARM64` CPU architectures both work (but please do not try to run
+ARAX on Windows unless it is in WSL/WSL2 Linux). Your local development computer should have:
 
 - 200 GiB of free disk space
 - 32 GiB of memory
