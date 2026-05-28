@@ -396,8 +396,9 @@ files that you have edited or added for your work on issue-XXX, you should
 syntax-check the JSON or YAML file with `jq` or `yq`.
 
 ## Coding guidelines
-For code formatting and style guidelines (as well as some constraints due to
-team preferences), please refer to the [ARAX Coding guidelines](https://github.com/RTXteam/RTX/wiki/Coding-guidelines)
+For code formatting, style, and AI validation guidelines (as well as some constraints due to
+team preferences and due to the ARAX architecture), 
+please refer to the [ARAX Coding guidelines](https://github.com/RTXteam/RTX/wiki/Coding-guidelines)
 document in the ARAX Wiki.
 
 ## Commit to your branch
