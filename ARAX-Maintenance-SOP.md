@@ -245,7 +245,8 @@ The process with process ID 61928 has FINISHED refreshing the KP info caches
 ```
 
 ### Special setup procedure if you are working on Legacy-ARAX
-If (and _only if_) you will be working on an issue with "Legacy-ARAX" (TRAPI 1.5.0), 
+If (and _only if_) you will be working on an issue with "Legacy-ARAX" (TRAPI 1.5.0),
+i.e., the ARAX that runs in the `/legacy` devarea on `arax.ncats.io`, 
 you will want to configure ARAX to query legacy KP endpoints. You do that by editing
 the module `RTX/code/ARAX/ARAXQuery/Expand/kp_info_cacher.py` and changing the line of code
 ```
