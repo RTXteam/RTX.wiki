@@ -1,4 +1,5 @@
-Apart from the requirements (already stated above) regarding static code checks
+Apart from the requirements (already stated in the [ARAX Maintenance SOP](https://github.com/RTXteam/RTX/wiki/ARAX-Maintenance-SOP)) 
+document regarding static code checks
 for PEP8 compliance, type checking, and linting, there are some additional 
 guidelines for coding changes on the ARAX code-base:
 1. If you are adding or modifying a line of code for debugging that will need 
