@@ -173,7 +173,7 @@ and see if you get any results.
    - The ARAX host that you ran your query on
    - The date/time (including timezone) when you ran your query
    - If you have it, the relevant excerpt from the ARAX ".elog" file (`/tmp/RTX_OpenAPI_DEVAREA.elog`), where
-   `DEVAREA` is one of `beta`, `test`, `devED`, `devLM`, `shepherd`, etc.
+   `DEVAREA` is one of `beta`, `test`, `devED`, `devLM`, `legacy`, or `shepherd`.
    - Screencaps of any relevant information that you are seeing in the ARAX User Interface.
    - Relevant excerpts of the message log from ARAX, which you may be able to get through the
      ARAX User Interface (depending on the severity of the bug).
@@ -345,19 +345,6 @@ That is expected when you are testing ARAX on your local computer; don't worry a
 But any other TRAPI warning or error messages are a reason to compare the TRAPI message 
 log from your branch, with the TRAPI message log that results when you run with the ARAX
 code from the `master` branch.
-
-#### Note on testing if you are working on Shepherd-ARAX
-If you are doing work on "Shepherd-ARAX", then you should
-first run the unit tests and example queries with `self.forced_kp_version = '1.5.0'`, and then set 
-`self.forced_kp_version = '1.6.0'` for your development/testing work; this is because many unit tests
-will probably not (yet) pass, if ARAX is only querying `infores:retriever`.
-Also, if you are working on Shepherd-ARAX, when you reach the point of
-testing in an `arax.ncats.io` dev-area, you should test on
-`arax.ncats.io/shepherd` and not `arax.ncats.io/beta`; this is because
-`arax.ncats.io/shepherd` is already set up for `self.forced_kp_version = '1.6.0'`
-and the KP info cache is already set up for `infores:retriever`. The instructions
-below assume you are not working on an issue that is specific to
-Shepherd-ARAX.
 
 ### If you have been assigned a bugfix, reproduce it locally on your dev system
 If your `issue-XXX` is a bug report that you or someone else has contributed, 
