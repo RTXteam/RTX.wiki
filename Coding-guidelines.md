@@ -53,10 +53,9 @@ able to interpret dotted imports like `from openapi_server.models.node import No
 15. When coding a new feature or fixing a bug, if possible, please consider
    adding a `pytest` unit test to a module (either a new module or an existing
    module) in `RTX/code/ARAX/test`.
-16. ARAX and RTX-KG2 currently use CPython 3.12 in production; any newer language
+16. ARAX uses CPython 3.12 in production; any newer language
    features should be avoided or used with utmost caution (i.e., only if you
-   fully understand the implications of that choice for deployment).  And
-   please use modern python3.12 type hints (not python3.9 type hints).
+   fully understand the implications of that choice for deployment).
 17. Only LF (i.e., `\n`) line termination for text files in the repo. Please do
    not commit text files with Windows line termination (CRLF) unless you have
    configured git to automatically convert them to LF line termination.
