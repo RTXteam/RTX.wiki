@@ -30,7 +30,7 @@ Please see the [coding guidelines](https://github.com/RTXteam/RTX/wiki/ARAX-Main
 
 # Setting up for local dev work on ARAX
 
-**WARNING: This section is likely obsolete. See instead: https://github.com/RTXteam/RTX/blob/master/notes/arax-maintenance-sop.md#preparing-your-local-dev-computer-to-maintain-arax**
+See: https://github.com/RTXteam/RTX/blob/master/notes/arax-maintenance-sop.md#preparing-your-local-dev-computer-to-maintain-arax**
 
 # For ARAX Developers: General software development guidelines
 
