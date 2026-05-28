@@ -26,7 +26,7 @@
   * [How to build the NodeSynonymizer](#how-to-build-the-nodesynonymizer)
 
 # Coding guidelines
-Please see the [coding guidelines](https://github.com/RTXteam/RTX/blob/master/code/coding-guidelines.md) for SOP's and general practices.
+Please see the [coding guidelines](https://github.com/RTXteam/RTX/wiki/ARAX-Maintenance-SOP) page.
 
 # Setting up for local dev work on ARAX
 
