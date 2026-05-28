@@ -92,7 +92,7 @@ After downloading the databases, the `DB_DIR` directory structure would look lik
 
 ```bash
 DB_DIR/KG2.8.0/COHDdatabase_v1.0_KG2.8.0.db  
-DB_DIR/tier0-YYYYMMDD/ExplainableDTD_tier0-20260408-all_with_paths.db
+DB_DIR/tier0-YYYYMMDD/ExplainableDTD_v1.0_tier0-20260408-all_with_paths.db
 DB_DIR/tier0-YYYYMMDD/autocomplete_v1.0_tier0-20260408.sqlite
 DB_DIR/tier0-YYYYMMDD/curie_ngd_v1.0_tier0-20260408.sqlite
 DB_DIR/tier0-YYYYMMDD/curie_to_pmids_v1.0_tier0-20260408.sqlite
