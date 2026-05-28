@@ -35,4 +35,61 @@ try to minimize it, bearing in mind that ARAX is run using `python -m` so it sho
 able to interpret dotted imports like `from openapi_server.models.node import Node`.
 9. Lazy module import is to be avoided if at all possible, since ARAX runs in a multithreaded environment. This avoids nasty race conditions in the context of circular imports (see below), which is probably the main reason lazy import is used. It is strongly preferred to eagerly import modules when the application server is starting up in single-threaded mode. See [ARAX issue 2788](https://github.com/RTXteam/RTX/issues/2788) for details.
 10. Circular module imports, while sometimes necessary, should be avoided if possible (requires at least one lazy import, and see item 1 above).
+11. Please do not use hard tabs in your code. This can be avoided by configuring
+   your editor to insert spaces as needed for proper indentation. See
+   [PEP8](https://peps.python.org/pep-0008/).  Per PEP8 guidelines, for python
+   code, please use four spaces per indentation level. Consider configuring
+   your editor to visually flag PEP8 compliance issues; the resulting code
+   will be easier for others to work with, whose editors flag PEP8 issues. 
+12. Please try to use [PEP 484](https://peps.python.org/pep-0484/) type hints
+   wherever possible in your Python code. 
+13. No secrets are to be checked into the project's GitHub code repository.
+   (AWS keys, database passwords, ssh keys, etc.)
+14. If you add a dependency on a python distribution package in some module, generally you
+   should add that package to the top-level `requirements.txt` file or the
+   top-level `dev-requirements.txt` file, if it is not already there (the
+   `dev-requirements.txt` is for developer tools like `pytest`, `mypy`,
+   `pylint`, and `vulture`).
+15. When coding a new feature or fixing a bug, if possible, please consider
+   adding a `pytest` unit test to a module (either a new module or an existing
+   module) in `RTX/code/ARAX/test`.
+16. ARAX and RTX-KG2 currently use CPython 3.12 in production; any newer language
+   features should be avoided or used with utmost caution (i.e., only if you
+   fully understand the implications of that choice for deployment).  And
+   please use modern python3.12 type hints (not python3.9 type hints).
+17. Only LF (i.e., `\n`) line termination for text files in the repo. Please do
+   not commit text files with Windows line termination (CRLF) unless you have
+   configured git to automatically convert them to LF line termination.
+18. Please try to format your code to PEP8 formatting conventions where possible.
+   The exception is line length, where the PEP8 standard limit (79 characters)
+   is unreasonably short given the capabilities of modern displays; but please
+   do at least try to keep lines to a less than 120 characters, if possible.
+
+# Performance considerations
+
+1. Don't parse YAML or large JSON files at query time. In fact, try to avoid reading any
+   configuration files from the filesystem at query time, if you can. Config
+   files are generally small and can be easily cached in memory; in most cases,
+   you're better off loading them at application start-up.
+
+2. Don't retrieve files via `scp` or similarly slow mechanisms, at query time.
+
+3. Don't poll in a loop without using a wait mechanism like `time.sleep`.
+
+4. Avoid using `subprocess.run` or `subprocess.check_call` to perform a task
+   (e.g., moving or removing a file) that can be done using a function in the
+   `os` or `system` namespace.
+   
+5. Don't use cross-AWS-region database querying. It is very slow.
+
+6. Don't run the ARAX database manager at query time. 
+
+7. Don't run `kp_info_cacher.refresh_kp_info_caches` at query time. Only
+   the ARAX Background Tasker should be doing that.
+
+8. Don't do a task a query time that can (without undue complexity) be done at
+   application start-up or by the ARAX Background Tasker.
+
+
+
 
