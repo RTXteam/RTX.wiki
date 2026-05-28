@@ -53,7 +53,7 @@ procedure after each major new release of ARAX databases.
 
 ```bash
 COHDdatabase_v1.0_KG2.8.0.db
-ExplainableDTD_tier0-20260408-all_with_paths.db
+ExplainableDTD_v1.0_tier0-20260408-all_with_paths.db
 autocomplete_v1.0_tier0-20260408.sqlite
 curie_ngd_v1.0_tier0-20260408.sqlite
 curie_to_pmids_v1.0_tier0-20260408.sqlite
