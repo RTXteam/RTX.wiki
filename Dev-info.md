@@ -1,39 +1,46 @@
-# Table of contents
+<!-- TOC start (generated with https://github.com/derlin/bitdowntoc) -->
+
 - [Coding guidelines](#coding-guidelines)
 - [Setting up for local dev work on ARAX](#setting-up-for-local-dev-work-on-arax)
-- [Setting up local UI](#setting-up-local-ui)
-- [For ARAX Developers: General software development guidelines](#for-arax-developers--general-software-development-guidelines)
-    + [Logging and response objects](#logging-and-response-objects)
-      - [General response paradigm](#general-response-paradigm)
-    + [Best practice dev workflow](#best-practice-dev-workflow)
-    + [Other dev guidelines/rules](#other-dev-guidelines-rules)
+- [For ARAX Developers: General software development guidelines](#for-arax-developers-general-software-development-guidelines)
+      + [Logging and response objects](#logging-and-response-objects)
+         - [General response paradigm](#general-response-paradigm)
+      + [Best practice dev workflow](#best-practice-dev-workflow)
+      + [Other dev guidelines/rules](#other-dev-guidelinesrules)
 - [Testing](#testing)
-  * [ARAX Pytest suite](#arax-pytest-suite)
-  * [Testing /asyncquery with a callback receiver](#testing--asyncquery-with-a-callback-receiver)
+   * [ARAX Pytest suite](#arax-pytest-suite)
+   * [Testing /asyncquery with a callback receiver](#testing-asyncquery-with-a-callback-receiver)
 - [Different instances](#different-instances)
 - [Config files](#config-files)
 - [Branches and merging](#branches-and-merging)
-  * [Which branches to commit to/merge into](#which-branches-to-commit-to-merge-into)
-  * [How to merge branches](#how-to-merge-branches)
-  * [Merging a specific commit (and its history) into another branch](#merging-a-specific-commit--and-its-history--into-another-branch)
+   * [Which branches to commit to/merge into](#which-branches-to-commit-tomerge-into)
+   * [How to merge branches](#how-to-merge-branches)
+   * [Merging a specific commit (and its history) into another branch](#merging-a-specific-commit-and-its-history-into-another-branch)
 - [Dealing with Pull Requests](#dealing-with-pull-requests)
 - [Changing passwords](#changing-passwords)
-  * [Neo4j pw in browser](#neo4j-pw-in-browser)
-  * [Neo4j pw on command line](#neo4j-pw-on-command-line)
-  * [mySQL Feedback database](#mysql-feedback-database)
+   * [Neo4j pw in browser](#neo4j-pw-in-browser)
+   * [Neo4j pw on command line](#neo4j-pw-on-command-line)
+   * [mySQL Feedback database](#mysql-feedback-database)
 - [Update Generic Terms Blocklist](#update-generic-terms-blocklist)
 - [Old or infrequently used info](#old-or-infrequently-used-info)
-  * [How to build the NodeSynonymizer](#how-to-build-the-nodesynonymizer)
+   * [How to build the NodeSynonymizer](#how-to-build-the-nodesynonymizer)
+- [How to generate the OpenAPI model classes](#how-to-generate-the-openapi-model-classes)
 
+<!-- TOC end -->
+
+<!-- TOC --><a name="coding-guidelines"></a>
 # Coding guidelines
 Please see the [coding guidelines](https://github.com/RTXteam/RTX/wiki/ARAX-Maintenance-SOP) page.
 
+<!-- TOC --><a name="setting-up-for-local-dev-work-on-arax"></a>
 # Setting up for local dev work on ARAX
 
 See: https://github.com/RTXteam/RTX/blob/master/notes/arax-maintenance-sop.md#preparing-your-local-dev-computer-to-maintain-arax
 
+<!-- TOC --><a name="for-arax-developers-general-software-development-guidelines"></a>
 # For ARAX Developers: General software development guidelines
 
+<!-- TOC --><a name="logging-and-response-objects"></a>
 ### Logging and response objects
 
 Care should be taken that the code never just dies because then there is no feedback about the problem in the API/UI. Use the `ARAXResponse.error` mechanism to log informative messages throughout your code (see below section for more details):
@@ -42,6 +49,7 @@ Care should be taken that the code never just dies because then there is no feed
 - `WARNING`: Something that an API user should sit up and notice. Good for assumptions with impact
 - `ERROR`: A failure that prevents fulfilling the request. Note that logging an error may not halt processing. Several can accumulate. If you need processing to terminate, either `return` or `raise` an `Exception` depending on where this error occurs.
 
+<!-- TOC --><a name="general-response-paradigm"></a>
 #### General response paradigm
 
 An `ARAXResponse` object is passed into each ARAX module's `apply()` method; among many things, this object serves as ARAX's log. You may either use this same response object throughout your module by passing it to different methods/classes as needed OR you may instantiate new response objects and then merge them with the response object that is ultimately returned from the module's `apply()` method.
@@ -55,6 +63,7 @@ An `ARAXResponse` object is passed into each ARAX module's `apply()` method; amo
 - Then immediately check `result.status` to make sure it is `'OK'`, and if not, return response or take some other action for method call failure
 - The class may store the `Response` object as an object variable and sharing it among the methods that way (this may be convenient)
 
+<!-- TOC --><a name="best-practice-dev-workflow"></a>
 ### Best practice dev workflow
 
 We generally manage all work (bug fixes, features, and enhancements) via **GitHub issues**. The general workflow for working on a GitHub issue is as follows:
@@ -75,6 +84,7 @@ We generally manage all work (bug fixes, features, and enhancements) via **GitHu
 1. After that, post a message in the GitHub issue letting whoever submitted the issue know that the changes are complete (and ideally provide a link to an example response demonstrating the changes, like https://arax.ci.transltr.io/?r=317043)
 1. If the person who submitted the issue is satisfied, the issue can be closed
 
+<!-- TOC --><a name="other-dev-guidelinesrules"></a>
 ### Other dev guidelines/rules
 
 - In your code, do not assume a particular location for the "current working directory". In general, try to use `os.path.abspath` to find
@@ -83,8 +93,10 @@ the location of `__FILE__` for your module and then construct a relative path to
 - Strive to adhere to [PEP8](https://peps.python.org/pep-0008/) style in your Python code.
 
 
+<!-- TOC --><a name="testing"></a>
 # Testing
 
+<!-- TOC --><a name="arax-pytest-suite"></a>
 ## ARAX Pytest suite
 
 The ARAX Pytest suite lives at: `RTX/code/ARAX/test/`. The [README in that directory](https://github.com/RTXteam/RTX/tree/master/code/ARAX/test) provides details on how to use the test suite, but some examples are provided below as well.
@@ -116,6 +128,7 @@ To run **all** tests:
 pytest -v --runslow --runexternal
 ```
 
+<!-- TOC --><a name="testing-asyncquery-with-a-callback-receiver"></a>
 ## Testing /asyncquery with a callback receiver
 
 The /asyncquery endpoint is a bit hard to test because you need to have a callback receiver that is
@@ -124,6 +137,7 @@ Internet accessible or accessible to ARAX. There is a crude callback receiver av
 How to use such a system is documented here: https://github.com/RTXteam/RTX/issues/1756
 
 
+<!-- TOC --><a name="different-instances"></a>
 # Different instances
 
 1. "our" prod: [arax.ncats.io](https://arax.ncats.io/)
@@ -138,6 +152,7 @@ See also [this google doc](https://docs.google.com/spreadsheets/d/1eC3GrRW6gw5zn
 The Jenkins dashboard for ITRB builds is here: https://deploy.transltr.io/.
 
 
+<!-- TOC --><a name="config-files"></a>
 # Config files
 
 ARAX has one config file that does not live in the RTX repo; it is called `config_secrets.json`. The 'master copy' of this file lives on `araxconfig@araxconfig.rtx.ai` at `/home/araxconfig/config_secrets.json`. ARAX developers' public RSA keys need to be listed in `authorized_keys` on this instance; this allows `config_secrets.json` to be automatically downloaded to their machine when queries are run (it auto-refreshes every 24 hours).
@@ -149,12 +164,15 @@ If desired, you may override `config_secrets.json` by creating a (local) copy of
 The ARAX database config file lives in the RTX repo at `RTX/code/config_dbs.json`. This file specifies which versions of our various databases should be used. The `ARAXDatabaseManager` automatically takes care of downloading/removing databases from developers' machines as needed, according to what is specified in `config_dbs.json`.
 
 
+<!-- TOC --><a name="branches-and-merging"></a>
 # Branches and merging
 
+<!-- TOC --><a name="which-branches-to-commit-tomerge-into"></a>
 ## Which branches to commit to/merge into
 1. `production` and `itrb-test` should not be committed to, save for ITRB-specific changes
 2. `master` is to be merged into `production` and/or `itrb-test`, _not_ the other way around
 
+<!-- TOC --><a name="how-to-merge-branches"></a>
 ## How to merge branches
 To merge `master` into `mybranch` (replace with your own branch name), do the following:
 ```
@@ -179,10 +197,12 @@ git merge --no-ff origin/mybranch
 git push origin master
 ```
 
+<!-- TOC --><a name="merging-a-specific-commit-and-its-history-into-another-branch"></a>
 ## Merging a specific commit (and its history) into another branch
 See [this gist](https://gist.github.com/dkoslicki/8830942a85d8ccf4f99da356fd5462c7)
 
 
+<!-- TOC --><a name="dealing-with-pull-requests"></a>
 # Dealing with Pull Requests
 
 1. Install `gh` via [these directions](https://github.com/cli/cli#installation).
@@ -201,19 +221,23 @@ See [this gist](https://gist.github.com/dkoslicki/8830942a85d8ccf4f99da356fd5462
 To switch back to master: `git checkout master`
 
 
+<!-- TOC --><a name="changing-passwords"></a>
 # Changing passwords
 
+<!-- TOC --><a name="neo4j-pw-in-browser"></a>
 ## Neo4j pw in browser
 ```
 :server change-password
 ```
 
+<!-- TOC --><a name="neo4j-pw-on-command-line"></a>
 ## Neo4j pw on command line
 1. `sudo service neo4j stop`
 2. `sudo rm -rf /var/lib/neo4j/data/dbms`
 3. `sudo -u neo4j neo4j-admin set-initial-password PASSWORD`
 4. `sudo service neo4j start`
 
+<!-- TOC --><a name="mysql-feedback-database"></a>
 ## mySQL Feedback database
 ```bash
 $sudo mysql
@@ -224,6 +248,7 @@ If rejected use:
 $sudo mysql
 >set password for 'rt'@'localhost'='PASSWORD';
 ```
+<!-- TOC --><a name="update-generic-terms-blocklist"></a>
 # Update Generic Terms Blocklist
 To blocklist is stored in the [general_concepts.json](https://github.com/RTXteam/RTX/blob/master/code/ARAX/KnowledgeSources/general_concepts.json). 
 Here, there are two ways of filtering out generic concepts
@@ -232,14 +257,17 @@ Here, there are two ways of filtering out generic concepts
 * **Specifying terms:**
  In the `synonyms` section, add the terms to the list you want to filter out to the list. This can be specified either as a string; for example `congenital` . These terms provided can be case insensitive. A node gets filtered out if its name or any of its synonyms(specified in the Node attributes) match with an item in this list.
 In the `patterns` section,  a valid python regular expression such as  `pharmacolog.*` can be added and a node gets filtered out if its name or any of its synonyms(specified in the Node attributes) match with an item in this list.
+<!-- TOC --><a name="old-or-infrequently-used-info"></a>
 # Old or infrequently used info
 
+<!-- TOC --><a name="how-to-build-the-nodesynonymizer"></a>
 ## How to build the NodeSynonymizer
 
 *Note: The synonymizer should be automatically downloaded into your dev environment upon running the pytest suite (or `ARAX_database_manager.py`). But if you need to build one yourself for some reason, this explains how to do so.*
 
 See the "Build the synonymizer" instructions [here](https://github.com/RTXteam/RTX/tree/master/code/kg2c#recommended-steps).
 
+<!-- TOC --><a name="how-to-generate-the-openapi-model-classes"></a>
 # How to generate the OpenAPI model classes
 
 Once you have installed the `requirements.txt` into your python virtualenv and activated your virtualenv, you should have the `openapi-generator-cli` command in your path already. Then `cd` into `RTX/code/UI/OpenAPI` and run:
