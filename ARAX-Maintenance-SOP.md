@@ -84,7 +84,7 @@ sudo chmod 600 /home/rtxconfig/.ssh/authorized_keys
 Then you can download files like this:
 
 ```bash
-scp -C rtxconfig@arax-databases.rtx.ai:KG2.8.0/COHDdatabase_v1.0_KG2.8.0.db DB_DIR/KG2.8.0/
+scp rtxconfig@arax-databases.rtx.ai:KG2.8.0/COHDdatabase_v1.0_KG2.8.0.db DB_DIR/KG2.8.0/
 ```
 
 After downloading the databases, the `DB_DIR` directory structure would look like this:
