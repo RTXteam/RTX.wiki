@@ -317,6 +317,12 @@ http://localhost:5001/api/arax/v1.4/query
 ```
 and click "update" (you may well have to widen your browser window to see the
 blue "update" button, which is to the right of the text box).
+
+Note: if you are working on a remote server and using port forwarding, you might need to change the `rtx.js` script to get around browser security restrictions via something like:
+```
+sed -i 's/window\.location\.hostname/window.location.host/g' RTX/code/UI/interactive/rtx.js
+```
+
 4. In the navigation pane in the ARAX User Interface in your web browser, click on 
 `Query`, click on `JSON`, and click on `Example 1` (it's a tiny orange link just above 
 the large empty text-box). Then click on "Post to ARAX". Compare the results that
