@@ -486,7 +486,7 @@ flagged an issue. If there is an issue, fix it before merging.
 4. Once the PR is approved, give a warning message on `#deployment` 
 ("Merging PR XXY for issue XXX, to ARAX master branch"). If it is a large merge
 or with particular risk for impacts on ARAX in CI, consider also messaging
-the `#arax-alerts` channel in the `NCATSTranslator` Slack workspace, a message that
+the `#outages` channel (and if ARAX is going to be down in CI, consider using the `@channel` tag in your message) in the `NCATSTranslator` Slack workspace, a message that
 there will be a restart of ARAX in CI, with new code.
 5. Merge the PR, by using the green "Merge pull request" button in GitHub
 A warning about the GitHub tool for managing merge conflicts:
