@@ -32,8 +32,8 @@ ARAX on Windows unless it is in WSL/WSL2 Linux). Your local development computer
 
 Further, you will need:
 - write access to the ARAX GitHub project area (`RTXteam/RTX.git`)
-- ssh access to `arax-databases.rtx.ai` as user `ubuntu`
-- ssh access to `araxconfig.rtx.ai` as user ~`araxconfig`~ `rtxconfig`
+- ssh access to `arax-databases.rtx.ai` as user ~`ubuntu`~ `rtxconfig`
+- ssh access to `araxconfig.rtx.ai` as user `araxconfig`
 - ssh access to `arax.ncats.io`
 - ssh key installed on GitHub so you can clone and commit over `ssh`
 
