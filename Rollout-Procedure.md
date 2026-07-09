@@ -396,7 +396,8 @@ Also bump the `biolink-version` field in each if the Tier0 build was conflated a
 - [ ] Trigger a Test Build of `issue-XXXX` on [cicd.rtx.ai](http://cicd.rtx.ai/); verify the full pytest suite under `code/ARAX/test/` passes
 - [ ] Attempt to merge `master` into `issue-XXXX`
 - [ ] Re-test the merged `issue-XXXX` branch:
-  - [ ] Run the `code/ARAX/test/` pytest suite on a development machine
+  - [ ] On your local development machine, make a _clean_ checkout of the `issue-XXXX` branch code (or you will need to delete the TRAPI query cache in your local code area, if for some reason you do not want to do a clean check-out of the code)
+  - [ ] In this `issue-XXXX` code area on your local development machine, run the `code/ARAX/test/` pytest suite
   - [ ] Run the ARAX flask server on a development machine; run all four example queries (see the ARAX UI "Examples" menu) and inspect both the results **and** the TRAPI message logs
   - [ ] Install the code on [arax.ncats.io/test](http://arax.ncats.io/test) and re-test there ; check STDERR (`/tmp/RTX_OpenAPI_test.elog`) and confirm the Background Tasker is working
   - [ ] Smoke-check the Tier0 version is the one actually loaded ; pick a known Tier0-only CURIE (or version-stamped node) and confirm it resolves; inspect the Synonyms tab in the UI
