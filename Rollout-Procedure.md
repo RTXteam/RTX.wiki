@@ -467,9 +467,11 @@ The dev endpoints read from `/translator/data/orangeboard/databases/`. Example:
 - [ ] `git pull origin master`
 - [ ] `git stash pop`
 - [ ] If `requirements.txt` changed: `pip3 install -r code/requirements.txt`
-- [ ] In the `RTX/code/ARAX/ARAXQuery/Expand` subdirectory of your devarea, [delete the TRAPI query cache](https://github.com/RTXteam/RTX/wiki/ARAX-Maintenance-SOP#troubleshooting-tips)
 - [ ] Become superuser: `exit` (back to root)
-- [ ] `service RTX_OpenAPI_ENDPOINT restart`
+- [ ] `service RTX_OpenAPI_ENDPOINT stop`
+- [ ] Verify that the ARAX flask service and background tasker for this dev endpoint are no longer in the process table
+- [ ] In the `RTX/code/ARAX/ARAXQuery/Expand` subdirectory of your dev endpoint, [delete the TRAPI query cache](https://github.com/RTXteam/RTX/wiki/ARAX-Maintenance-SOP#troubleshooting-tips)
+- [ ] `service RTX_OpenAPI_ENDPOINT start`
 - [ ] `tail -f /tmp/RTX_OpenAPI_ENDPOINT.elog` ; watch startup for errors; confirm Background Tasker initializes
 - [ ] In the browser UI, run the four ARAX example queries against this endpoint and verify results + TRAPI logs
 - [ ] Verify the Tier0 version actually loaded ; run a known Tier0-only test query
