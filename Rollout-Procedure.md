@@ -467,6 +467,7 @@ The dev endpoints read from `/translator/data/orangeboard/databases/`. Example:
 - [ ] `git pull origin master`
 - [ ] `git stash pop`
 - [ ] If `requirements.txt` changed: `pip3 install -r code/requirements.txt`
+- [ ] In the `RTX/code/ARAX/ARAXQuery/Expand` subdirectory of your devarea, [delete the TRAPI query cache](https://github.com/RTXteam/RTX/wiki/ARAX-Maintenance-SOP#troubleshooting-tips)
 - [ ] Become superuser: `exit` (back to root)
 - [ ] `service RTX_OpenAPI_ENDPOINT restart`
 - [ ] `tail -f /tmp/RTX_OpenAPI_ENDPOINT.elog` ; watch startup for errors; confirm Background Tasker initializes
