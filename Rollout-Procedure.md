@@ -389,6 +389,14 @@ If this rollout includes a TRAPI or ARAX version change, bump the version field 
 
 Also bump the `biolink-version` field in each if the Tier0 build was conflated against a new Biolink version. (Cross-check against `--biolink-version` used when building `tier0-info-for-overlay`.)
 
+#### 3c. Update `generate-db-symlinks.sh`
+
+- [ ] In `RTX/code/generate-db-symlinks.sh`, update the shell variable `LATEST_TIER0_VER` to the latest Translator KG version, like this: 
+```
+LATEST_TIER0_VER="tier0-20260621"
+```
+This change will need to be committed to the `issue-XXXX` branch.
+
 ---
 
 ## Phase 4 ; Test on dev + CI
