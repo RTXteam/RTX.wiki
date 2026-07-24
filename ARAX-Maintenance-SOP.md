@@ -505,6 +505,11 @@ git fetch origin
 git merge origin/issue-XXX
 ```
 
+## The current process of the CI/CD test would build a brand new docker container out of your feature branch and run the pytest suite
+Please see the diagram below for visual understanding of the proccess:
+<img width="4096" height="1080" alt="image" src="https://github.com/user-attachments/assets/0f354901-f6cc-47d2-a9e5-cc13af3b2210" />
+
+
 
 ## If you need to bring your feature branch up-to-date with `master`
 For a long-running feature branch (typically complex projects),
