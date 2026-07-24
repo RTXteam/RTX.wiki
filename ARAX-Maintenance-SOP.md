@@ -507,7 +507,7 @@ git merge origin/issue-XXX
 
 ## The current process of the CI/CD test would build a brand new docker container out of your feature branch and run the pytest suite
 Please see the diagram below for visual understanding of the proccess:
-<img width="4096" height="1080" alt="image" src="https://github.com/user-attachments/assets/0f354901-f6cc-47d2-a9e5-cc13af3b2210" />
+<img width="1200" height="400" alt="image" src="https://github.com/user-attachments/assets/65c60bd1-2174-47b3-b251-67022e45b27f" />
 
 
 
