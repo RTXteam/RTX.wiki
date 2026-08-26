@@ -58,16 +58,15 @@ autocomplete_v1.0_tier0-20260408.sqlite
 curie_ngd_v1.0_tier0-20260408.sqlite
 curie_to_pmids_v1.0_tier0-20260408.sqlite
 fda_approved_drugs_v1.0.pickle
-gandalf_mmap_tier0-20260408.tar.gz
 tier0-info-for-overlay_v1.0_tier0-20260408.sqlite
 ```
 
 It is probably a good idea to inspect the shell script [`generate-db-symlinks.sh`](https://github.com/RTXteam/RTX/blob/master/code/generate-db-symlinks.sh)
-and confirm that the above list has not changed. Download all the ARAX databases on the list, to your development machine, to a directory that you choose (but which will be persistent across ARAX issues); we'll call that directory `DB_DIR` (assume `DB_DIR` is an absolute path to the directory you chose). Then underneath `DB_DIR`, there should be subdirectories like `tier0-20260408`, and `KG2.8.0` (the latter is to hold the COHD database which hasn't been refreshed in a very long time).
+and confirm that the above list has not changed. Download all the ARAX databases on the list, to your development machine, to a directory that you choose (but which will be persistent across ARAX issues); we'll call that directory `DB_DIR` (assume `DB_DIR` is an absolute path to the directory you chose). Then underneath `DB_DIR`, there should be subdirectories like `tier0-20260621`, and `KG2.8.0` (the latter is to hold the COHD database which hasn't been refreshed in a very long time).
 
 ```bash
 mkdir DB_DIR
-mkdir DB_DIR/tier0-20260408
+mkdir DB_DIR/tier0-20260621
 mkdir DB_DIR/KG2.8.0
 ```
 
@@ -97,17 +96,12 @@ DB_DIR/tier0-YYYYMMDD/autocomplete_v1.0_tier0-20260408.sqlite
 DB_DIR/tier0-YYYYMMDD/curie_ngd_v1.0_tier0-20260408.sqlite
 DB_DIR/tier0-YYYYMMDD/curie_to_pmids_v1.0_tier0-20260408.sqlite
 DB_DIR/tier0-YYYYMMDD/fda_approved_drugs_v1.0.pickle
-DB_DIR/tier0-YYYYMMDD/gandalf_mmap_tier0-20260408.tar.gz
 DB_DIR/tier0-YYYYMMDD/tier0-info-for-overlay_v1.0_tier0-20260408.sqlite
 ```
 
 where `tier0-YYYYMMDD` is the date stamp of the current build for ARAX. This may _not_ always be the most recent release of `translator-kg` (which is the Tier0 graph). In the case for the build at the time of the document, it is `tier0-20260408`
 
-After downloading, extract the gandalf_mmap tarball in place — the flask server will not do this automatically because `check_databases` is `false`:
-```bash
-cd $DB_DIR/tier0-YYYYMMDD
-tar -xzf gandalf_mmap_tier0-YYYYMMDD.tar.gz
-```
+
 2. On your local dev system, create a directory for your ARAX development work; you can 
 call it whatever you want, but in this document we will denote the directory's
 absolute path by `ARAX_DEV_DIR`. You will need to install the script
