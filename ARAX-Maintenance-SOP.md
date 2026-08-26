@@ -472,28 +472,44 @@ they completed successfully. If a pytest fails or one of the example queries fai
 do not continue on this checklist; you need to debug the issue.
 
 ## Create a pull request for merging your issue branch into master
-1. Open a Pull Request (for merging `issue-XXX` into `master`)
-for your issue and enter a succinct description of the
-issue in the pull request. Add a comment in issue `XXX` linking the PR.
-Via comments in the pull request, indicate that your 
-updated modules passed ruff, mypy, and pylint checks, and that the unit tests
-and example queries passed on `arax.ncats.io/beta`. Assign someone to review the
-pull request. In the `issue-XXX` issue in GitHub, under "Labels", select
-"Waiting for PR review".
-2. Check back 15 minutes after you opened the PR, to see if GitHub's static checks
+1. Open a Pull Request (for merging `issue-XXX` into `master`) for your issue and
+enter a succinct description of the issue in the pull request. Add a comment in
+issue `XXX` linking the PR. Assign someone to review the pull request. In the
+`issue-XXX` issue in GitHub, under "Labels", select "Waiting for PR review".
+2. Comment `/deploy` on the pull request to build an isolated preview of your
+branch on `cicd.rtx.ai`. The bot posts the URL `https://cicd.rtx.ai/<PR>/` once it
+is up, then comments with the smoke checks, the pytest results, and the four
+example queries (Example 1, Example 2, Example 3, Pathfinder) run against the live
+endpoint. Confirm the unit tests and the example queries pass. This is the
+automated alternative to the manual `arax.ncats.io/beta` run above, so it does not
+need an SSH session or a shared devarea. Use `/redeploy` after a code-only push to
+restart the preview in about a minute, and `/undeploy` to remove it. A dashboard of
+every running preview and the host load is at `https://cicd.rtx.ai/previews/`.
+Notes: only repository members can run the commands, forks are not supported, and
+the branch must be reasonably up-to-date with `master` or the deploy is refused with
+a message to rebase.
+3. Via comments in the pull request, indicate that your updated modules passed ruff,
+mypy, and pylint checks, and that the unit tests and example queries passed on the
+preview (or on `arax.ncats.io/beta` if you tested there instead).
+4. Check back 15 minutes after you opened the PR, to see if GitHub's static checks
 flagged an issue. If there is an issue, fix it before merging.
-3. In the PR page on GitHub, assign Copilot as a reviewer, and fix (or document why not fixing) any issues it raises. Sometimes Copilot raises "security issues" that are not relevant because, for example, they are related to debug messages in our unit tests. Nevertheless, Copilot does catch bugs and it is worth running.
-4. Once the PR is approved, give a warning message on `#deployment` 
-("Merging PR XXY for issue XXX, to ARAX master branch"). If it is a large merge
-or with particular risk for impacts on ARAX in CI, consider also messaging
-the `#outages` channel (and if ARAX is going to be down in CI, consider using the `@channel` tag in your message) in the `NCATSTranslator` Slack workspace, a message that
-there will be a restart of ARAX in CI, with new code.
-5. Merge the PR, by using the green "Merge pull request" button in GitHub
-A warning about the GitHub tool for managing merge conflicts:
-it _only modifies the parent branch_, which is fine if you are merging `issue-XXX` into
-`master`, but in situations where you want to merge `master` into an issue branch,
-this can have bad unintended consequences. DO NOT EVER USE THE GITHUB MERGE TOOL FOR
-FIXING CONFLICTS FOR A MERGE FROM MASTER INTO AN ISSUE BRANCH!
+5. In the PR page on GitHub, assign Copilot as a reviewer, and fix (or document why
+not fixing) any issues it raises. Sometimes Copilot raises "security issues" that are
+not relevant because, for example, they are related to debug messages in our unit
+tests. Nevertheless, Copilot does catch bugs and it is worth running.
+6. Once the PR is approved, give a warning message on `#deployment` ("Merging PR XXY
+for issue XXX, to ARAX master branch"). If it is a large merge or with particular
+risk for impacts on ARAX in CI, consider also messaging the `#outages` channel (and
+if ARAX is going to be down in CI, consider using the `@channel` tag in your message)
+in the `NCATSTranslator` Slack workspace, a message that there will be a restart of
+ARAX in CI, with new code.
+7. Merge the PR, by using the green "Merge pull request" button in GitHub.
+A warning about the GitHub tool for managing merge conflicts: it _only modifies the
+parent branch_, which is fine if you are merging `issue-XXX` into `master`, but in
+situations where you want to merge `master` into an issue branch, this can have bad
+unintended consequences. DO NOT EVER USE THE GITHUB MERGE TOOL FOR FIXING CONFLICTS
+FOR A MERGE FROM MASTER INTO AN ISSUE BRANCH!
+
 
 ## If you can't use a pull request
 If for some reason a pull request is not feasible or if you need to merge
@@ -507,7 +523,7 @@ git merge origin/issue-XXX
 
 ## The current process of the CI/CD test would build a brand new docker container out of your feature branch and run the pytest suite
 Please see the diagram below for visual understanding of the proccess:
-<img width="1200" height="400" alt="image" src="https://github.com/user-attachments/assets/65c60bd1-2174-47b3-b251-67022e45b27f" />
+<img width="1200" height="380" alt="image" src="https://github.com/user-attachments/assets/65c60bd1-2174-47b3-b251-67022e45b27f" />
 
 
 
