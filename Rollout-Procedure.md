@@ -15,7 +15,6 @@
   - [`tier0-info-for-overlay_v1.0_tier0-MMDDYYYY.sqlite`](#tier0-info-for-overlay) (OSU, typically Frankie)
   - [`curie_ngd_v1.0_tier0-MMDDYYYY.sqlite`](#curie_ngd) (PSU, typically Mohsen)
   - [`ExplainableDTD_v1.0_tier0-MMDDYYYY-all_with_paths.db`](#xdtd) (PSU, typically Chunyu)
-  - [gandalf_mmap tarball refresh](#gandalf_mmap-refresh) (PSU, typically Mohsen)
   - [Artifacts reused as-is (version invariant)](#artifacts-reused-as-is)
 - [Phase 3 ; Integration](#phase-3--integration)
 - [Phase 4 ; Test on dev + CI](#phase-4--test-on-dev--ci)
@@ -77,7 +76,6 @@ Here is a copy and pastable checklist to put into the issue, if that is helpful:
 - [ ] Build database file `tier0-info-for-overlay_v1.0_tier0-MMDDYYYY.sqlite` (assignee: ; subissue: ) (build script: [`generate_sqlite.py`](https://github.com/RTXteam/RTX/blob/master/code/ARAX/KnowledgeSources/generate_sqlite.py))
 - [ ] Build database file `curie_ngd_v1.0_tier0-MMDDYYYY.sqlite` (assignee: ; subissue: )
 - [ ] Build database file `ExplainableDTD_v1.0_tier0-MMDDYYYY-all_with_paths.db` (assignee: ; subissue: )
-- [ ] gandalf_mmap tarball refresh work. Work with PSU team on this. (assignee: ; subissue: )
 - [ ] Update ARAX `config_dbs.json` for the new database files. (assignee: ; subissue: )
 - [ ] Update `ARAX_database_manager.py` for the new database files. (assignee: ; subissue: )
 - [ ] Stage all rebuilt Tier0 KG-based ARAX database files on the following servers: (assignee: ; subissue: )
@@ -121,7 +119,6 @@ Here is a diagram of the build artifacts for ARAX and their dependencies:
          │                                                      │
          ├──────────────►  ExplainableDTD (xDTD)                │
          │                                                      │
-         ├──────────────►  gandalf_mmap                         │
          │                                                      │
          ├──────────────►  curie_to_pmids  ◄── Babel sqlite ────┤
          │                       │            (+ PubMed mirror)
@@ -129,7 +126,7 @@ Here is a diagram of the build artifacts for ARAX and their dependencies:
          └──────────────►  curie_ngd
 ```
 
-The following artifacts must be rebuilt against the new Tier0 graph. Typical assignees: OSU team for DB builds; PSU team for xDTD and gandalf_mmap.
+The following artifacts must be rebuilt against the new Tier0 graph. Typical assignees: OSU team for DB builds; PSU team for xDTD.
 
 <a id="curie_to_pmids"></a>
 ### `curie_to_pmids_v1.0_tier0-MMDDYYYY.sqlite`
@@ -249,7 +246,7 @@ Then stage to the servers listed in [Phase 5](#phase-5--stage-artifacts).
 <a id="tier0-info-for-overlay"></a>
 ### `tier0-info-for-overlay_v1.0_tier0-MMDDYYYY.sqlite`
 
-**Purpose.** A minimal, ARAX-Overlay-only view of the Tier0 graph. This is **not** a full ingest of Tier0 ; anything that needs complete node/edge properties should query Tier0/Gandalf directly. The database contains only what the Overlay modules need:
+**Purpose.** A minimal, ARAX-Overlay-only view of the Tier0 graph. This is **not** a full ingest of Tier0 ; anything that needs complete node/edge properties should query Tier0 directly. The database contains only what the Overlay modules need:
 - `edge_publications` ; per-edge PMID list, keyed by canonical ARAX edge key. Used by NGD-style decoration.
 - `neighbors` ; per-node neighbor counts grouped by expanded Biolink category. Used by `Overlay/fisher_exact_test.py`.
 - `category_counts` ; node count per expanded Biolink category. Also used by Fisher Exact Test.
@@ -344,16 +341,6 @@ Someone from OSU team will then neecd to copy this from `arax-databases.rtx.ai` 
 
 **Note.** xDTD may sometimes be "may be skipped for rebuild and just need to refresh by mapping the old node ids and edge ids to the new ones used in the new version of kg; depends on the changes in this Tier0 version" (per the prior KG2 workflow). Confirm with @chunyuma at the start of the rollout whether a full refresh is required or whether the database needs to be rebuilt.
 
-<a id="gandalf_mmap-refresh"></a>
-### gandalf_mmap tarball refresh (PSU team)
-
-**Purpose.** Memory-mapped tarball backing Gandalf-based lookups in `ARAXQuery/Path_Finder/utility.py::get_gandalf_mmap_path` and used by `ARAX_connect.py`. Must be rebuilt against the new Tier0 graph so node IDs and offsets line up.
-
-**Owner.** PSU team. Track as a subissue.
-
-**Build Instructions.** The build and staging process is fully automated via a bash script. Please refer to the [Pathfinder Gandalf build README](https://github.com/Translator-CATRAX/pathfinder/blob/master/build_model/gandalf/README.md) for the script, prerequisites, and execution steps.
-
-**Expected output.** `gandalf_mmap_tier0-MMDDYYYY.tar.gz`. The build script automatically stages this tarball into the correct `~/tier0-MMDDYYYY` artifact directory on `arax-databases.rtx.ai`. From there, someone will then need to copy this to the other servers as listed in [Phase 5](#phase-5--stage-artifacts).
 <a id="artifacts-reused-as-is"></a>
 ### Artifacts reused as-is (version invariant)
 The following artifacts are version invariant and can be reused (meaning, **DO NOT** update the DB manager paths and all will work as expected):
@@ -374,7 +361,6 @@ All changes go on the `issue-XXXX` branch.
   - [ ] `tier0_info_for_overlay` path + version (key name may differ ; match what's in the file)
   - [ ] `curie_ngd` path + version
   - [ ] `xdtd` (ExplainableDTD) path + version
-  - [ ] `gandalf_mmap` path
 - [ ] Update `code/ARAX/ARAXQuery/ARAX_database_manager.py` if any artifact key names changed (paths themselves should flow from `config_dbs.json` via `RTXConfiguration`)
 - [ ] Verify with a grep that no path elsewhere in the repo hardcodes a previous Tier0 date stamp
 
