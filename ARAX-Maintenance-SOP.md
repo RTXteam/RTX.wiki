@@ -13,7 +13,7 @@
 - [ ] Merge the issue branch into `master`
 - [ ] Delete `issue-XXX` branch
 - [ ] Note in ARAX changelog
-- [ ] Note in CATRAX Y2 milestones
+- [ ] Note in [CATRAX Year 2 milestones](https://github.com/orgs/Translator-CATRAX/projects/6)
 - [ ] Add to ARAX AHM agenda
 - [ ] Note in parent issue (e.g., on NCATSTranslator/Feedback, or ARAX parent issue), if applicable
 
