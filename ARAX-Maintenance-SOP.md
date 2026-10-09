@@ -7,8 +7,8 @@
 - [ ] Merge any new commits in master into the issue branch, prior to testing (recommended best practice!)
 - [ ] Run ARAX pytest suite, using the code in the issue branch
 - [ ] Test your issue branch using the `/deploy` mechanism; verify Example queries work
-- [ ] (Optional) `arax.ncats.io` integration test of the code in the `issue-XXX` branch
-- [ ] (Optional) Switch `arax.ncats.io` devarea back to the branch it was previously on (often `master`)
+- [ ] (Optional) `arax.ncats.io` integration test of the issue branch code, inside a devarea in the `rtx2` container
+  - [ ] (Optional) Switch `arax.ncats.io` devarea back to the branch it was previously on (often `master`)
 - [ ] Open a PR for review
 - [ ] Merge the issue branch into `master`
 - [ ] Delete `issue-XXX` branch
