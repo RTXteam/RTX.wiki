@@ -2,7 +2,7 @@
 
 ##### Stephen Ramsey, March 23, 2026
 
-## Quick reference checklist before closing an issue
+## Quick reference checklist after you have finished coding in your issue branch:
 
 - [ ] Merge any new commits in master into the issue branch, prior to testing (recommended best practice!)
 - [ ] Run ARAX pytest suite, using the code in the issue branch
