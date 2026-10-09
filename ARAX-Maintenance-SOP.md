@@ -4,10 +4,12 @@
 
 ## Quick reference checklist before closing an issue
 
+- [ ] Merge any new commits in master into the issue branch, prior to testing (recommended best practice!)
 - [ ] Run ARAX pytest suite, using the code in the issue branch
 - [ ] `arax.ncats.io` integration test of the code in the `issue-XXX` branch
 - [ ] Switch `arax.ncats.io` devarea back to the branch it was previously on (often `master`)
-- [ ] Merge the feature branch into `master` 
+- [ ] Open a PR for review
+- [ ] Merge the issue branch into `master`
 - [ ] Delete `issue-XXX` branch
 - [ ] Note in ARAX changelog
 - [ ] Note in CATRAX Y2 milestones
@@ -464,6 +466,14 @@ and you don't see a stacktrace or other obvious error message.
 Example 1, Example 2, Example 3, and Pathfinder queries and verify that
 they completed successfully. If a pytest fails or one of the example queries fail,
 do not continue on this checklist; you need to debug the issue.
+
+## Merge master into your issue branch
+Often, fixing an issue can take a while, and this can lead to the appearance
+of new commits in master since your issue branch was created. In that case,
+it is best practice to merge master into your issue branch, and re-testing (both
+unit tests and integration tests),
+to make sure that updates in your issue branch "work" with the latest code
+in the master branch.
 
 ## Create a pull request for merging your issue branch into master
 1. Open a Pull Request (for merging `issue-XXX` into `master`) for your issue and
