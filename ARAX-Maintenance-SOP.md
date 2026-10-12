@@ -66,7 +66,7 @@ tier0-info-for-overlay
 
 On the server, each file name includes a version (e.g. `v1.0`) and a Tier0 build date (`tier0-YYYYMMDD`). Get the exact files listed under `database_downloads` in `code/config_dbs.json` on the branch you are testing. Don't take the newest files on the server. The path in that file tells you where each one lives on arax-databases.rtx.ai (under `/home/rtxconfig/`). For example, the team may have built new artifacts against a new graph release, but that graph release is not actually in CI yet. 
 
-Download these databases into a directory at the same level as the RTX repository (HOW-TO follows). Your dev directory (the one containing RTX) is aclled `ARAX_DEV_DIR` in this document. Inside it, create a `DB_DIR` (call it whatever you want; it's referenced as `DB_DIR` in this document) within it. This directory should be persistent and able to be shared across all issues. Within the `DB_DIR` directory, create the `tier0-YYYYMMDD` subdirectory, and `KG2.8.0` subdirectory. Replace `YYYYMMDD` with the tier0 graph build date you are testing against. The `KG2.8.0` houses an old DB file that is still used (`COHDdatabase_v1.0_KG2.8.0.db`). 
+Download these databases into a directory at the same level as the RTX repository (HOW-TO follows). Your dev directory (the one containing RTX) is called `ARAX_DEV_DIR` in this document. Inside it, create a `DB_DIR` (call it whatever you want; it's referenced as `DB_DIR` in this document). This directory should be persistent and able to be shared across all issues. Within the `DB_DIR` directory, create the `tier0-YYYYMMDD` subdirectory, and `KG2.8.0` subdirectory. Replace `YYYYMMDD` with the tier0 graph build date you are testing against. The `KG2.8.0` houses an old DB file that is still used (`COHDdatabase_v1.0_KG2.8.0.db`). 
 
 ```bash
 cd Desktop/ARAX_DEV_DIR
@@ -161,7 +161,7 @@ ssh araxconfig@araxconfig.rtx.ai
 to ensure that the IP address for `araxconfig.rtx.ai` is in your
 `~/.ssh/known_hosts` file.
 
-Once you done with these steps, you are ready to work on a maintenance task for ARAX;
+Once you're done with these steps, you are ready to work on a maintenance task for ARAX;
 continue with the procedure in the next section, which you should follow (from
 that section's beginning) for each ARAX maintenance task that you work on.
 For extensive documentation on the `flask_config.json` file schema, see
@@ -188,7 +188,7 @@ and see if you get any results.
    In the issue, you should also describe what happens when the JSON or ARAXi
    query graph is run through ARAX, that is not correct/expected behavior.
    This is essential so that the maintainer can know whether or not they have
-   successful reproduced the bug. Please include information such as:
+   successfully reproduced the bug. Please include information such as:
    - The ARAX host that you ran your query on
    - The date/time (including timezone) when you ran your query
    - If you have it, the relevant excerpt from the ARAX ".elog" file (`/tmp/RTX_OpenAPI_DEVAREA.elog`), where
@@ -226,61 +226,59 @@ and see if you get any results.
    issue, add a comment noting the branch that you are working on, with a
    message like "Working on this issue in new branch `issue-XXX`."
 
-4. On your development machine, in the `ARAX_DEV_DIR` directory, 
+4. On your development machine, you work out of a single clone of the ARAX code in `ARAX_DEV_DIR` (next to `DB_DIR` and `generate-db-symlinks.sh`), and switch branches for each issue. The layout looks like this:
 
-- create a new folder `issue-XXX` to work in this issue; `cd` into it
-- clone the ARAX GitHub project area code into that directory; 
-- create a python3.12 virtualenv called `venv`
-- install ARAX's distribution package dependencies (for both running ARAX,
-which is `requirements.txt`, and analyzing ARAX code, which is `dev-requirements.txt`) 
-into the `venv` virtualenv; 
-- run the 
-`generate-db-symlinks.sh` script in order to set up the database
-symbolic links (do it EXACTLY as shown, and with your CWD being 
-_in the issue directory_ `issue-XXX`); 
-- copy the `flask_config.json` file
-to the `RTX/code/UI/OpenAPI/python-flask-server/openapi_server` subdirectory;
-- and, finally, generate the KP info cache for ARAX-expand.
-
-Here are the steps:
+```bash
+ARAX_DEV_DIR/
+├── DB_DIR/
+├── RTX/
+├── venv/
+├── flask_config.json
+└── generate-db-symlinks.sh
 ```
+
+#### One-time setup
+The first time only:
+- clone the ARAX GitHub project area code into `ARAX_DEV_DIR`;
+- create a python3.12 virtualenv called `venv`;
+- install ARAX's distribution package dependencies (for both running ARAX, which is `requirements.txt`, and analyzing ARAX code, which is `dev-requirements.txt`) into the `venv` virtualenv;
+- run the `generate-db-symlinks.sh` script to set up the database symbolic links (do it EXACTLY as shown, with your CWD being `ARAX_DEV_DIR`, the directory that contains `RTX`);
+- copy the `flask_config.json` file to the `RTX/code/UI/OpenAPI/python-flask-server/openapi_server` subdirectory.
+
+
+```bash
 cd ARAX_DEV_DIR
-mkdir issue-XXX && cd issue-XXX
-git clone -b issue-XXX git@github.com:RTXteam/RTX.git
+git clone git@github.com:RTXteam/RTX.git
 python3.12 -m venv venv
 venv/bin/pip install -r RTX/requirements.txt
 venv/bin/pip install -r RTX/dev-requirements.txt
-../generate-db-symlinks.sh
-cp ../flask_config.json RTX/code/UI/OpenAPI/python-flask-server/openapi_server/
-cd RTX/code && ../../venv/bin/python -u -m ARAX.ARAXQuery.Expand.kp_info_cacher
+./generate-db-symlinks.sh
+cp flask_config.json RTX/code/UI/OpenAPI/python-flask-server/openapi_server/
 ```
-After each command (_especially_ the `pip install` commands), make sure you look for
-successful completion before issuing the next command in the above list.
+The database symlinks, `flask_config.json`, and the KP info cache are all ignored by git, so they stay in place when you switch branches.
 
-The last command (the one to build the KP info cache), if it completes
-successfully, should produce this final line of output:
-```
-The process with process ID 61928 has FINISHED refreshing the KP info caches
+#### For each issue
+Make sure your working tree is clean (commit or stash any changes from your previous issue), then switch to the issue branch and refresh the KP info cache: 
+
+```bash
+cd ARAX_DEV_DIR/RTX
+git status
+git fetch origin
+git checkout -b issue-XXX origin/master
+git push -u origin issue-XXX
+cd code && ../../venv/bin/python -u -m ARAX.ARAXQuery.Expand.kp_info_cacher
 ```
 
-### Special setup procedure if you are working on Legacy-ARAX
-If (and _only if_) you will be working on an issue with "Legacy-ARAX" (TRAPI 1.5.0),
-i.e., the ARAX that runs in the `/legacy` devarea on `arax.ncats.io`, 
-you will want to configure ARAX to query legacy KP endpoints. You do that by editing
-the module `RTX/code/ARAX/ARAXQuery/Expand/kp_info_cacher.py` and changing the line of code
+If the branch changed `requirements.txt` or `dev-requirements.txt`, re-run the two `pip install` commands from `ARAX_DEV_DIR`. If it changed `code/config_dbs.json`, download any new database files, update `generate-db-symlinks.sh` to match, and re-run `./generate-db-symlinks.sh` from `ARAX_DEV_DIR`. 
+
+After each command, make sure you look for successful completion before issuing the next command. The KP info cache command, if it completes successfully, should produce this final line of output: 
+
+```bash
+The process with ID 61928 has FINISHED refreshing the KP info caches
 ```
-self.forced_kp_version = '1.6.0'
-```
-to
-```
-self.forced_kp_version = '1.5.0'
-```
-Make _sure_ you do not accidentally commit this code change in `kp_info_cacher.py` to the ARAX
-branch; it is just used as a local configuration change for development work (yes, it could
-eventually be made a proper configuration option).
 
 ## Running ARAX locally on your development computer
-Assuming you have completed all the steps in the seciton "Per-task procedure for
+Assuming you have completed all the steps in the section "Per-task procedure for
 ARAX maintenance", you should be ready to run ARAX locally on your development computer.
 
 ### Verify that your branch is in a "known good" state.
@@ -293,25 +291,26 @@ ARAX Flask server locally.
 #### Running the ARAX unit tests
 Running the unit tests involves these steps:
 ```
-cd ARAX_DEV_DIR/issue-XXX/RTX
-../../../venv/bin/pytest -v
+cd ARAX_DEV_DIR/RTX
+git checkout issue-XXX
+../venv/bin/pytest -v
 ```
-The procedure will take about 15 minutes to complete. All standard unit tests should pass, or your
+The procedure will take about 7-10 minutes to complete. All standard unit tests should pass, or your
 locally installed ARAX is not in a "known good" state (and you should work on troubleshooting
 the broken unit test before proceeding). Note, you should not run this test suite using
-`pytest -v`from within the `RTX/code` directory, as pytest will get confused
+`pytest -v` from within the `RTX/code` directory, as pytest will get confused
 and try to run the test files in `UI/OpenAPI/python-flask-server/openapi_server/test`.
 
 #### Running the example queries in the ARAX flask server locally
 1. Start the flask server locally, _exactly_ as follows:
 ```
-cd ARAX_DEV_DIR/issue-XXX/RTX/code/UI/OpenAPI/python-flask-server
+cd ARAX_DEV_DIR/RTX/code/UI/OpenAPI/python-flask-server
 ../../../../../venv/bin/python -u -m openapi_server
 ```
 The output in your terminal session should look something like this:
 ```
 sramsey-laptop:python-flask-server sramsey$ ../../../../../venv/bin/python -u -m openapi_server
-Loading overly general concepts node file: /Users/sramsey/Documents/Work/Proj/translator-performance-phase/ARAX/issue-2703/RTX/code/ARAX/ARAXQuery/Filter_KG/../../KnowledgeSources/general_concepts.json
+Loading overly general concepts node file: /home/you/Desktop/ARAX_DEV_DIR/RTX/code/ARAX/ARAXQuery/Filter_KG/../../KnowledgeSources/general_concepts.json
 Successfully loaded the blocklist file
 Using JSON provider: CustomJSONProvider
 Starting flask application with TCP port: 5001
@@ -324,7 +323,7 @@ WARNING: This is a development server. Do not use it in a production deployment.
 Press CTRL+C to quit
 ```
 2. In a different window, run your web browser (Firefox or Chrome), and using the "File" menu, select
-"Open File...", and in the dialog box, navigate to `ARAX_DEV_DIR/issue-XXX/RTX/code/UI/interactive` and
+"Open File...", and in the dialog box, navigate to `ARAX_DEV_DIR/RTX/code/UI/interactive` and
 select `index.html`. Now, in the ARAX User Interface page that renders in your browser, you will see an orange banner message appear, saying "Call to /meta_knowledge_graph failed; could not load predicates and node categories."; do not worry about that banner message, that is expected when
 you first load `index.html` on your local development computer, because the base URL for querying
 the ARAX back-end is not (yet) configured via Settings (see Step 3). Just click the "x" to 
@@ -360,7 +359,7 @@ to observe the _failing_ example query before proceeding so we know we have
 reproduced the problem). But the case of a KP breaking one of our example queries
 is quite rare, so we will not address that scenario further in the procedure
 that follows. 
-5. Click on the "Messages" tab (on the left) and scroll down to look at the TRAPI message
+6. Click on the "Messages" tab (on the left) and scroll down to look at the TRAPI message
 log. If you are running ARAX locally on a development system, you will see one TRAPI
 warning for sure:
 ```
@@ -465,7 +464,7 @@ the local code repository is on `master`. Staying in the same `RTX` directory:
 7. `git fetch origin`
 8. `git checkout issue-XXX`
 9. `git pull origin issue-XXX`
-10. Run all the pytests, using your updated code: `cd RTX && pytest -v `<br />
+10. Run all the pytests, using your updated code: `pytest -v `<br />
 All standard ARAX unit tests should pass, when run in the `arax.ncats.io/beta` devarea.
 It is generally not a good idea to run `pytest --lf` (which reruns only the tests that
 previously failed), unless you _really know what you are doing_; with a complex legacy
@@ -549,7 +548,7 @@ git merge origin/issue-XXX
 ```
 
 ## The current process of the CI/CD test would build a brand new docker container out of your feature branch and run the pytest suite
-Please see the diagram below for visual understanding of the proccess:
+Please see the diagram below for visual understanding of the process:
 <img width="1449" height="343" alt="image" src="https://github.com/user-attachments/assets/1495dd4a-157e-4379-88a6-ffc9de41d15a" />
 
 
@@ -593,10 +592,10 @@ If you had to fix merge conflicts or if your issue
 branch was behind `master` when you merged, rerun all the pytests. 
 In any case, you will need to test the ARAX User Interface again with the
 Example 1 query. If everything is working, then proceed.
-2. Change your local `ARAX_DEV_DIR/issue-XXX/RTX` code branch to the
+2. Change your local `ARAX_DEV_DIR/RTX` code branch to the
 `master` branch:
 ```
-cd ARAX_DEV_DIR/issue-XXX/RTX
+cd ARAX_DEV_DIR/RTX
 git fetch origin
 git checkout master
 git pull origin master
@@ -636,13 +635,7 @@ hyperlink to the issue that you worked on, and your `@username` GitHub handle.
 This ensures that at the end of the budget period, your work on ARAX issues
 will be accounted for (in aggregated summary form) in the progress report
 to NCATS.
-8. Optionally, delete (on your development system) `ARAX_DEV_DIR/issue-XXX`.
-Before deleting, you may wish to save any special testing scripts or JSON query graphs as
-attachments in the issue (it is better to attach them to the issue than to 
-just leave them in your issue work folder on your development computer).
-9. Close issue `XXX` in the ARAX issue tracker. Only do this when all previous
-steps are completed. If you are not yet done, indicate how far you got
-on the checklist, as a comment in the issue, so you will know where to resume.
+
 
 # Troubleshooting tips
 
@@ -650,7 +643,7 @@ on the checklist, as a comment in the issue, so you will know where to resume.
 is stubbornly failing on your development machine but working elsewhere, try 
 deleting the TRAPI query cacher database like this:
 ```
-rm ARAX_DEV_DIR/issue-XXX/RTX/code/ARAX/ARAXQuery/Expand/trapi_query_cacher_database.sqlite
-rm -r -f ARAX_DEV_DIR/issue-XXX/RTX/code/ARAX/ARAXQuery/Expand/trapi_query_cacher_responses/
+rm ARAX_DEV_DIR/RTX/code/ARAX/ARAXQuery/Expand/trapi_query_cacher_database.sqlite
+rm -r -f ARAX_DEV_DIR/RTX/code/ARAX/ARAXQuery/Expand/trapi_query_cacher_responses/
 ```
 and then rerunning the pytest suite.
