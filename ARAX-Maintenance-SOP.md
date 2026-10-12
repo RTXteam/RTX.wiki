@@ -56,21 +56,35 @@ procedure after each major new release of ARAX databases.
 
 ```bash
 COHDdatabase_v1.0_KG2.8.0.db
-ExplainableDTD_v1.0_tier0-20260408-all_with_paths.db
-autocomplete_v1.0_tier0-20260408.sqlite
-curie_ngd_v1.0_tier0-20260408.sqlite
-curie_to_pmids_v1.0_tier0-20260408.sqlite
+ExplainableDTD
+autocomplete
+curie_ngd
+curie_to_pmids
 fda_approved_drugs_v1.0.pickle
-tier0-info-for-overlay_v1.0_tier0-20260408.sqlite
+tier0-info-for-overlay
 ```
 
-It is probably a good idea to inspect the shell script [`generate-db-symlinks.sh`](https://github.com/RTXteam/RTX/blob/master/code/generate-db-symlinks.sh)
-and confirm that the above list has not changed. Download all the ARAX databases on the list, to your development machine, to a directory that you choose (but which will be persistent across ARAX issues); we'll call that directory `DB_DIR` (assume `DB_DIR` is an absolute path to the directory you chose). Then underneath `DB_DIR`, there should be subdirectories like `tier0-20260621`, and `KG2.8.0` (the latter is to hold the COHD database which hasn't been refreshed in a very long time).
+On the server, each file name includes a version (e.g. `v1.0`) and a Tier0 build date (`tier0-YYYYMMDD`). Get the exact files listed under `database_downloads` in `code/config_dbs.json` on the branch you are testing. Don't take the newest files on the server. The path in that file tells you where each one lives on arax-databases.rtx.ai (under `/home/rtxconfig/`). For example, the team may have built new artifacts against a new graph release, but that graph release is not actually in CI yet. 
+
+Download these databases into a directory at the same level as the RTX repository (HOW-TO follows). Your dev directory (the one containing RTX) is aclled `ARAX_DEV_DIR` in this document. Inside it, create a `DB_DIR` (call it whatever you want; it's referenced as `DB_DIR` in this document) within it. This directory should be persistent and able to be shared across all issues. Within the `DB_DIR` directory, create the `tier0-YYYYMMDD` subdirectory, and `KG2.8.0` subdirectory. Replace `YYYYMMDD` with the tier0 graph build date you are testing against. The `KG2.8.0` houses an old DB file that is still used (`COHDdatabase_v1.0_KG2.8.0.db`). 
 
 ```bash
+cd Desktop/ARAX_DEV_DIR
 mkdir DB_DIR
-mkdir DB_DIR/tier0-20260621
+mkdir DB_DIR/tier0-YYYYMMDD
 mkdir DB_DIR/KG2.8.0
+```
+
+```bash
+ls Desktop/ARAX_DEV_DIR
+DB_DIR
+RTX
+```
+
+```bash
+cd DB_DIR && ls
+tier0-YYYYMMDD
+KG2.8.0
 ```
 
 To download the databases, you would need ssh access to `arax-databases.rtx.ai` as user `rtxconfig`; but if you do not have that, as long as you have ssh access to `arax-databases.rtx.ai` as user `ubuntu`, you can log in as `ubuntu` and configure ssh access as user `rtxconfig`, for yourself, like this:
@@ -91,24 +105,24 @@ scp rtxconfig@arax-databases.rtx.ai:KG2.8.0/COHDdatabase_v1.0_KG2.8.0.db DB_DIR/
 
 After downloading the databases, the `DB_DIR` directory structure would look like this:
 
-
-```bash
-DB_DIR/KG2.8.0/COHDdatabase_v1.0_KG2.8.0.db  
-DB_DIR/tier0-YYYYMMDD/ExplainableDTD_v1.0_tier0-20260408-all_with_paths.db
-DB_DIR/tier0-YYYYMMDD/autocomplete_v1.0_tier0-20260408.sqlite
-DB_DIR/tier0-YYYYMMDD/curie_ngd_v1.0_tier0-20260408.sqlite
-DB_DIR/tier0-YYYYMMDD/curie_to_pmids_v1.0_tier0-20260408.sqlite
-DB_DIR/tier0-YYYYMMDD/fda_approved_drugs_v1.0.pickle
-DB_DIR/tier0-YYYYMMDD/tier0-info-for-overlay_v1.0_tier0-20260408.sqlite
+```bash 
+cd KG2.8.0 && ls
+COHDdatabase_v1.0_KG2.8.0.db
 ```
 
-where `tier0-YYYYMMDD` is the date stamp of the current build for ARAX. This may _not_ always be the most recent release of `translator-kg` (which is the Tier0 graph). In the case for the build at the time of the document, it is `tier0-20260408`
+```bash
+cd ../tier0-YYYYMMDD && ls
+ExplainableDTD_v1.0_tier0-YYYYMMDD.db
+autocomplete_v1.0_tier0-YYYYMMDD.sqlite
+curie_ngd_v1.0_tier0-YYYYMMDD.sqlite
+curie_to_pmids_v1.0_tier0-YYYYMMDD.sqlite
+fda_approved_drugs_v1.0.pickle
+tier0-info-for-overlay_v1.0_tier0-YYYYMMDD.sqlite
+```
 
 
-2. On your local dev system, create a directory for your ARAX development work; you can 
-call it whatever you want, but in this document we will denote the directory's
-absolute path by `ARAX_DEV_DIR`. You will need to install the script
-`generate-db-symlinks.sh` into that directory and make it executable:
+2. You will need to install the script `generate-db-symlinks.sh` into your `ARAX_DEV_DIR` and make it executable:
+
 ```
 cd ARAX_DEV_DIR
 curl -o generate-db-symlinks.sh -s -L \
@@ -116,7 +130,13 @@ curl -o generate-db-symlinks.sh -s -L \
 chmod a+x generate-db-symlinks.sh
 ```
 
-One important thing to notice is that `generate-db-symlinks.sh` hardcodes `DB_DIR="/mnt/data/orangeboard/databases"`. This needs to be changed to reflect your own local development work. For example, I've edited mine to be: `DB_DIR="/home/hodgesf/Desktop/code/database"`
+Next, you'll need to edit the shell script `generate-db-symlinks.sh` with the absolute path to your db directory: 
+
+`DB_DIR="/home/you/Desktop/ARAX_DEV_DIR/DB_DIR"`
+`LATEST_TIER0_VER="tier0-YYYYMMDD"`, which must match the name of your `tier0-YYYYMMDD` folder and the date in `config_dbs.json`.
+
+Lastly, it is very important that you make sure the filenames in the script match exactly what is in `code/config_dbs.json`, and what is in `DB_DIR/tier0-YYYYMMDD`. Sometimes, small changes happen where `v1.0` becomes `v1.1` or an extension gets added on to the file name. 
+
 
 3. Create a file `ARAX_DEV_DIR/flask_config.json` containing the following JSON:
 ```
@@ -146,7 +166,7 @@ For extensive documentation on the `flask_config.json` file schema, see
 the [relevant section of the ARAX wiki](https://github.com/RTXteam/RTX/wiki/Config,-databases,-and-SFTP#flask_configjson).
 
 ### Potential gotcha: TCP port
-It is possible that TCP port 5001 is aready in use on your computer, by some
+It is possible that TCP port 5001 is already in use on your computer, by some
 other running process. If so, you will get an error when you try to start up ARAX
 and you'll need to change the port number in your `flask_config.json` file
 to some other number (say, "5002") and remember to change "5001" to "5002" wherever
