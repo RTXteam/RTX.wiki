@@ -132,8 +132,10 @@ chmod a+x generate-db-symlinks.sh
 
 Next, you'll need to edit the shell script `generate-db-symlinks.sh` with the absolute path to your db directory: 
 
-`DB_DIR="/home/you/Desktop/ARAX_DEV_DIR/DB_DIR"`
-`LATEST_TIER0_VER="tier0-YYYYMMDD"`, which must match the name of your `tier0-YYYYMMDD` folder and the date in `config_dbs.json`.
+```python
+DB_DIR="/home/you/Desktop/ARAX_DEV_DIR/DB_DIR"
+LATEST_TIER0_VER="tier0-YYYYMMDD" # which must match the name of your tier0-YYYYMMDD folder and the date in config_dbs.json
+```
 
 Lastly, it is very important that you make sure the filenames in the script match exactly what is in `code/config_dbs.json`, and what is in `DB_DIR/tier0-YYYYMMDD`. Sometimes, small changes happen where `v1.0` becomes `v1.1` or an extension gets added on to the file name. 
 
