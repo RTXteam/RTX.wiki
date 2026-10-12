@@ -1,157 +1,34 @@
-
-<p>How to roll ARAX onto a new Tier0 (translator_kg) graph release, from downloading the graph to every production endpoint running on it.</p>
-<p>Most of the database work is done by the <strong>autobuild pipeline</strong> (<a href="https://github.com/Translator-CATRAX/arax-build-automation" class="external-link" target="_blank" rel="noopener nofollow" aria-label="https://github.com/Translator-CATRAX/arax-build-automation" data-tooltip-position="top">Translator-CATRAX/arax-build-automation</a>). It builds, tests and stages the databases and opens the RTX PR. Everything around it (ExplainableDTD, code changes in RTX, testing, merging, production rollout and cleanup) is still done by hand, and is described here.</p>
-<h2 data-heading="Table of contents">Table of contents</h2>
-<ul>
-<li><a href="#overview" data-href="#overview" class="internal-link">Overview</a></li>
-<li><a href="#prerequisites" data-href="#prerequisites" class="internal-link">Prerequisites</a></li>
-<li><a href="#phase-1-kick-off" data-href="#phase-1-kick-off" class="internal-link">Phase 1: Kick off</a></li>
-<li><a href="#phase-2-build-test-and-stage-with-autobuild" data-href="#phase-2-build-test-and-stage-with-autobuild" class="internal-link">Phase 2: Build, test and stage with autobuild</a></li>
-<li><a href="#phase-3-explainabledtd-psu" data-href="#phase-3-explainabledtd-psu" class="internal-link">Phase 3: ExplainableDTD (PSU)</a></li>
-<li><a href="#phase-4-integration-on-the-autobuild-branch" data-href="#phase-4-integration-on-the-autobuild-branch" class="internal-link">Phase 4: Integration on the autobuild branch</a></li>
-<li><a href="#phase-5-test-on-dev-and-ci" data-href="#phase-5-test-on-dev-and-ci" class="internal-link">Phase 5: Test on dev and CI</a></li>
-<li><a href="#phase-6-merge-to-master" data-href="#phase-6-merge-to-master" class="internal-link">Phase 6: Merge to master</a></li>
-<li><a href="#phase-7-production-rollout" data-href="#phase-7-production-rollout" class="internal-link">Phase 7: Production rollout</a></li>
-<li><a href="#phase-8-final-cleanup" data-href="#phase-8-final-cleanup" class="internal-link">Phase 8: Final cleanup</a></li>
-<li><a href="#rollback-procedure" data-href="#rollback-procedure" class="internal-link">Rollback procedure</a></li>
-<li><a href="#reference-the-artifacts" data-href="#reference-the-artifacts" class="internal-link">Reference: the artifacts</a></li>
-<li><a href="#reference-the-servers" data-href="#reference-the-servers" class="internal-link">Reference: the servers</a></li>
-<li><a href="#reference-autobuild-configuration" data-href="#reference-autobuild-configuration" class="internal-link">Reference: autobuild configuration</a></li>
-<li><a href="#reference-autobuild-inputs" data-href="#reference-autobuild-inputs" class="internal-link">Reference: autobuild inputs</a></li>
-<li><a href="#reference-autobuild-steps" data-href="#reference-autobuild-steps" class="internal-link">Reference: autobuild steps</a></li>
-<li><a href="#reference-autobuild-outputs" data-href="#reference-autobuild-outputs" class="internal-link">Reference: autobuild outputs</a></li>
-<li><a href="#reference-autobuild-tests" data-href="#reference-autobuild-tests" class="internal-link">Reference: autobuild tests</a></li>
-<li><a href="#reference-staging-the-rtx-pr-and-the-build-record" data-href="#reference-staging-the-rtx-pr-and-the-build-record" class="internal-link">Reference: staging, the RTX PR and the build record</a></li>
-<li><a href="#common-operations" data-href="#common-operations" class="internal-link">Common operations</a></li>
-<li><a href="#troubleshooting" data-href="#troubleshooting" class="internal-link">Troubleshooting</a></li>
-<li><a href="#developing-autobuild" data-href="#developing-autobuild" class="internal-link">Developing autobuild</a></li>
-<li><a href="#copy-pasteable-issue-checklist" data-href="#copy-pasteable-issue-checklist" class="internal-link">Copy-pasteable issue checklist</a></li>
-</ul>
-<hr>
-<h2 data-heading="Overview">Overview</h2>
-<h3 data-heading="Who does what">Who does what</h3>
-
-Phase | What | Done by
--- | -- | --
-1 | Open the rollout issue, get the graph, coordinate PSU | by hand (OSU, typically Frankie)
-2 | Build, test and stage autocomplete, tier0-info-for-overlay, curie_to_pmids, curie_ngd, fda_approved_drugs; write config_dbs.json; open the RTX PR | autobuild
-3 | Build and stage ExplainableDTD | by hand (PSU, typically Chunyu; OSU copies it to the other servers)
-4 | Other RTX changes: OpenAPI versions, generate-db-symlinks.sh, ARAX_database_manager.py | by hand, on the autobuild branch
-5 | CI, development machine and arax.ncats.io/test testing | by hand
-6 | Tag, sign-off, merge | by hand
-7 | Endpoint rollout, ITRB CI check, progressive production rollout | by hand
-8 | Changelog, old releases, retro | by hand
-
-
-<hr>
-<h2 data-heading="Developing autobuild">Developing autobuild</h2>
-<h3 data-heading="Add an artifact">Add an artifact</h3>
-<ol>
-<li>Write the builder under <code>workflow/scripts/&#x3C;name>/</code>.</li>
-<li>Add its path in the <code>Snakefile</code> (<code>BUILD_DIR / f"&#x3C;name>_v1.0_{TIER0}.&#x3C;ext>"</code>) and add it to <code>RELEASE_ARTIFACTS</code> (so it gets an md5 and is staged).</li>
-<li>Add a rule in <code>workflow/rules/&#x3C;name>.smk</code> with <code>log: artifact_log(...)</code> and <code>benchmark: artifact_benchmark(...)</code>, and <code>include:</code> it in the <code>Snakefile</code>.</li>
-<li>Add a <code>--set &#x3C;key>=...</code> in <code>arax_config.smk</code>.</li>
-<li>Add a fixture in <code>tests/conftest.py</code>, a <code>tests/test_&#x3C;name>.py</code>, and its key to <code>BUILT_KEYS</code> and <code>REQUIRED_KEYS</code> in <code>tests/test_config_dbs.py</code>.</li>
-<li>Add its counts to <code>report/artifact_stats.py</code> and an <code>--artifact</code> in <code>report.smk</code>.</li>
-<li>Update this page.</li>
-</ol>
-<h3 data-heading="Add or change a staging target">Add or change a staging target</h3>
-<p>Add a block under <code>staging.targets</code> (<a href="#staging" data-href="#staging" class="internal-link">configuration</a>); set <code>sftp: true</code> for an SFTP-only one. Names must be unique. Try it with <code>upload: false</code> first.</p>
-<h3 data-heading="Update dependencies">Update dependencies</h3>
-<pre><code class="language-bash">uv add &#x3C;package>==&#x3C;version>     # or edit pyproject.toml, then:
-uv lock &#x26;&#x26; uv sync
-</code></pre>
-<p>Then run at least the tests against the last build.</p>
-<h3 data-heading="Keep in sync with RTX">Keep in sync with RTX</h3>
-<ul>
-<li>The overlay edge key must match <code>ARAXQuery/util.get_arax_edge_key</code>.</li>
-<li>The tests copy RTX's read paths; if ARAX changes how it reads an artifact, update the test.</li>
-<li>If RTX renames a <code>database_downloads</code> key, update <code>arax_config.smk</code> and <code>test_config_dbs.py</code>.</li>
-</ul>
-<hr>
-<h2 data-heading="Copy-pasteable issue checklist">Copy-pasteable issue checklist</h2>
-<pre><code class="language-markdown">**Tier0 build:** YYYYMMDD  **autobuild PR:**   **Build report:**
-
-Kick off
-- [ ] Tier0 graph downloaded to graph_root/YYYYMMDD (assignee: )
-- [ ] PSU told the stamp and graph location; xDTD rebuild vs. refresh decided (assignee: )
-- [ ] ≥100 GB free on arax-databases.rtx.ai and arax.ncats.io (#deployment notified before any deletion)
-
-autobuild
-- [ ] `snakemake -n` checked (versions, jobs) (assignee: )
-- [ ] `snakemake -c24` finished: autocomplete, tier0-info-for-overlay, curie_to_pmids, curie_ngd, fda_approved_drugs built, tested and staged on:
-    - [ ] arax-databases.rtx.ai
-    - [ ] cicd.rtx.ai
-    - [ ] arax.ncats.io
-    - [ ] sftp.transltr.io (with md5s)
-- [ ] RTX PR opened; build report reviewed (counts vs. previous build)
-
-ExplainableDTD
-- [ ] `ExplainableDTD_v1.0_tier0-YYYYMMDD-all_with_paths.db` built (assignee: ; subissue: )
-- [ ] Staged on arax-databases.rtx.ai (PSU)
-- [ ] Copied to cicd.rtx.ai, arax.ncats.io, sftp.transltr.io (+ md5) (assignee: )
-
-Integration (on autobuild/tier0-YYYYMMDD)
-- [ ] `explainable_dtd_db` in config_dbs.json
-- [ ] ARAX_database_manager.py (only if key names changed)
-- [ ] No hardcoded previous Tier0 stamp left (`git grep`)
-- [ ] OpenAPI version / biolink-version bumps (confirm with @edeutsch)
-- [ ] `LATEST_TIER0_VER` in code/generate-db-symlinks.sh
-
-Testing
-- [ ] Test Build on cicd.rtx.ai passes
-- [ ] master merged into the branch
-- [ ] pytest on a development machine (clean checkout)
-- [ ] Flask server: four example queries, results and TRAPI logs
-- [ ] arax.ncats.io/test: re-test, STDERR, Background Tasker
-- [ ] Tier0 smoke check (Tier0-only CURIE, Synonyms tab)
-
-Merge
-- [ ] master tagged tier0-&#x3C;previous YYYYMMDD>
-- [ ] Sign-off: @hodgesf @bazarkua @saramsey @dkoslicki @edeutsch
-- [ ] PR merged
-
-Rollout
-- [ ] master on arax.ncats.io dev endpoints (#deployment notified); pytest on each
-- [ ] ITRB CI auto-deployment verified; pytest against CI
-- [ ] Production endpoints one at a time; one legacy endpoint kept
-
-Cleanup
-- [ ] Changelog entry
-- [ ] autobuild branch deleted
-- [ ] After a week: last legacy endpoint moved; previous release removed from arax-databases and arax.ncats.io (#deployment notified; keep SFTP copy)
-- [ ] Issue closed with a retro
-</code></pre># Tier0 ARAX Rollout Procedure
+# Tier0 ARAX Rollout Procedure
 
 How to roll ARAX onto a new Tier0 (translator_kg) graph release, from downloading the graph to every production endpoint running on it.
 
-Most of the database work is done by the **autobuild pipeline** ([[Translator-CATRAX/arax-build-automation](https://github.com/Translator-CATRAX/arax-build-automation)](https://github.com/Translator-CATRAX/arax-build-automation)). It builds, tests and stages the databases and opens the RTX PR. Everything around it (ExplainableDTD, code changes in RTX, testing, merging, production rollout and cleanup) is still done by hand, and is described here.
+Most of the database work is done by the **autobuild pipeline** ([Translator-CATRAX/arax-build-automation](https://github.com/Translator-CATRAX/arax-build-automation)). It builds, tests and stages the databases and opens the RTX PR. Everything around it (ExplainableDTD, code changes in RTX, testing, merging, production rollout and cleanup) is still done by hand, and is described here.
 
 ## Table of contents
 
-- [[Overview](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#overview)](#overview)
-- [[Prerequisites](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#prerequisites)](#prerequisites)
-- [[Phase 1: Kick off](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#phase-1-kick-off)](#phase-1-kick-off)
-- [[Phase 2: Build, test and stage with autobuild](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#phase-2-build-test-and-stage-with-autobuild)](#phase-2-build-test-and-stage-with-autobuild)
-- [[Phase 3: ExplainableDTD (PSU)](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#phase-3-explainabledtd-psu)](#phase-3-explainabledtd-psu)
-- [[Phase 4: Integration on the autobuild branch](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#phase-4-integration-on-the-autobuild-branch)](#phase-4-integration-on-the-autobuild-branch)
-- [[Phase 5: Test on dev and CI](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#phase-5-test-on-dev-and-ci)](#phase-5-test-on-dev-and-ci)
-- [[Phase 6: Merge to master](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#phase-6-merge-to-master)](#phase-6-merge-to-master)
-- [[Phase 7: Production rollout](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#phase-7-production-rollout)](#phase-7-production-rollout)
-- [[Phase 8: Final cleanup](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#phase-8-final-cleanup)](#phase-8-final-cleanup)
-- [[Rollback procedure](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#rollback-procedure)](#rollback-procedure)
-- [[Reference: the artifacts](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#reference-the-artifacts)](#reference-the-artifacts)
-- [[Reference: the servers](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#reference-the-servers)](#reference-the-servers)
-- [[Reference: autobuild configuration](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#reference-autobuild-configuration)](#reference-autobuild-configuration)
-- [[Reference: autobuild inputs](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#reference-autobuild-inputs)](#reference-autobuild-inputs)
-- [[Reference: autobuild steps](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#reference-autobuild-steps)](#reference-autobuild-steps)
-- [[Reference: autobuild outputs](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#reference-autobuild-outputs)](#reference-autobuild-outputs)
-- [[Reference: autobuild tests](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#reference-autobuild-tests)](#reference-autobuild-tests)
-- [[Reference: staging, the RTX PR and the build record](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#reference-staging-the-rtx-pr-and-the-build-record)](#reference-staging-the-rtx-pr-and-the-build-record)
-- [[Common operations](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#common-operations)](#common-operations)
-- [[Troubleshooting](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#troubleshooting)](#troubleshooting)
-- [[Developing autobuild](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#developing-autobuild)](#developing-autobuild)
-- [[Copy-pasteable issue checklist](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#copy-pasteable-issue-checklist)](#copy-pasteable-issue-checklist)
+- [Overview](#overview)
+- [Prerequisites](#prerequisites)
+- [Phase 1: Kick off](#phase-1-kick-off)
+- [Phase 2: Build, test and stage with autobuild](#phase-2-build-test-and-stage-with-autobuild)
+- [Phase 3: ExplainableDTD (PSU)](#phase-3-explainabledtd-psu)
+- [Phase 4: Integration on the autobuild branch](#phase-4-integration-on-the-autobuild-branch)
+- [Phase 5: Test on dev and CI](#phase-5-test-on-dev-and-ci)
+- [Phase 6: Merge to master](#phase-6-merge-to-master)
+- [Phase 7: Production rollout](#phase-7-production-rollout)
+- [Phase 8: Final cleanup](#phase-8-final-cleanup)
+- [Rollback procedure](#rollback-procedure)
+- [Reference: the artifacts](#reference-the-artifacts)
+- [Reference: the servers](#reference-the-servers)
+- [Reference: autobuild configuration](#reference-autobuild-configuration)
+- [Reference: autobuild inputs](#reference-autobuild-inputs)
+- [Reference: autobuild steps](#reference-autobuild-steps)
+- [Reference: autobuild outputs](#reference-autobuild-outputs)
+- [Reference: autobuild tests](#reference-autobuild-tests)
+- [Reference: staging, the RTX PR and the build record](#reference-staging-the-rtx-pr-and-the-build-record)
+- [Common operations](#common-operations)
+- [Troubleshooting](#troubleshooting)
+- [Developing autobuild](#developing-autobuild)
+- [Copy-pasteable issue checklist](#copy-pasteable-issue-checklist)
 
 ---
 
@@ -280,7 +157,7 @@ git ls-remote git@github.com:RTXteam/RTX HEAD
 | RAM | 64 GB or more | curie_to_pmids peaks around 17 GB; curie_ngd's workers share about 13 GB |
 | Disk | ~350 GB free | Babel sqlite ~185–220 GB, Tier0 graph ~32 GB unpacked, PubMed mirror ~70 GB, one build ~7 GB |
 
-Software: Python 3.12, [[uv](https://docs.astral.sh/uv/)](https://docs.astral.sh/uv/), git, [[gh](https://cli.github.com/)](https://cli.github.com/), ssh, rsync, scp, sftp, curl, zstd, tar, md5sum, and tmux (recommended).
+Software: Python 3.12, [uv](https://docs.astral.sh/uv/), git, [gh](https://cli.github.com/), ssh, rsync, scp, sftp, curl, zstd, tar, md5sum, and tmux (recommended).
 
 Time: with the inputs already local, a full build takes about **45 minutes** (build 20260928: 44:29), plus staging about 7 GB to each of four servers. The **first** PubMed mirror and the **first** Babel download each take hours.
 
@@ -302,7 +179,7 @@ gh auth login
 
 ### Configure autobuild
 
-Edit `config/config.yaml` (every key is described in [[Reference: autobuild configuration](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#reference-autobuild-configuration)](#reference-autobuild-configuration)). For a new machine or person, set at least:
+Edit `config/config.yaml` (every key is described in [Reference: autobuild configuration](#reference-autobuild-configuration)). For a new machine or person, set at least:
 
 - `graph_root`, `babel_dir`, `pubmed_dir`, `drugbank_dir`, `output_root`: local directories
 - `rtx_config_dbs`: your RTX checkout's `code/config_dbs.json`
@@ -325,9 +202,9 @@ Examples on this page use these paths; substitute your own:
 
 ### 1a. Open the rollout issue
 
-Create an issue in RTXteam/RTX titled like "Roll out ARAX Tier0-YYYYMMDD" and paste in the [[issue checklist](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#copy-pasteable-issue-checklist)](#copy-pasteable-issue-checklist). Note the issue number; the PR autobuild opens and the changelog entry should reference it.
+Create an issue in RTXteam/RTX titled like "Roll out ARAX Tier0-YYYYMMDD" and paste in the [issue checklist](#copy-pasteable-issue-checklist). Note the issue number; the PR autobuild opens and the changelog entry should reference it.
 
-There is no `issue-XXXX` branch any more. autobuild creates `autobuild/tier0-YYYYMMDD` from master, and every other change for the rollout is pushed to that branch ([[Phase 4](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#phase-4-integration-on-the-autobuild-branch)](#phase-4-integration-on-the-autobuild-branch)).
+There is no `issue-XXXX` branch any more. autobuild creates `autobuild/tier0-YYYYMMDD` from master, and every other change for the rollout is pushed to that branch ([Phase 4](#phase-4-integration-on-the-autobuild-branch)).
 
 ### 1b. Get the Tier0 graph
 
@@ -353,7 +230,7 @@ ls -l      # exactly nodes.jsonl, edges.jsonl, graph-metadata.json
 
 ### 1c. Coordinate with PSU
 
-Send PSU (typically @chunyuma for ExplainableDTD) the `YYYYMMDD` stamp and the graph's download location. Confirm at the start whether xDTD needs a full rebuild or only a refresh that maps old node and edge IDs to the new graph; that depends on how much this Tier0 version changed. See [[Phase 3](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#phase-3-explainabledtd-psu)](#phase-3-explainabledtd-psu).
+Send PSU (typically @chunyuma for ExplainableDTD) the `YYYYMMDD` stamp and the graph's download location. Confirm at the start whether xDTD needs a full rebuild or only a refresh that maps old node and edge IDs to the new graph; that depends on how much this Tier0 version changed. See [Phase 3](#phase-3-explainabledtd-psu).
 
 curie_ngd is now built by autobuild, so PSU (previously @mohsenht) no longer needs to build it.
 
@@ -370,7 +247,7 @@ curie_ngd is now built by autobuild, so PSU (previously @mohsenht) no longer nee
       --jq '.[] | select(.headRefName | startswith("autobuild/")) | .url'
   ```
 - [ ] arax-build-automation is on `master` with nothing unpushed (the build record push requires it).
-- [ ] All SSH checks pass ([[Prerequisites](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#ssh-setup)](#ssh-setup)).
+- [ ] All SSH checks pass ([Prerequisites](#ssh-setup)).
 - [ ] **`arax-databases.rtx.ai` and `arax.ncats.io` each have at least 100 GB free.** autobuild only checks for the size of the files plus 10 GB, which doesn't leave room for xDTD and the next rollout. If you need to delete the oldest Tier0 (or KG2) release directory, **post in `#deployment` first**.
   ```bash
   ssh rtxconfig@arax-databases.rtx.ai 'df -h /home/rtxconfig'
@@ -394,7 +271,7 @@ rtx_pr:       {enabled: true, push: true, ...}
 build_record: {enabled: true, push: true, ...}
 ```
 
-See [[Release switches](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#release-switches)](#release-switches) for rehearsals and build-only runs.
+See [Release switches](#release-switches) for rehearsals and build-only runs.
 
 ### 2b. Dry run
 
@@ -428,7 +305,7 @@ snakemake -c24 2>&1 | tee ~/autobuild-run.log
 
 Watch progress with `tail -f ~/autobuild-run.log` (Snakemake prints `12 of 23 steps (52%) done`). Each step's own log is in `/data/arax_databases/YYYYMMDD/logs/`, named after the file it writes.
 
-If it fails, read the failed step's log, fix the cause and rerun the same command; finished steps are not redone. See [[Troubleshooting](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#troubleshooting)](#troubleshooting).
+If it fails, read the failed step's log, fix the cause and rerun the same command; finished steps are not redone. See [Troubleshooting](#troubleshooting).
 
 ### 2d. What it did
 
@@ -451,7 +328,7 @@ ExplainableDTD (xDTD) is not built by autobuild. autobuild copies its `config_db
 
 ### 3a. Build (PSU)
 
-- **Purpose:** precomputed predictions (treatment probability scores, with explainable mechanism-of-action paths) for all common drug–disease pairs, from the [[KGML-xDTD](https://academic.oup.com/gigascience/article/doi/10.1093/gigascience/giad057/7246583)](https://academic.oup.com/gigascience/article/doi/10.1093/gigascience/giad057/7246583) model trained on the Tier0 graph. Used by ARAX's `inferred` query mode: `ARAX_expander.py` → `ARAX_infer.py` (`Infer/scripts/ExplainableDTD_db.py`, `infer_utilities.py`).
+- **Purpose:** precomputed predictions (treatment probability scores, with explainable mechanism-of-action paths) for all common drug–disease pairs, from the [KGML-xDTD](https://academic.oup.com/gigascience/article/doi/10.1093/gigascience/giad057/7246583) model trained on the Tier0 graph. Used by ARAX's `inferred` query mode: `ARAX_expander.py` → `ARAX_infer.py` (`Infer/scripts/ExplainableDTD_db.py`, `infer_utilities.py`).
 - **Owner:** PSU (typically @chunyuma). Track it as a sub-issue of the rollout issue.
 - **Build instructions:** <https://github.com/RTXteam/xDTD_training_pipeline>
 - **PSU needs from OSU:** the `YYYYMMDD` stamp and the graph's download location (Phase 1c).
@@ -464,7 +341,7 @@ PSU uploads it to `/home/rtxconfig/tier0-YYYYMMDD/` on `arax-databases.rtx.ai`, 
 
 ### 3c. Copy to the other servers (OSU)
 
-Copy it from arax-databases to `cicd.rtx.ai`, `arax.ncats.io` and `sftp.transltr.io`, with the same commands as for any single artifact ([[Stage a single file by hand](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#stage-a-single-file-by-hand)](#stage-a-single-file-by-hand)).
+Copy it from arax-databases to `cicd.rtx.ai`, `arax.ncats.io` and `sftp.transltr.io`, with the same commands as for any single artifact ([Stage a single file by hand](#stage-a-single-file-by-hand)).
 
 - **On SFTP, upload xDTD only after autobuild's `itrb_sftp` staging has finished.** autobuild's SFTP step stops if the release directory holds any file it didn't put there, so an xDTD uploaded first would block it.
 - **Upload an md5 file for it too**, in `md5_sums/tier0-YYYYMMDD/`, uploaded after the database. Without a correct md5, ITRB's image build fails and the pod crash-loops.
@@ -476,12 +353,12 @@ md5sum ExplainableDTD_v1.0_tier0-YYYYMMDD-all_with_paths.db > ExplainableDTD_v1.
 
 ### 3d. Point config_dbs.json at it
 
-Update `explainable_dtd_db` in `code/config_dbs.json` on the PR branch ([[Phase 4a](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#4a-database-paths)](#4a-database-paths)). If PSU changes `config_dbs.json` on master before autobuild runs, autobuild carries the new entry over and there's nothing to do.
+Update `explainable_dtd_db` in `code/config_dbs.json` on the PR branch ([Phase 4a](#4a-database-paths)). If PSU changes `config_dbs.json` on master before autobuild runs, autobuild carries the new entry over and there's nothing to do.
 
 ### Artifacts carried over unchanged
 
 - **COHD** (`COHDdatabase_v1.0_KG2.8.0.db`, key `cohd_database`): carried forward unchanged. The KG2.8.0 stamp is historical; it isn't regenerated for a Tier0 rollout.
-- **fda_approved_drugs** used to be reused as-is. autobuild now rebuilds it in every build from the newest DrugBank, but it keeps the name `fda_approved_drugs_v1.0.pickle` (see [[the artifact notes](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#fda_approved_drugs)](#fda_approved_drugs)).
+- **fda_approved_drugs** used to be reused as-is. autobuild now rebuilds it in every build from the newest DrugBank, but it keeps the name `fda_approved_drugs_v1.0.pickle` (see [the artifact notes](#fda_approved_drugs)).
 
 ---
 
@@ -532,14 +409,14 @@ Also set `biolink-version` in each to the graph's Biolink version if it changed.
 
 ### 5a. CI
 
-- [ ] The PR's CI downloads the databases from `arax-databases.rtx.ai` (autobuild checked they're there with matching md5s). Trigger a [[Test Build](https://github.com/RTXteam/RTX/actions/workflows/pytest.yml)](https://github.com/RTXteam/RTX/actions/workflows/pytest.yml) of `autobuild/tier0-YYYYMMDD` on [[cicd.rtx.ai](http://cicd.rtx.ai/)](http://cicd.rtx.ai/) and confirm the full pytest suite under `code/ARAX/test/` passes (all non-skipped tests).
+- [ ] The PR's CI downloads the databases from `arax-databases.rtx.ai` (autobuild checked they're there with matching md5s). Trigger a [Test Build](https://github.com/RTXteam/RTX/actions/workflows/pytest.yml) of `autobuild/tier0-YYYYMMDD` on [cicd.rtx.ai](http://cicd.rtx.ai/) and confirm the full pytest suite under `code/ARAX/test/` passes (all non-skipped tests).
 - If the CI host can't find the databases: autobuild already placed them in `/mnt/data/orangeboard/databases/tier0-YYYYMMDD/` on cicd. The earlier manual procedure ran the database manager there, which you can still do:
   ```bash
   ssh ubuntu@cicd.rtx.ai
   cd RTX && git fetch origin && git switch autobuild/tier0-YYYYMMDD && git pull
   ~/venv3.9/bin/python3 code/ARAX/ARAXQuery/ARAX_database_manager.py --mnt --skip-if-exists
   ```
-  (The earlier procedure also passed `--remove_unused`, which deletes databases no longer referenced. Leave that for [[cleanup](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#phase-8-final-cleanup)](#phase-8-final-cleanup).)
+  (The earlier procedure also passed `--remove_unused`, which deletes databases no longer referenced. Leave that for [cleanup](#phase-8-final-cleanup).)
 
 ### 5b. Catch up with master
 
@@ -547,14 +424,14 @@ Also set `biolink-version` in each to the graph's Biolink version if it changed.
 
 ### 5c. Test on a development machine
 
-- [ ] Make a **clean** checkout of `autobuild/tier0-YYYYMMDD` (or [[delete the TRAPI query cache](https://github.com/RTXteam/RTX/wiki/ARAX-Maintenance-SOP#troubleshooting-tips)](https://github.com/RTXteam/RTX/wiki/ARAX-Maintenance-SOP#troubleshooting-tips) in an existing one).
+- [ ] Make a **clean** checkout of `autobuild/tier0-YYYYMMDD` (or [delete the TRAPI query cache](https://github.com/RTXteam/RTX/wiki/ARAX-Maintenance-SOP#troubleshooting-tips) in an existing one).
 - [ ] Run the `code/ARAX/test/` pytest suite.
 - [ ] Run the ARAX flask server; run all four example queries (UI → Examples) and inspect both the results **and** the TRAPI message logs.
 - [ ] Smoke-check that the new Tier0 is what's loaded: pick a Tier0-only CURIE (or a version-stamped node) that the previous release didn't have, confirm it resolves, and look at the Synonyms tab in the UI.
 
-### 5d. Test on [arax.ncats.io/test](http://arax.ncats.io/test)
+### 5d. Test on arax.ncats.io/test
 
-- [ ] Install the branch on [arax.ncats.io/test](http://arax.ncats.io/test) (same steps as [[7a](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#7a-roll-out-to-the-araxncatsio-endpoints)](#7a-roll-out-to-the-araxncatsio-endpoints), with `ENDPOINT=test` and the branch instead of master) and re-test there.
+- [ ] Install the branch on [arax.ncats.io/test](http://arax.ncats.io/test) (same steps as [7a](#7a-roll-out-to-the-araxncatsio-endpoints), with `ENDPOINT=test` and the branch instead of master) and re-test there.
 - [ ] Check STDERR in `/tmp/RTX_OpenAPI_test.elog` and confirm the Background Tasker is working.
 
 ---
@@ -599,7 +476,7 @@ autobuild never merges its own PR. Once it's merged, ITRB builds new images from
 - [ ] Back to root: `exit`
 - [ ] `service RTX_OpenAPI_ENDPOINT stop`
 - [ ] Check that this endpoint's flask service and Background Tasker are gone from the process table (`ps aux | grep ENDPOINT`)
-- [ ] In `RTX/code/ARAX/ARAXQuery/Expand`, [[delete the TRAPI query cache](https://github.com/RTXteam/RTX/wiki/ARAX-Maintenance-SOP#troubleshooting-tips)](https://github.com/RTXteam/RTX/wiki/ARAX-Maintenance-SOP#troubleshooting-tips)
+- [ ] In `RTX/code/ARAX/ARAXQuery/Expand`, [delete the TRAPI query cache](https://github.com/RTXteam/RTX/wiki/ARAX-Maintenance-SOP#troubleshooting-tips)
 - [ ] `service RTX_OpenAPI_ENDPOINT start`
 - [ ] `tail -f /tmp/RTX_OpenAPI_ENDPOINT.elog`: watch start-up for errors and confirm the Background Tasker starts
 - [ ] In the browser, run the four example queries against this endpoint; check results and TRAPI logs
@@ -631,7 +508,7 @@ cd /mnt/data/orangeboard/ENDPOINT/RTX/code/ARAX/test && pytest -v
 - [ ] Delete `autobuild/tier0-YYYYMMDD` in RTX now that it's merged (or let GitHub delete it on merge).
 - [ ] After a week of stability, move the last legacy endpoint to the new build.
 - [ ] After a week of stability, delete the previous Tier0 release directory on `arax-databases.rtx.ai` and `arax.ncats.io` to reclaim disk. **Post in `#deployment` first.** Do **not** delete the previous build's copy on the ITRB SFTP until the rollout after the next one.
-- [ ] Optionally remove old build directories, graphs and Babel files from the autobuild machine ([[Free disk space](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#free-disk-space)](#free-disk-space)).
+- [ ] Optionally remove old build directories, graphs and Babel files from the autobuild machine ([Free disk space](#free-disk-space)).
 - [ ] Close the rollout issue with a short retro: what went well, what didn't, what to change next time.
 
 ---
@@ -743,7 +620,7 @@ Counts below are from build 20260928.
 - **Used by:** `ARAX_expander`, for the `highest_FDA_approval_status` constraint: answer nodes are kept (or, negated, removed) based on membership.
 - **Format:** a pickled Python `set` of canonical CURIEs; ~4,800.
 - **Build** (`workflow/scripts/fda_drugs/generate_fda_pickle.py`): collects drugs whose groups include `approved` as `DRUGBANK:` CURIEs, maps each to its Babel clique(s) and keeps each clique's canonical ID (to match the node IDs ARAX returns), and pickles the set.
-- **Note:** the filename has no Tier0 tag, so every build writes `fda_approved_drugs_v1.0.pickle`. ARAX decides whether to download by filename, so an instance that already has that name won't fetch a new one. To push a changed set to existing instances, give it a new version ([[Rebuild one artifact](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#rebuild-one-artifact)](#rebuild-one-artifact)).
+- **Note:** the filename has no Tier0 tag, so every build writes `fda_approved_drugs_v1.0.pickle`. ARAX decides whether to download by filename, so an instance that already has that name won't fetch a new one. To push a changed set to existing instances, give it a new version ([Rebuild one artifact](#rebuild-one-artifact)).
 
 ### md5 files
 
@@ -999,7 +876,7 @@ The previous build is the newest older `builds/YYYYMMDD/` with an `artifact_stat
 | | `{"committed": false}` | already committed |
 | | `{"dry_run": true}` | dry run |
 
-These are Snakemake outputs, so **a dry-run result counts as done**. See [[Go from a dry run to a real release](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#go-from-a-dry-run-to-a-real-release)](#go-from-a-dry-run-to-a-real-release).
+These are Snakemake outputs, so **a dry-run result counts as done**. See [Go from a dry run to a real release](#go-from-a-dry-run-to-a-real-release).
 
 ---
 
@@ -1234,7 +1111,7 @@ ls -l && md5sum FILE
 exit; exit; exit
 ```
 
-**sftp.transltr.io**: the file first, its `.md5` last; compare sizes with your local `ls -l`, since there's no md5sum on the server. For a whole release at once, see also the [[Config, databases, and SFTP](https://github.com/RTXteam/RTX/wiki/Config,-databases,-and-SFTP#steps-for-all-databases-at-once)](https://github.com/RTXteam/RTX/wiki/Config,-databases,-and-SFTP#steps-for-all-databases-at-once) wiki page.
+**sftp.transltr.io**: the file first, its `.md5` last; compare sizes with your local `ls -l`, since there's no md5sum on the server. For a whole release at once, see also the [Config, databases, and SFTP](https://github.com/RTXteam/RTX/wiki/Config,-databases,-and-SFTP#steps-for-all-databases-at-once) wiki page.
 
 ```
 sftp team-expander-USERNAME@sftp.transltr.io
@@ -1261,13 +1138,13 @@ git push -u origin curie_ngd-v1.1-tier0-YYYYMMDD
 gh pr create --base master --fill
 ```
 
-The branch doesn't start with `autobuild/`, so it doesn't block autobuild's own PRs. After it's merged, roll it out as in [[Phase 7](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#phase-7-production-rollout)](#phase-7-production-rollout).
+The branch doesn't start with `autobuild/`, so it doesn't block autobuild's own PRs. After it's merged, roll it out as in [Phase 7](#phase-7-production-rollout).
 
 ### Free disk space
 
 On the autobuild machine, once a build is released and merged, you can delete old build directories in `output_root` (the record is in `builds/`), old graphs, Babel sqlites no current graph uses (they're read-only; `rm -f`) and old DrugBank files. Keep the PubMed mirror: re-downloading it takes hours.
 
-On the servers, see [[Phase 8](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#phase-8-final-cleanup)](#phase-8-final-cleanup), and always post in `#deployment` first.
+On the servers, see [Phase 8](#phase-8-final-cleanup), and always post in `#deployment` first.
 
 ---
 
@@ -1293,22 +1170,22 @@ For an autobuild failure, find the failed rule in Snakemake's output, read its l
 | a step killed with no error, or `MemoryError` | out of RAM; use fewer cores (`-c12`) |
 | a test failed | see `logs/test_artifacts.log`, `test_results/artifacts.xml`; nothing was staged |
 | `... is not in database_downloads of ...` | RTX renamed a key; update `arax_config.smk` and the tests |
-| `Permission denied (publickey)`, `Host key verification failed` | SSH doesn't work non-interactively for that host; run the [[checks](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#ssh-setup)](#ssh-setup) |
+| `Permission denied (publickey)`, `Host key verification failed` | SSH doesn't work non-interactively for that host; run the [checks](#ssh-setup) |
 | `sudo: a password is required` | cicd needs passwordless sudo; arax needs passwordless `sudo docker` |
 | `Local artifacts do not match their md5 files` | an artifact changed after its md5; rebuild with Snakemake |
-| `already exists with different or missing files; it is never overwritten` | a `tier0-YYYYMMDD/` from a bad attempt: if nothing uses it, remove it by hand and rerun; if it's live, see [[Rebuild one artifact](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#rebuild-one-artifact)](#rebuild-one-artifact) |
+| `already exists with different or missing files; it is never overwritten` | a `tier0-YYYYMMDD/` from a bad attempt: if nothing uses it, remove it by hand and rerun; if it's live, see [Rebuild one artifact](#rebuild-one-artifact) |
 | `Only N GB free on ...` | the server is short of space; see Phase 1d |
 | `md5 mismatch after upload` | corrupted upload; rerun (the staging directory resumes) |
 | `Not readable through ...` | ARAX's user can't read the files on arax.ncats.io; check permissions |
-| `... already holds other files ... or files of the wrong size` (SFTP) | a conflicting file, often xDTD uploaded before autobuild's staging (see [[3c](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#3c-copy-to-the-other-servers-osu)](#3c-copy-to-the-other-servers-osu)); have it removed and rerun, then upload xDTD after |
+| `... already holds other files ... or files of the wrong size` (SFTP) | a conflicting file, often xDTD uploaded before autobuild's staging (see [3c](#3c-copy-to-the-other-servers-osu)); have it removed and rerun, then upload xDTD after |
 | `An autobuild PR is still open` | one at a time; merge or close it |
 | `Branch autobuild/tier0-... already exists` | delete it on GitHub to propose again |
 | `Not staged on ... with matching md5s` | stage for real first: `snakemake -c4 stage` with `upload: true` |
 | `master's config_dbs.json already matches this build` | RTX already points at this build |
-| `... was a dry run` (record push) | see [[Go from a dry run to a real release](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#go-from-a-dry-run-to-a-real-release)](#go-from-a-dry-run-to-a-real-release) |
+| `... was a dry run` (record push) | see [Go from a dry run to a real release](#go-from-a-dry-run-to-a-real-release) |
 | `The checkout is on '...', not 'master'` | switch arax-build-automation to `master` |
 | `master has N commit(s) not on origin/master` | push or drop your own commits first |
-| CI can't find a database | see [[5a](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#5a-ci)](#5a-ci) |
+| CI can't find a database | see [5a](#5a-ci) |
 | ITRB pod crash-loops | a missing or wrong md5 on the SFTP drop; check `md5_sums/tier0-YYYYMMDD/` has one correct file per database, including xDTD |
 
 ---
@@ -1327,7 +1204,7 @@ For an autobuild failure, find the failed rule in Snakemake's output, read its l
 
 ### Add or change a staging target
 
-Add a block under `staging.targets` ([[configuration](https://github.com/RTXteam/RTX/wiki/Rollout-Procedure/_edit#staging)](#staging)); set `sftp: true` for an SFTP-only one. Names must be unique. Try it with `upload: false` first.
+Add a block under `staging.targets` ([configuration](#staging)); set `sftp: true` for an SFTP-only one. Names must be unique. Try it with `upload: false` first.
 
 ### Update dependencies
 
