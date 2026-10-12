@@ -1,4 +1,4 @@
-<!-- obsidian --><h1 data-heading="Tier0 ARAX Rollout Procedure">Tier0 ARAX Rollout Procedure</h1>
+
 <p>How to roll ARAX onto a new Tier0 (translator_kg) graph release, from downloading the graph to every production endpoint running on it.</p>
 <p>Most of the database work is done by the <strong>autobuild pipeline</strong> (<a href="https://github.com/Translator-CATRAX/arax-build-automation" class="external-link" target="_blank" rel="noopener nofollow" aria-label="https://github.com/Translator-CATRAX/arax-build-automation" data-tooltip-position="top">Translator-CATRAX/arax-build-automation</a>). It builds, tests and stages the databases and opens the RTX PR. Everything around it (ExplainableDTD, code changes in RTX, testing, merging, production rollout and cleanup) is still done by hand, and is described here.</p>
 <h2 data-heading="Table of contents">Table of contents</h2>
