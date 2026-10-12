@@ -47,30 +47,6 @@ Most of the database work is done by the **autobuild pipeline** ([Translator-CAT
 | 7 | Endpoint rollout, ITRB CI check, progressive production rollout | by hand |
 | 8 | Changelog, old releases, retro | by hand |
 
-### The whole flow
-
-```
- Tier0 graph (by hand) ──▶ autobuild ───────────────────────────────────────────────┐
-                           ├ fetch Babel, DrugBank, PubMed                           │
-                           ├ build the 5 artifacts                                   │
-                           ├ test them                         (stops on failure)    │
-                           ├ md5s, config_dbs.json, build report                     │
-                           ├ stage on arax-databases, cicd, arax.ncats.io, ITRB SFTP │
-                           ├ open RTX PR  autobuild/tier0-YYYYMMDD → master          │
-                           └ commit the build record to arax-build-automation        │
-                                                                                     ▼
- PSU: ExplainableDTD ──▶ arax-databases ──▶ (OSU) other 3 servers         RTX PR (open)
-                                                                                     │
- Phase 4: version bumps, symlink script, xDTD path ──▶ pushed to the PR branch ──────┤
-                                                                                     ▼
- Phase 5: CI, dev machine, arax.ncats.io/test ──▶ Phase 6: tag, sign-off, merge to master
-                                                                                     │
-                                                                                     ▼
- Phase 7: arax.ncats.io endpoints, ITRB CI auto-deploy, progressive production rollout
-                                                                                     │
-                                                                                     ▼
- Phase 8: changelog, retire old releases after a week, close the issue
-```
 
 ### Naming
 
