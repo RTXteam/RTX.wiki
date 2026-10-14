@@ -529,12 +529,10 @@ risk for impacts on ARAX in CI, consider also messaging the `#outages` channel (
 if ARAX is going to be down in CI, consider using the `@channel` tag in your message)
 in the `NCATSTranslator` Slack workspace, a message that there will be a restart of
 ARAX in CI, with new code.
-7. Merge the PR, by using the green "Merge pull request" button in GitHub.
-A warning about the GitHub tool for managing merge conflicts: it _only modifies the
-parent branch_, which is fine if you are merging `issue-XXX` into `master`, but in
-situations where you want to merge `master` into an issue branch, this can have bad
-unintended consequences. DO NOT EVER USE THE GITHUB MERGE TOOL FOR FIXING CONFLICTS
-FOR A MERGE FROM MASTER INTO AN ISSUE BRANCH!
+7. Merge the PR using GitHub's green "Merge pull request" button. 
+IMPORTANT: Before merging, please verify that the PR's base branch is `master` and its head branch is `issue-XXX`.
+Warning about merge conflicts: GitHub's web-based conflict-resolution tool merges the entire PR base branch into its head branch. For a normal PR from `issue-XXX` into `master`, resolving conflicts therefore modifies `issue-XXX`, not master.
+When updating an issue branch with changes from `master`, you should perform the merge locally (`git checkout issue-XXX; git merge master`), resolving conflicts carefully, testing, and pushing the updated issue branch. Do not merge a reverse-direction PR (`master` into `issue-XXX`) merely to synchronize branches.
 
 
 ## If you can't use a pull request
