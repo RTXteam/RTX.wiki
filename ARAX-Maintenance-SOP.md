@@ -532,7 +532,7 @@ ARAX in CI, with new code.
 7. Merge the PR using GitHub's green "Merge pull request" button. 
 IMPORTANT: Before merging, please verify that the PR's base branch is `master` and its head branch is `issue-XXX`.
 Warning about merge conflicts: GitHub's web-based conflict-resolution tool merges the entire PR base branch into its head branch. For a normal PR from `issue-XXX` into `master`, resolving conflicts therefore modifies `issue-XXX`, not master.
-When updating an issue branch with changes from `master`, you should perform the merge locally (`git checkout issue-XXX; git merge master`), resolving conflicts carefully, testing, and pushing the updated issue branch. Do not merge a reverse-direction PR (`master` into `issue-XXX`) merely to synchronize branches.
+When updating an issue branch with changes from `master`, you should perform the merge locally (`git checkout issue-XXX; git merge master`), resolving conflicts carefully, testing, and pushing the updated issue branch. **Never create or merge a pull request from `master` into an issue branch**. If an issue branch needs to incorporate changes from `master`, perform the merge locally using `git`, resolve any conflicts locally, test the result, and push the updated issue branch.
 
 
 ## If you can't use a pull request
